@@ -1,4 +1,4 @@
-# Create the Custom Bro
+# Create the class
 
 First create a very simple mod and add BroMaker to dependencies .
 
@@ -11,7 +11,11 @@ class Examplebro: BroBaseMaker
 }
 ```
 
-Then override the method bm_SetupBro.
+# Assign Bro materials
+
+The material are the sprite of the bro, its avatar and the ammo material.
+
+Override the method bm_SetupBro.
 
 Before calling the base method of bm_SetupBro, assign the material of the character, gun, avatar and ammo.
 
@@ -36,9 +40,9 @@ BroMaker.CreateMaterialFromFile(Path of the file , shader)
 
 If you want to use the material from an existing character, you can use the HeroController.GetHeroPrefab method to get it. (explain later)
 
-If you don't have a material for something, leave the variable empty.
+If you don't have a material for something, leave the variable empty BroMaker will add a "Pink Rambro" material for the bro.
 
-
+# Assign projectile and special grenade
 
 Great, we did half of the job ! Now we need to give our new bro a projectile and a grenade and do some little fix.
 
@@ -69,7 +73,9 @@ protected override void Start()
 }
 ```
 
-The HeroController.GetHeroPrefab method, like it said, get the hero/bro prefab. With this you can access to everything from a bro.
+The HeroController.GetHeroPrefab method, like it said, get the hero/bro prefab. With this you can access everything from a specefic Bro.
+
+# Give the bro to BroMaker 
 
 We finish our Custom Bro !
 But we need to tell BroMaker we have a custom bro. In the load method of Main class of your mod, add the following line
