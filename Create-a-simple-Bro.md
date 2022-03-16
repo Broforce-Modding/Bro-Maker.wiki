@@ -1,0 +1,79 @@
+# Create the Custom Bro
+
+First create a very simple mod and add BroMaker to dependencies .
+
+In your Visual Studio project, create a new derived class (Name it like you want) of BroBaseMaker.
+
+```csharp
+class Examplebro: BroBaseMaker
+{
+
+}
+```
+
+Then override the method bm_SetupBro.
+
+Before calling the base method of bm_SetupBro, assign the material of the character, gun, avatar and ammo.
+
+```csharp
+public override void bm_SetupBro(Player player)
+{
+      this.bm_DefaultMaterial = BroMaker.CreateMaterialFromFile("Path of the body file ");
+      this.bm_DefaultGunMaterial = BroMaker.CreateMaterialFromFile("Path of the gun file ");
+
+      this.bm_avatarMaterial = BroMaker.CreateMaterialFromFile("Path of the avatar file ");
+      this.bm_ammoMaterial = BroMaker.CreateMaterialFromFile("Path of the ammo file ");
+
+      base.bm_SetupBro(player);
+}
+```
+
+You can also use a custom shader if you want for the material.
+
+```csharp
+BroMaker.CreateMaterialFromFile(Path of the file , shader)
+```
+
+If you want to use the material from an existing character, you can use the HeroController.GetHeroPrefab method to get it. (explain later)
+
+If you don't have a material for something, leave the variable empty.
+
+
+
+Great, we did half of the job ! Now we need to give our new bro a projectile and a grenade and do some little fix.
+
+Now, we override the method Awake. Before the call of the base method, we assign the number of ammo we have and the fire rate..
+
+```csharp
+protected override void Awake()
+{
+    originalSpecialAmmo = 3; // between 0 and 6
+    fireRate = 0.10f; // interval time between shots
+    base.Awake();
+}
+```
+
+For the grenade and the projectile, we need to do this in the Start method. Override it, and add after or before the base method the grenade and the projectile.
+
+```csharp
+protected override void Start()
+{
+    base.Start();
+    Rambro rambro = HeroController.GetHeroPrefab(HeroType.Rambro) as Rambro;
+    BrodellWalker brodellWalker = HeroController.GetHeroPrefab(HeroType.BrodellWalker) as BrodellWalker;
+
+    Projectile projectileRambro = Projectile.Instantiate(rambro.projectile, rambro.projectile.transform); // Don't forget to do this or you will get bugs
+
+    projectile = projectileRambro;
+    specialGrenade = brodellWalker.specialGrenade;
+}
+```
+
+The HeroController.GetHeroPrefab method, like it said, get the hero/bro prefab. With this you can access to everything from a bro.
+
+We finish our Custom Bro !
+But we need to tell BroMaker we have a custom bro. In the load method of Main class of your mod, add the following line
+
+```csharp
+new NewBroInfo(typeof(class of the bro), Name of the bro);
+```
