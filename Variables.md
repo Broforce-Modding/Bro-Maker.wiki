@@ -44,10 +44,10 @@ willComeBackToLife = false;
 reviveZombieTime = 2f;
 canDisembowel = false;
 // Physics
-JUMP_TIME = 0.123f; // The time you can hold jump for jumping. Be careful adding a small number can really increase time.
-speed = 110.0f; // Speed of the bro.
-maxFallSpeed = -400f; // The speed for falling when he is in the air.
-_jumpForce = 260f; // Jump height.
+JUMP_TIME = 0.123f; 
+speed = 110.0f; 
+maxFallSpeed = -400f;
+_jumpForce = 260f;
 quicksandChokeCounter = 2f;
 // Sound
 bypassNewVoicesOnThisBro = false;
@@ -63,7 +63,7 @@ fireRate = 0.0334f;
 fireDelay = 0f;
 breakDoorsOpen = false;
 // Other
-canWallClimb = true; // If false, you still climbing but the animation is messed up
+canWallClimb = true;
 canPushBlocks = true;
 canLedgeGrapple = false;
 canUnFreeze = false;
