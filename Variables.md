@@ -52,6 +52,11 @@ quicksandChokeCounter = 2f;
 // Sound
 bypassNewVoicesOnThisBro = false;
 pitchShiftAmount = 1f;
+// Specials
+originalSpecialAmmo = 3;
+turnAroundWhileUsingSpecials = true;
+specialAttackYIBoost = 0f;
+specialAttackXIBoost = 0f;
 // Weapon
 rumbleAmountPerShot = 0.3f;
 fireRate = 0.0334f;
@@ -70,6 +75,15 @@ cancelMeleeOnChangeDirection = false;
 BroBase.MeleeType meleeType = BroBase.MeleeType.Knife;
 knifeClimbStabHeight = 18f;
 maxWallClimbYI = 100f;
+usePrimaryAvatar = true;
+```
+
+### Textures
+```
+disarmedGunMaterial
+gunSprite
+sprite
+player.hud.avatar
 ```
 
 # Robocop
@@ -110,4 +124,46 @@ remoteProjectileSpeed = 800f;
 extraFireDelay = 0.3f;
 scanningRange = 10f;
 specialCooldownDelay = 0.13f
+```
+# Brominator
+```csharp
+miniGunFireDelay = 1.25f;
+pushBackForceM = 1f;
+```
+### Textures
+```
+metalBrominator
+humanBrominator
+metalGunBrominator
+humanGunBrominator
+brominatorHumanAvatar
+brominatorRobotAvatar
+```
+# Bromando
+```csharp
+barageCount = 4;
+```
+# Seth Brondle
+```csharp
+checkCeilingForHangRadius = 6;
+```
+### Textures
+```
+teleportInAnimation
+teleportOutAnimation
+coveredInBloodMaterial
+openMouthMaterial
+openMouthBloodyMaterial
+```
+# Bronnar Jensen
+```csharp
+shootGrenadeSpeedY = 60f;
+shootGrenadeSpeedX = 300f;
+```
+# Brove Heart
+```csharp
+groundSwordDamage = 10;
+enemySwordDamage = 8;
+sliceVolume = 0.7f;
+wallHitVolume = 0.6f;
 ```
