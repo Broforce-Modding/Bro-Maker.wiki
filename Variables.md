@@ -12,26 +12,43 @@ canUnFreeze = false;
 breakDoorsOpen = false;
 canBeCoveredInAcid = true;
 canBeStrungUp = false;
+```
 
+Physics
 
+```csharp
 JUMP_TIME = 0.123f; // The time you can hold jump for jumping. Be careful adding a small number can really increase time.
 speed = 110.0f; // Speed of the bro.
 maxFallSpeed = -400f; // The speed for falling when he is in the air.
+_jumpForce = 260f; // Jump height.
+```
+
+health = 3; // Don't change it, it's value to stay as the same difficulty.
 fireRate = 0.0334f; // The time between each bullet.
 fireDelay = 0.0f; // the delay between press fire and the bro fire. Example on Brominator.
-_jumpForce = 260f; // Jump height.
-health = 3; // Don't change it, it's value to stay as the same difficulty.
 
-// Animation
-useNewPushingFrames = false; // Custom animation when pushing something. The gun stay reverse after pushing the block.
-useNewLadderClimbingFrames = false; // Custom climbing frame that isn't use for bro. Some sprite are missing.
-useLadderClimbingTransition = false; // Do nothing, still missing Enter and Exit frame on the ladder. Because they don't exist.
-useNewLedgeGrappleFrames = false; // Better animation who belong '.canLedgeGrapple'
+Animation
+```csharp
+canDoIndependentMeleeAnimation = false;
+doRollOnLand = false;
+useDashFrames = false;
+useNewFrames = false;
+useNewKnifingFrames = false;
+useNewLedgeGrappleFrames = false;
+useNewThrowingFrames = false;
+useNewPushingFrames = false; 
+useNewHighFivingFrames = false;
+hasNewAirFlexFrames = false;
+useNewKnifeClimbingFrames = false;
 
-useDashFrames = true;   // Already enabled. If false, your character will just be faster and look like it slide on the ground.
-useDuckingFrames = true; // Already enabled. If disable you will not see your bro ducking.
-canDoIndependentMeleeAnimation = false; // Don't know how it works
+useNewLadderClimbingFrames = false;
+useLadderClimbingTransition = false;
 
+useDuckingFrames = true;
+useNewDuckingFrames = false;
+```
+
+```csharp
 bloodColor = BloodColor.Red; // Change the blood color when hit or gib.
 bloodCountAmount = 80; // The number of blood square which spawn on death.
 deathSoundVolume = 0.4f;
@@ -48,12 +65,6 @@ canCeilingHang = true;
 meleeType = MeleeType.Knife; // You can change the value to the one you want. You need to do the method if you change the melee type.
 
 // Better animation.
-useDashFrames = true;
-useNewFrames = true;
-useNewDuckingFrames = true;
-useNewThrowingFrames = true;
-useNewKnifingFrames = true;
-useNewKnifeClimbingFrames = true;
 
 isHero = true;
 health = 1;
