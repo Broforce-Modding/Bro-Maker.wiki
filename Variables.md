@@ -1,6 +1,5 @@
-Variables that you can change while creating the bro. They are showned with their default value
-
-Every variables/methods with a 'bm_' before are BroMaker variables/methods.
+Variables that you can change while creating the bro. They are shown with their default value.  
+Some variables don't have an impact, cause they are for enemies.
 
 ```csharp
 canGib = true;
@@ -8,9 +7,12 @@ canWallClimb = true; // If false, you still climbing but the animation is messed
 canPushBlocks = true;
 canDash = true;
 canLedgeGrapple = false;
+canDisembowel = false;
+canUnFreeze = false;
 breakDoorsOpen = false;
 canBeCoveredInAcid = true;
 canBeStrungUp = false;
+
 
 JUMP_TIME = 0.123f; // The time you can hold jump for jumping. Be careful adding a small number can really increase time.
 speed = 110.0f; // Speed of the bro.
@@ -18,7 +20,7 @@ maxFallSpeed = -400f; // The speed for falling when he is in the air.
 fireRate = 0.0334f; // The time between each bullet.
 fireDelay = 0.0f; // the delay between press fire and the bro fire. Example on Brominator.
 _jumpForce = 260f; // Jump height.
-health = 3; // Don't change it value to stay as the same difficulty.
+health = 3; // Don't change it, it's value to stay as the same difficulty.
 
 // Animation
 useNewPushingFrames = false; // Custom animation when pushing something. The gun stay reverse after pushing the block.
