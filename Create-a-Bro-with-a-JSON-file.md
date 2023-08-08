@@ -5,7 +5,6 @@ You have 2 possibilities to create the file
 ```json
 {
   "name": "ExampleName",
-  "cutscenePath": null,
   "characterPreset": "CustomHero",
   "parameters": {},
   "beforeAwake": {},
@@ -20,7 +19,6 @@ You have 2 possibilities to create the file
 
 inside the JSON you can find multiple keys, each key has a purpose.
 * `"name"` is the name of the bro
-* `"cutscenePath"` is unused at the moment
 * `"characterPreset"` is the "base" of the character. It can be a name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
 * `"parameters"` can have some keys that BroMaker will load to make some parts easier. See [Parameters](https://github.com/Gorzon38/Bro-Maker/wiki/Parameters)
 
