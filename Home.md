@@ -1,13 +1,12 @@
-Welcome to the BroMaker wiki!
+Welcome to the BroMaker Wiki!
 
-This wiki aim to explain how to make a custom Bro through the mod BroMaker.
-
-*Remember the mod is still working on, there is bugs and some part are not simplify.*
+This wiki aims to explain how to make a custom Bro through the mod BroMaker.
 
 # Requirements
 
-* Basic knowledge of programming C#
 * The mod [BroMaker](https://www.nexusmods.com/broforce/mods/13)
-* How to do a mod for Unity Mod Manager ([the guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2587035433))
+* A PC
 
-If you want to know how Vanilla bros work, you can use [dnSpy](https://github.com/dnSpy/dnSpy) to look through game's code.
+If you want to know how Vanilla Bros work, you can use [dnSpy](https://github.com/dnSpy/dnSpy) to look through the game's code.
+
+[Create a Bro with JSON](https://github.com/Gorzon38/Bro-Maker/wiki/Create-a-Bro-with-a-JSON-file)
