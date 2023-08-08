@@ -49,8 +49,8 @@ To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 * `float` : a floating number (e.g. 12.345)
 * `Enum Type` : a string or an int (e.g. from BloodColor | Red or 0)
 * `SpriteSM` or `Material` or `Texture` or `Texture2D` : value is string which is the name of the file with the extension. The image should be located in the same folder as the JSON file.
-* `Grenade` or subclass of `Grenade` : value is string ; it's the name of the grenade [names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#grenade-names)
-* `Projectile` or subclass of `Projectile` : value is string ; it's the name of the projectile [names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#projectiles-names)
+* `Grenade` or subclass of `Grenade` : value is string ; it's the name of the grenade. [Names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#grenade-names)
+* `Projectile` or subclass of `Projectile` : value is string ; it's the name of the projectile. [Names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#projectiles-names)
 
 # Change a value of a variable class
 
