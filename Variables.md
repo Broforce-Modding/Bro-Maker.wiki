@@ -4,7 +4,8 @@ Some variables don't have an impact, cause they are for enemies.
 Textures variables should be written in `afterStart` to avoid problems.  
 The values are the image name. Don't forget to put the image in the same folder as the JSON file.
 
-# Global
+# Variables
+## Global
 
 ```csharp
 // Acid
@@ -89,25 +90,25 @@ sprite
 player.hud.avatar
 ```
 
-# Robocop
+## Robocop
 ```csharp
 scanningRange = 10f;
 chargeTimePerBulletFired = 0.075f;
 specialCooldownDelay = 0.13f;
 ```
-# Bro Ceasar
+## Bro Ceasar
 ```csharp
 miniGunFireDelay = 1.25f;
 pushBackForceM = 1f;
 ```
-# Brochete
+## Brochete
 ```csharp
 knifeSpeed = 270f;
 knifeSpraySpeed = 320f;
 knifeSprayCount = 12;
 test6Frames = false;
 ```
-# Broden
+## Broden
 ```csharp
 sliceVolume = 0.3f;
 maxElectricShocks = 4;
@@ -117,18 +118,18 @@ chainLightningRange = 40;
 zapperXOffset = -16f;
 zapperYOffset = -12f;
 ```
-# Bro Dredd
+## Bro Dredd
 ```csharp
 remoteProjectileSpeed = 90f;
 ```
-# Bro Gummer
+## Bro Gummer
 ```csharp
 remoteProjectileSpeed = 800f;
 extraFireDelay = 0.3f;
 scanningRange = 10f;
 specialCooldownDelay = 0.13f
 ```
-# Brominator
+## Brominator
 ```csharp
 miniGunFireDelay = 1.25f;
 pushBackForceM = 1f;
@@ -142,11 +143,11 @@ humanGunBrominator
 brominatorHumanAvatar
 brominatorRobotAvatar
 ```
-# Bromando
+## Bromando
 ```csharp
 barageCount = 4;
 ```
-# Seth Brondle
+## Seth Brondle
 ```csharp
 checkCeilingForHangRadius = 6;
 ```
@@ -158,15 +159,95 @@ coveredInBloodMaterial
 openMouthMaterial
 openMouthBloodyMaterial
 ```
-# Bronnar Jensen
+## Bronnar Jensen
 ```csharp
 shootGrenadeSpeedY = 60f;
 shootGrenadeSpeedX = 300f;
 ```
-# Brove Heart
+## Brove Heart
 ```csharp
 groundSwordDamage = 10;
 enemySwordDamage = 8;
 sliceVolume = 0.7f;
 wallHitVolume = 0.6f;
+```
+
+# Grenades Names
+
+```
+Grenade
+Default
+Martini
+TearGas
+FlameWave
+AirStrike
+FlashBang
+Hologram
+Cluster
+Sticky
+GrenadeTollBroad
+SummonTank
+Molotove
+HolyWater
+Freeze
+MechDrop
+AlienPheromones
+EvilSmall
+EvilBig
+EvilBigShortLife
+```
+
+# Grenade Names
+```
+Default
+Bullet
+Rambro
+Rocket
+DrunkRocket
+ShotgunAdjusted
+ThrowingKnife
+ShockWave
+Turkey
+SachelPack
+NoisyCricket
+BroboCop
+RocketRemote
+BulletSeeking
+IndianaBrones
+Shotgun
+Machete
+MacheteSpray
+Plasma
+TimeBro
+BroniversalSoldier
+KnifeSpray
+GrenadeSticky
+Sniper
+ShotgunFlame
+Boomerang
+Silence
+PredabroCanon
+SpearCharged
+Spear
+Vomit
+Sword
+RocketBig
+Arrow
+Stake
+SachelPackSmall
+DemolitionBomb
+Huge
+MookMiniGun
+RocketHuge
+ShellHeavy
+BabyDog
+SlimeVomit
+Airstrike
+RocketSeeking
+RocketSeekingBig
+FireBall
+FireBallBombardment
+WarlockPortalGuided
+ShellMedium
+ShellHeavyEvil
 ```
