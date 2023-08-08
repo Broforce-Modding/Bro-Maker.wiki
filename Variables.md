@@ -197,7 +197,7 @@ EvilBig
 EvilBigShortLife
 ```
 
-# Grenade Names
+# Projectiles Names
 ```
 Default
 Bullet
