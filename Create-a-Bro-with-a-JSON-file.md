@@ -1,7 +1,7 @@
 # Create the file
 
 You have 2 possibilities to create the file
-1. Create a file and change the extension to `.json`. Insert The following text inside
+1. Create a file inside `Broforce\Mods\Bromaker\Storage\Bros` then change the extension to `.json`. Insert The following text inside
 ```json
 {
   "name": "ExampleName",
