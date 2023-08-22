@@ -50,6 +50,24 @@ To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 * `Grenade` or subclass of `Grenade` : value is string ; it's the name of the grenade. [Names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#grenade-names)
 * `Projectile` or subclass of `Projectile` : value is string ; it's the name of the projectile. [Names](https://github.com/Gorzon38/Bro-Maker/wiki/Variables#projectiles-names)
 
+## Example
+```json
+{
+  [...]
+  "beforeAwake": {
+    "speed": 150, // float
+    "originalSpecialAmmo": 2, // int
+    "canChimneyFlip": true, // bool
+    "projectile": "Sniper", // Projectile
+    "specialGrenade": "HolyWater" // Grenade
+  },
+  [...]
+  "afterStart": {
+    "sprite": "Bronobi_anim.png" // Texture
+  }
+}
+```
+
 # Change a value of a variable class
 
 Let's say you want to change the damage of a projectile, how do you do it ?  
