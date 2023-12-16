@@ -1,6 +1,6 @@
 # Create the file
 
-You have 2 possibilities to create the file
+There are 2 ways to create the file
 1. Create a file inside `Broforce\Mods\Bromaker\Storage\Bros` then change the extension to `.json`. Insert The following text inside
 ```json
 {
@@ -13,17 +13,17 @@ You have 2 possibilities to create the file
   "afterStart": {}
 }
 ```
-2. Launch the game, inside on BroMaker GUI go to `Create New Object` tab, give a name to the file then click Create.
+2. Launch the game, inside of the BroMaker GUI, go to `Create New Object` tab, give a name to the file then click Create.
 
-# Little explication of the keys
+# Little explanation of the keys
 
-inside the JSON you can find multiple keys, each key has a purpose.
+Inside the JSON there are multiple keys and values, and each key has a purpose.
 * `"name"` is the name of the bro
-* `"characterPreset"` is the "base" of the character. It can be a name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
-* `"parameters"` can have some keys that BroMaker will load to make some parts easier. See [Parameters](https://github.com/Gorzon38/Bro-Maker/wiki/Parameters)
+* `"characterPreset"` is the "base" of the character. It can be the name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
+* `"parameters"` has keys which can be enabled or disabled to make some things easier to do. See [Parameters](https://github.com/Gorzon38/Bro-Maker/wiki/Parameters)
 
-Then you have before and after Awake/Start. They are called before or after, depending on what's in the name, the method [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
-Inside them, you put the variable name and the value you desired to assign to it.  
+Then you have before and after Awake/Start. They are called before or after the methods [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
+Inside them, you put the variable name and the value you want to assign to it.  
 e.g.
 ```json
 {
@@ -37,7 +37,7 @@ e.g.
 
 # Variables
 
-To see what variable you can assign value, you can take a look at [this page](https://github.com/Gorzon38/Bro-Maker/wiki/Variables) which have most of the variable.  
+To see what variables you can assign values to, you can take a look at [this page](https://github.com/Gorzon38/Bro-Maker/wiki/Variables) which has most of the variables.  
 To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
 ## Handled types
