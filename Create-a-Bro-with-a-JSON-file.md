@@ -1,4 +1,4 @@
-# Create the file
+# Create the File
 
 There are 2 ways to create the file
 1. Create a file inside `Broforce\Mods\Bromaker\Storage\Bros` then change the extension to `.json`. Insert The following text inside
@@ -7,6 +7,7 @@ There are 2 ways to create the file
   "name": "ExampleName",
   "characterPreset": "CustomHero",
   "parameters": {},
+  "cutscene": {},
   "beforeAwake": {},
   "afterAwake": {},
   "beforeStart": {},
@@ -15,15 +16,16 @@ There are 2 ways to create the file
 ```
 2. Launch the game, inside of the BroMaker GUI, go to `Create New Object` tab, give a name to the file then click Create.
 
-# Little explanation of the keys
+# Explanation of the Keys
 
-Inside the JSON there are multiple keys and values, and each key has a purpose.
+Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"name"` is the name of the bro
 * `"characterPreset"` is the "base" of the character. It can be the name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
 * `"parameters"` has keys which can be enabled or disabled to make some things easier to do. See [Parameters](https://github.com/Gorzon38/Bro-Maker/wiki/Parameters)
+* `"cutscene"` contains variables which control the cutscene that is played when you unlock the character. See [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
+* `"beforeAwake" "afterAwake" "beforeStart" "afterStart"` are called before or after the methods [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
+Inside them, you put the variable name and the value you want to assign to it.
 
-Then you have before and after Awake/Start. They are called before or after the methods [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
-Inside them, you put the variable name and the value you want to assign to it.  
 e.g.
 ```json
 {
@@ -40,7 +42,7 @@ e.g.
 To see what variables you can assign values to, you can take a look at [this page](https://github.com/Gorzon38/Bro-Maker/wiki/Variables) which has most of the variables.  
 To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
-## Handled types
+## Handled Types
 
 * `bool` : true or false
 * `int` : a number (e.g. 123)
@@ -68,7 +70,7 @@ To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 }
 ```
 
-# Change a value of a variable class
+# Change a Value of a Variable Class
 
 Let's say you want to change the damage of a projectile, how do you do it ?  
 To navigate through variables, you need to place a `.` between the variable  
