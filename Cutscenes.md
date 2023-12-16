@@ -16,6 +16,20 @@
 | anim                      | String  | Controls how the sprite and text move during the cutscene. The default should be fine for most cases. | Empty             |
 | playDefaultFanfare        | bool    | Controls whether the default bro unlock music is played or not.                                       | true              |
 
+## Example
+```json
+{
+  "cutscene": {
+    "heading": "Captain Ameribro",
+    "subtitle1": "Joins the Battle!",
+    "headingScale": 0.14,
+    "spritePath": "captainAmeribroCutscene.png",
+    "anim": "Intro_Bro_Brominator",
+    "playCutsceneOnFirstSpawn": true
+  },
+}
+```
+
 ## Possible Values for anim
 
 ```csharp
