@@ -89,6 +89,7 @@ gunSprite
 sprite
 player.hud.avatar
 ```
+Special Icon Texture can be set in parameters.
 
 # Grenade Names
 
