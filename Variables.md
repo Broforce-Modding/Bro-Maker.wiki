@@ -87,9 +87,8 @@ usePrimaryAvatar = true;
 disarmedGunMaterial
 gunSprite
 sprite
-player.hud.avatar
 ```
-Special Icon Texture can be set in parameters.
+Special Icon and Avatar textures can be set in parameters.
 
 # Grenade Names
 
