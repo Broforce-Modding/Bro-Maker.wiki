@@ -37,7 +37,7 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 * 14 - Zipling / Hanging from the ceiling
 * 15 - Pushing animation (unused)
 * 16 - Sidewards dash and downwards dash (unused)
-* 17 - Special
+* 17 - Special grenade throw / Special for a lot of characters but not all.
 * 18 - New ladder climbing frames (unused)
 * 19 - Melee midair
 * 20 - Chimney flip, when you go up and over a corner
