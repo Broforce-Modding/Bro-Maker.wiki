@@ -56,13 +56,6 @@ Intro_Bro_CherryBroling
 Intro_Bro_TimeBro
 Intro_Bro_ColJamesBroddock
 Intro_Bro_BroniversalSoldier
-Intro_Bro_Rambro
-Intro_Bro_Rambro
-Intro_Bro_Rambro
-Intro_Bro_Rambro
-Intro_Bro_Rambro
-Intro_Bro_Rambro
-Intro_Bro_Rambro
 Intro_Bro_Brode
 Intro_Bro_BroMax
 Intro_Bro_DoubleBroSeven
