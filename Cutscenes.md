@@ -8,8 +8,8 @@
 | subtitleScale             | float   | If true add the missing jetpack sprite if a bro uses it.                                              | 0.10              |
 | playCutsceneOnFirstSpawn  | bool    | Determines whether the cutscene will automatically play the first time you spawn as this character.   | false             |
 | spritePath                | String  | Path to the image file that is displayed in the cutscene.                                             | Empty             |
-| spriteSize                | Vector2 |                                                                                                       | 0                 |
-| spriteRect                | Rect    |                                                                                                       | 0                 |
+| spriteSize                | Vector2 | Controls the scaling of the sprite.                                                                   | 0                 |
+| spriteRect                | Rect    | Useful for repositioning sprites without having to try several anims.                                 | 0                 |
 | spriteAnimRateFramesWidth | Vector3 |                                                                                                       | 0                 |
 | barkPath                  | String  | Path to the sound clip that is played to announce the character. Needs to be in .wav format.          | Empty             |
 | fanfarePath               | String  | Path to the music that is played when announcing the character. Needs to be in .wav format.           | Empty             |
@@ -23,12 +23,30 @@
     "heading": "Captain Ameribro",
     "subtitle1": "Joins the Battle!",
     "headingScale": 0.14,
+    "spriteSize":
+    {
+      "x": 1,
+      "y": 1
+    },
+    "spriteRect":
+    {
+      "x": 0,
+      "y": 256,
+      "width": 256,
+      "height": 256
+    },
     "spritePath": "captainAmeribroCutscene.png",
     "anim": "Intro_Bro_Brominator",
     "playCutsceneOnFirstSpawn": true
   },
 }
 ```
+
+Increasing the x value of spriteRect moves the sprite to the left, decreasing it moves it to the right. The value can be negative.
+
+Increasing the y value of spriteRect moves the sprite up, decreasing it moves it down.
+
+These x and y values are actually setting the lower left pixel of the character sprite, so if you alter them too much you can mess up the sprite by cutting off parts of it. If you need to alter the values but can't do so without messing up your character sprite, you'll need to change the image itself to move it in whatever direction you require.
 
 ## Possible Values for anim
 
