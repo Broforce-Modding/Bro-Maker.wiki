@@ -8,6 +8,7 @@ There are 2 ways to create the file
   "characterPreset": "CustomHero",
   "parameters": {},
   "cutscene": {},
+  "abilities": {},
   "beforeAwake": {},
   "afterAwake": {},
   "beforeStart": {},
