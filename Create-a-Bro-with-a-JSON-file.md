@@ -22,8 +22,21 @@ There are 2 ways to create the file
 Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"name"` is the name of the bro
 * `"characterPreset"` is the "base" of the character. It can be the name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
-* `"parameters"` has keys which can be enabled or disabled to make some things easier to do. See [Parameters](https://github.com/Gorzon38/Bro-Maker/wiki/Parameters)
-* `"cutscene"` contains variables which control the cutscene that is played when you unlock the character. See [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
+* `"parameters"` have keys that can be enabled or disabled to make some things easier to do. See [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
+* `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
+* `"abilities"`: contains abilities to call at a certain moment.
+Example:
+```json
+{
+  [...]
+  "abilities": {
+    "GrenadeThrow": ["UseSpecial"]
+  },
+  [...]
+}
+```
+The grenade throw ability is going to be called when the player presses the special key/button.
+
 * `"beforeAwake" "afterAwake" "beforeStart" "afterStart"` are called before or after the methods [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
 Inside them, you put the variable name and the value you want to assign to it.
 
