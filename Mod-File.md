@@ -21,13 +21,13 @@ Example from Bronobi:
 }
 ```
 
-`"Name"`: The name of the mod.
-`"Version"`: Version of the mod
-`"BroMakerVersion"`: Minimum version of BroMaker required to load the mod.
-`"Author"`: The author of the mod
-`"Assemblies"`: Custom Assemblies (.dll files), needed for the mod to work. Must be a file path that starts at the folder of the mod file.
-`"CustomBros"`: Custom Bros files which are going to be loaded. Must be a file path that starts at the folder of the mod file
-`"Abilities"`: Abilities files to load. Must be a file path that starts at the folder of the mod file
+`"Name"`: The name of the mod.  
+`"Version"`: Version of the mod.  
+`"BroMakerVersion"`: Minimum version of BroMaker required to load the mod.  
+`"Author"`: The author of the mod.  
+`"Assemblies"`: Custom Assemblies (.dll files), needed for the mod to work. Must be a file path that starts at the folder of the mod file.  
+`"CustomBros"`: Custom Bros files which are going to be loaded. Must be a file path that starts at the folder of the mod file.  
+`"Abilities"`: Abilities files to load. Must be a file path that starts at the folder of the mod file.  
 
 Bronobi Hierachi is:
 ```
