@@ -8,11 +8,38 @@ In order to do this, I would recommend you use BroMakerLib's ResourcesController
 
 This class which is builtin to BroMakerLib has several useful methods for loading sprites and AudioClips.
 
-The main methods I would recommend that you use for loading custom sprites are GetMaterial(string filePath) or GetMaterial(string path, string fileName). These methods will use the default shader that most Broforce objects use, and they will also store the material in a cache so that they doesn't have to reload it from the file every time your bro is respawned. So if you use these methods, you don't have to worry about adding in your own caching system, you can just call them and have the results automatically cached.
+<br></br>
 
-The main methods I would recommend that you use for loading AudioClips are GetAudioClip(string filePath) or GetAudioClip(string path, string fileName). These methods also cache the results similar to the previous ones. The only caveat to watch out for is that if you expect that these AudioClips may be played several times simultaneously, for example if you have multiple people all using the same custom bro, then if the same AudioClip is played more than once, it will glitch out. If this is something you expect might happen then you should use the CreateAudioClip method instead, which will avoid using the cache and create unique AudioClips each time, which will avoid that issue.
+The main methods I would recommend that you use for loading custom sprites are 
+```csharp
+public static Material GetMaterial(string filePath);
+public static Material GetMaterial(string path, string fileName);
+```
+These methods will use the default shader that most Broforce objects use, and they will also store the material in a cache so that they doesn't have to reload it from the file every time your bro is respawned. So if you use these methods, you don't have to worry about adding in your own caching system, you can just call them and have the results automatically cached.
 
-If you need to create a sprite which has transparent pixels, you should use the CreateMaterial(string filePath, Shader shader) and pass in the Particle_AlphaBlend shader that is defined in the ResourcesController class. Something to watch out for though is that the GameObject that your custom sprite is attached to may need to have its layer changed. I've found that layer 28 works.
+<br></br>
+
+The main methods I would recommend that you use for loading AudioClips are 
+```csharp
+public static AudioClip GetAudioClip(string filePath);
+public static AudioClip GetAudioClip(string path, string fileName);
+```
+These methods also cache the results similar to the previous ones. The only caveat to watch out for is that if you expect that these AudioClips may be played several times simultaneously, for example if you have multiple people all using the same custom bro, then if the same AudioClip is played more than once, it will glitch out. If this is something you expect might happen then you should use the 
+```csharp
+public static AudioClip CreateAudioClip(string filePath);
+public static AudioClip CreateAudioClip(string path, string fileName);
+```
+methods instead, which will avoid using the cache and create unique AudioClips each time, which will avoid that issue.
+
+<br></br>
+
+If you need to create a sprite which has transparent pixels, you should use the 
+```csharp
+public static Material CreateMaterial(string filePath, Shader shader);
+```
+method and pass in the Particle_AlphaBlend shader that is defined in the ResourcesController class. Something to watch out for though is that the GameObject that your custom sprite is attached to may need to have its layer changed. I've found that layer 28 works.
+
+<br></br>
 
 # Changing Sprites of Objects
 
