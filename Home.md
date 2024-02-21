@@ -5,9 +5,16 @@ This wiki aims to explain how to make a custom Bro through the mod BroMaker.
 # Requirements
 
 * The mod [BroMaker](https://www.nexusmods.com/broforce/mods/13)
+* [RocketLib](https://www.nexusmods.com/broforce/mods/9)
+* [Unity Mod Manger](https://www.nexusmods.com/site/mods/21)
 * A PC
 
-If you want to know how Vanilla Bros work, you can use [dnSpy](https://github.com/dnSpy/dnSpy) to look through the game's code.
+# The Two Methods for Creating Bros
 
-[Create a mod file](https://github.com/Gorzontrok/Bro-Maker/wiki/Mod-File)  
-[Create a Bro with JSON](https://github.com/Gorzontrok/Bro-Maker/wiki/Create-a-Bro-with-a-JSON-file)
+Custom Bros can either be created entirely in JSON, or via a combination of JSON and programming. 
+
+If you choose to [create a bro via only JSON](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File), you'll be limited to a primary attack which fires projectiles, and only projectiles that exist in the base game. The special will be limited to only throwing grenades, and only those that exist in the base game. The melee will be limited to the melees that exist in the base game.
+
+If you choose to [create a bro via programming](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-Programming), anything is possible.
+
+Both methods still require a [mod file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) to function.
