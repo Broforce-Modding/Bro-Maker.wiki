@@ -29,7 +29,7 @@ Example from Bronobi:
 `"CustomBros"`: Custom Bro JSON files which are going to be loaded. Must be a file path that starts at the folder of the mod file.  
 `"Abilities"`: Ability JSON files to load. Must be a file path that starts at the folder of the mod file.  
 
-Bronobi Hierachi is:
+Bronobi's File Hierachy is:
 ```
 Bronobi/
 - gz.bronobi.mod.json
