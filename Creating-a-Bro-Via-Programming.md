@@ -39,7 +39,7 @@ If you add that code to your Visual Studio Project, compile it, and then [create
 # Other Details
 
 * [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality)
-* [Loading Custom Sprites](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites)
+* [Loading Custom Sprites and Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-and-Custom-Audio)
 * [Creating Custom Projectiles](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-Custom-Projectiles)
 
 ## Automatically Loading Changes to .dll Files
