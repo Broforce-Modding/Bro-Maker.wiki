@@ -20,7 +20,7 @@ The black lines that separate each frame mark the last pixel that shows up for t
 
 Here's what all the numbers indicate, I would recommend viewing the labeled image in GIMP to see everything easier:
 
-* 0 - First frame used for standing still, others are old frames (unused except first)
+* 0 - First frame used for standing still, others are used for ladder climbing
 * 1 - Death animation
 * 2 - Crouch animation
 * 3 - Body parts used when blown up / crushed
