@@ -6,6 +6,7 @@
   * ### [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
   * ### [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets)
 * ### [Creaing a Bro Via Programming](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-Programming)
+  * ### [Viewing Broforce's Code](https://github.com/Gorzontrok/Bro-Maker/wiki/Viewing-Broforce's-Code)
   * ### [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality)
   * ### [Loading Custom Sprites and Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-and-Custom-Audio)
   * ### [Creating Custom Projectiles](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-Custom-Projectiles)
