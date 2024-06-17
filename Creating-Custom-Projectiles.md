@@ -81,3 +81,5 @@ The this.projectile should be replaced with whatever you've called the variable 
 The SpawnProjectileLocally function won't work for custom Grenades, instead you'll want to use the SpawnGrenadeLocally function.
 
 It's important to use the Spawn___Locally functions because custom Projectiles and custom Bros don't work with functions that try to spawn them over the network. This also means that you'll want to override the default FireWeapon method to make sure it isn't trying to spawn your Projectile over the network.
+
+Something to note is that if you spawn a Projectile using a disabled prefab, the prefab will have its Awake() and Start() functions called immediately, even before the Fire function. However if you create it using a prefab with a deactivated GameObject, the Awake() and Start() functions won't be called until you call SetActive on the GameObject.
