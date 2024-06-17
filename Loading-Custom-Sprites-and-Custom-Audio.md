@@ -33,11 +33,7 @@ methods instead, which will avoid using the cache and create unique AudioClips e
 
 <br></br>
 
-If you need to create a sprite which has transparent pixels, you should use the 
-```csharp
-public static Material CreateMaterial(string filePath, Shader shader);
-```
-method and pass in the Particle_AlphaBlend shader that is defined in the ResourcesController class. Something to watch out for though is that the GameObject that your custom sprite is attached to may need to have its layer changed. I've found that layers 5, 19, and 28 work. Layers 5 and 28 make the object appear in front of certain objects like grass and the railings on bridges, which objects normally don't appear in front of. Layer 19 makes the object appear behind these objects, so it's probably the most useful.
+If you need to create a sprite which has transparent pixels, you should make sure to change the layer of the GameObject to which your sprite is attached to a layer that supports transparency. I've found that layers 5, 19, and 28 work. Layers 5 and 28 make the object appear in front of certain objects like grass and the railings on bridges, which objects normally don't appear in front of. Layer 19 makes the object appear behind these objects, so it's probably the most useful.
 
 <br></br>
 
