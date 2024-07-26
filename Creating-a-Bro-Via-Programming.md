@@ -7,6 +7,7 @@ First you'll want to setup your development environment. Here are some of the to
 * [RuntimeUnityEditor - A very useful tool for debugging game objects in game](https://github.com/ManlyMarco/RuntimeUnityEditor)
 * [GIMP - A tool for creating spritesheets](https://www.gimp.org/)
   * See our [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets) wiki page for more info about Broforce spritesheets
+* [AssetStudio - A tool for extracting assets from Unity Games](https://github.com/Perfare/AssetStudio)
 
 
 After you've installed at the very least Visual Studio or some alternative, I would recommend looking at my [Github Repo](https://github.com/alexneargarder/BroforceMods) to see some of the custom bros I've created as examples.
