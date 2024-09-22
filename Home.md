@@ -6,7 +6,7 @@ This wiki aims to explain how to make a custom Bro through the mod BroMaker.
 
 * The mod [BroMaker](https://www.nexusmods.com/broforce/mods/13)
 * [RocketLib](https://www.nexusmods.com/broforce/mods/9)
-* [Unity Mod Manger](https://www.nexusmods.com/site/mods/21)
+* [Unity Mod Manager](https://www.nexusmods.com/site/mods/21)
 * A PC
 
 # The Two Methods for Creating Bros
