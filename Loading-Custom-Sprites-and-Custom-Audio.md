@@ -6,16 +6,15 @@ In order to do this, I would recommend you use BroMakerLib's ResourcesController
 
 # ResourcesController.cs
 
-This class which is builtin to BroMakerLib has several useful methods for loading sprites and AudioClips.
+The ResourcesController class, which is builtin to BroMakerLib, has several useful methods for loading sprites and AudioClips.
 
 <br></br>
-
 The main methods I would recommend that you use for loading custom sprites are 
 ```csharp
 public static Material GetMaterial(string filePath);
 public static Material GetMaterial(string path, string fileName);
 ```
-These methods will use the default shader that most Broforce objects use, and they will also store the material in a cache so that they doesn't have to reload it from the file every time your bro is respawned. So if you use these methods, you don't have to worry about adding in your own caching system, you can just call them and have the results automatically cached.
+These methods will use the default shader that most Broforce objects use, and they will also store the material in a cache so that they don't have to reload it from the file every time your bro is respawned. So if you use these methods, you don't have to worry about adding in your own caching system, you can just call them and have the results automatically cached.
 
 <br></br>
 
