@@ -53,7 +53,7 @@ That way you don't have to manually copy the .dll file over every time you make 
 
 del "%BROPATH%\Brostbuster\\*.cache"
 
-You may also notice that I have an variable there for %BROPATH%. I have this setup to shorten the path and also in case we change the path where Custom Bros are stored again sometime in the future. If you're using my Bro Template script then you'll want to either replace this variable with the path to your BroMaker_Storage folder, or just set it up as an Environment Variable on your system.
+You may also notice that I have a variable there for %BROPATH%. I have this setup to shorten the path and also in case we change the path where Custom Bros are stored again sometime in the future. If you're using my Bro Template script then you'll want to either replace this variable with the path to your BroMaker_Storage folder, or just set it up as an Environment Variable on your system.
 
 Another method to do all of this is to have Visual Studio run a command that copies your .dll to wherever you need it, which you can do with the XCOPY command.
 
