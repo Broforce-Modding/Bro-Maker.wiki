@@ -35,7 +35,67 @@ namespace Bro_Template
 }
 ```
 
-If you add that code to your Visual Studio Project, compile it, and then [create a small JSON file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) and [mod file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) to load your assembly, and then place all those files in a folder in your BroMaker_Storage folder, you'll have a starting off point for creating your bro. With only this code, your bro will basically behave exactly the same as Rambro.
+You should add that code to your Visual Studio Project, compile it, and then [create a small JSON file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) such as this:
+```json
+{
+  "name": "Bro Template",
+  "characterPreset": "Bro Template",
+  "parameters": {
+    "BetterAnimation": true,
+    "SpecialIcons": "special.png",
+    "Avatar": "avatar.png",
+  },
+  "cutscene": {
+    "heading": "Bro Template",
+    "subtitle1": "Joins the Battle!",
+    "headingScale": 0.14,
+    "spriteRect":
+    {
+     "x": 0,
+     "y": 256,
+     "width": 256,
+     "height": 256
+    },
+    "spritePath": "cutscene.png",
+    "anim": "Intro_Bro_Rambro",
+    "playCutsceneOnFirstSpawn": true
+  },
+  "beforeAwake": {
+    "speed": 130,
+    "fireRate": 0.1,
+    "canChimneyFlip": true,
+    "originalSpecialAmmo": 1
+  },
+  "afterAwake": {},
+  "beforeStart": {
+    "sprite": "sprite.png",
+    "gunSprite": "gunSprite.png"
+  },
+  "afterStart": {
+    
+  }
+}
+```
+Note that you'll need all the .png files that are specified above. If you haven't drawn these yet, then you could use [these placeholders](https://github.com/alexneargarder/BroforceMods/tree/master/Scripts/Bro%20Template), or you can just delete the lines that are setting them.
+
+You also need a [mod file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) to load your assembly, which should look like this:
+```json
+{
+  "Version": "1.0.0",
+  "BroMakerVersion": "2.4.0",
+  "Name": "Bro Template",
+  "Author": "yourname",
+  "CustomBros":[
+    "Bro Template.json"
+  ],
+  "Assemblies": [
+    "Bro Template.dll"
+  ]
+}
+```
+Make sure this file has the .mod.json file extension.
+
+Then place all those files in a folder in your BroMaker_Storage folder, and you should be able to load your bro in-game. With only this code, your bro will basically behave exactly the same as Rambro. 
 
 # Other Details
 
