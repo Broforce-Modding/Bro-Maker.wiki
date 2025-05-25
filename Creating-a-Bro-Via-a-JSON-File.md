@@ -1,7 +1,7 @@
 # Create the File
 
 There are 2 ways to create the file
-1. Create a file inside `Broforce\BroMaker_Storage` then change the extension to `.json`. Insert The following text inside
+1. Create a file inside `Broforce\BroMaker_Storage\nameofyourbro` then change the extension to `.json`. Insert The following text inside
 ```json
 {
   "name": "ExampleName",
@@ -20,9 +20,9 @@ There are 2 ways to create the file
 # Explanation of the Keys
 
 Inside the JSON there are multiple keys and values. Each has its purpose.
-* `"name"` is the name of the bro
-* `"characterPreset"` is the "base" of the character. It can be the name of a vanilla bro or a custom preset such as "CustomHero" or "SwordHero"
-* `"parameters"` have keys that can be enabled or disabled to make some things easier to do. See [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
+* `"name"` is the name of the bro as it appears in BroMaker's menus
+* `"characterPreset"` is the "base" of the character. It can be the name of a [vanilla bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Vanilla-Bro-Presets) or a custom preset that you've created via programming.
+* `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
 * `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
 * `"abilities"`: contains abilities to call at a certain moment.
 Example:
