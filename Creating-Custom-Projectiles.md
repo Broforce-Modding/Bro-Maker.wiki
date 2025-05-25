@@ -39,15 +39,6 @@ Your Projectile class should look something like this probably:
 			storedSprite = sprite;
 
 			base.Awake();
-
-			this.damageType = DamageType.Normal;
-
-			this.damage = 3;
-
-			this.damageInternal = this.damage;
-			this.fullDamage = this.damage;
-
-			this.life = 0.30f;
 		}
     }
 ```
