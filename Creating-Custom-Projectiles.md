@@ -28,9 +28,9 @@ Your Projectile class should look something like this probably:
 			renderer.material = storedMat;
 
 			SpriteSM sprite = this.gameObject.GetComponent<SpriteSM>();
-                        // Replace 16 with the height of your actual sprite file
-			sprite.lowerLeftPixel = new Vector2(0, 16);
                         // Replace (16, 16) with the (width, height) of your actual sprite file
+                        // or if you're making an animated projectile then this should be the size of one frame of your animation
+			sprite.lowerLeftPixel = new Vector2(0, 16);
 			sprite.pixelDimensions = new Vector2(16, 16);
 
 			sprite.plane = SpriteBase.SPRITE_PLANE.XY;
@@ -45,8 +45,6 @@ Your Projectile class should look something like this probably:
 		}
     }
 ```
-
-If you want to change how big the sprite looks in game, you should change the sprite.width and sprite.height values. The sprite.pixelDimensions is for loading the actual sprite and should only be changed if you're using a different size sprite. sprite.offset can be changed to line up the sprite better with the hitbox of the object.
 
 # Creating a Custom Projectile Prefab
 
