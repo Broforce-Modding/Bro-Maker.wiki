@@ -72,7 +72,23 @@ lastFiredProjectile.enabled = true;
 ```
 The this.projectile should be replaced with whatever you've called the variable that is storing your Projectile prefab. It's important to make sure you set enabled to true after you've fired the Projectile, because I think with the way we create them, for some reason they just don't get set to enabled when you fire them. This problem doesn't seem to exist with the base game Projectiles for whatever reason. 
 
-The SpawnProjectileLocally function won't work for custom Grenades, instead you'll want to use the SpawnGrenadeLocally function.
+x and y should be replaced with the location you want the projectile to spawn, which is usually an offset of your character's position, for example:
+```csharp
+base.X + base.transform.localScale.x * 10f, base.Y + 8f
+```
+
+xSpeed and ySpeed should be replaced by the speed of your object when it spawns, for example:
+```csharp
+base.transform.localScale.x * 300f, 100f
+```
+
+If you want to add spread to your projectiles you could do something like this for the ySpeed:
+```csharp
+(float)UnityEngine.Random.Range(-20, 20)
+```
+
+<br>
+Note that the SpawnProjectileLocally function won't work for custom Grenades, instead you'll want to use the SpawnGrenadeLocally function.
 
 It's important to use the Spawn___Locally functions because custom Projectiles and custom Bros don't work with functions that try to spawn them over the network. This also means that you'll want to override the default FireWeapon method to make sure it isn't trying to spawn your Projectile over the network.
 
