@@ -172,11 +172,10 @@ ShellHeavyEvil
 
 # Bro-Specific Variables
 
-## Robocop
+## Ash Brolliams
 ```csharp
-scanningRange = 10f;
-chargeTimePerBulletFired = 0.075f;
-specialCooldownDelay = 0.13f;
+// Textures
+bloodyAvatar
 ```
 ## Bro Ceasar
 ```csharp
@@ -215,9 +214,8 @@ specialCooldownDelay = 0.13f
 ```csharp
 miniGunFireDelay = 1.25f;
 pushBackForceM = 1f;
-```
-### Textures
-```
+
+// Textures
 metalBrominator
 humanBrominator
 metalGunBrominator
@@ -228,19 +226,6 @@ brominatorRobotAvatar
 ## Bromando
 ```csharp
 barageCount = 4;
-```
-## Seth Brondle
-```csharp
-checkCeilingForHangRadius = 6;
-```
-### Textures
-```
-teleportInAnimation
-teleportOutAnimation
-coveredInBloodMaterial
-openMouthMaterial
-openMouthBloodyMaterial
-```
 ## Bronnar Jensen
 ```csharp
 shootGrenadeSpeedY = 60f;
@@ -252,4 +237,23 @@ groundSwordDamage = 10;
 enemySwordDamage = 8;
 sliceVolume = 0.7f;
 wallHitVolume = 0.6f;
+```
+
+## Robocop
+```csharp
+scanningRange = 10f;
+chargeTimePerBulletFired = 0.075f;
+specialCooldownDelay = 0.13f;
+```
+
+## Seth Brondle
+```csharp
+checkCeilingForHangRadius = 6;
+
+// Textures
+teleportInAnimation
+teleportOutAnimation
+coveredInBloodMaterial
+openMouthMaterial
+openMouthBloodyMaterial
 ```
