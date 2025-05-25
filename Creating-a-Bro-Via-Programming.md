@@ -2,7 +2,7 @@
 
 First you'll want to setup your development environment. Here are some of the tools I would recommend:
 
-* [Visual Studio 2019 or later](https://visualstudio.microsoft.com/)
+* [Visual Studio 2022](https://visualstudio.microsoft.com/)
 * [Dnspy - A tool for viewing the game's code](https://github.com/dnSpy/dnSpy)
 * [RuntimeUnityEditor - A very useful tool for debugging game objects in game](https://github.com/ManlyMarco/RuntimeUnityEditor)
 * [GIMP - A tool for creating spritesheets](https://www.gimp.org/)
