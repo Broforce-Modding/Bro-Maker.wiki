@@ -23,7 +23,7 @@ Your Projectile class should look something like this probably:
 			MeshRenderer renderer = this.gameObject.GetComponent<MeshRenderer>();
 
 			string directoryPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-		        storedMat = ResourcesController.GetMaterial(directoryPath, "TranqDarts1.png");
+		        storedMat = ResourcesController.GetMaterial(directoryPath, "YourProjectileSprite.png");
 
 			renderer.material = storedMat;
 
