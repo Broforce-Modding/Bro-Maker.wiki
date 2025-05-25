@@ -1,3 +1,4 @@
+These are the variables that can be set in the "parameters" section of a bro's json file:
 | Variable Name   | Type   | Purpose                                                    |
 |-----------------|--------|------------------------------------------------------------|
 | SpecialIcons    | String | Give a path to a sprite sheet for custom special icons.    |
