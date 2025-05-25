@@ -5,6 +5,7 @@
   * ### [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
   * ### [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
   * ### [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets)
+  * ### [Vanilla Bro Presets](https://github.com/Gorzontrok/Bro-Maker/wiki/Vanilla-Bro-Presets)
 * ### [Creaing a Bro Via Programming](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-Programming)
   * ### [Viewing Broforce's Code](https://github.com/Gorzontrok/Bro-Maker/wiki/Viewing-Broforce's-Code)
   * ### [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality)
