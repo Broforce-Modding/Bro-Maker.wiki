@@ -68,7 +68,7 @@ By default I think GameObjects are enabled when you create them, and this object
 Finally when you want to actually spawn the Projectile when your character does a specific action, like shooting, using their special, or meleeing, you'll want to do something like this:
 ```csharp
 Projectile lastFiredProjectile = ProjectileController.SpawnProjectileLocally(this.projectile, this, x, y, xSpeed, ySpeed, base.playerNum) as Projectile;
-Projectile lastFiredProjectile.enabled = true;
+lastFiredProjectile.enabled = true;
 ```
 The this.projectile should be replaced with whatever you've called the variable that is storing your Projectile prefab. It's important to make sure you set enabled to true after you've fired the Projectile, because I think with the way we create them, for some reason they just don't get set to enabled when you fire them. This problem doesn't seem to exist with the base game Projectiles for whatever reason. 
 
