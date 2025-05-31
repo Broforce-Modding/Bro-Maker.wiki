@@ -18,7 +18,7 @@ If you open that file you'll see it is split into two layers with the Outlines l
 
 The black lines that separate each frame mark the last pixel that shows up for the frame to the left of them. So the lines on the right and bottom of the first frame will show up on that frame.
 
-Here's what all the numbers indicate, I would recommend viewing the labeled image in GIMP to see everything easier:
+Here's what all the numbers indicate, I would recommend viewing the labeled image in GIMP to see everything easier, it's much better suited for closely inspecting pixel art than normal image viewers:
 
 * 0 - First frame used for standing still, others are used for ladder climbing
 * 1 - Death animation
