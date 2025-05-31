@@ -12,3 +12,4 @@
   * ### [Loading Custom Sprites and Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-and-Custom-Audio)
   * ### [Creating Custom Projectiles](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-Custom-Projectiles)
   * ### [Unity Layers](https://github.com/Gorzontrok/Bro-Maker/wiki/Unity-Layers)
+  * ### [Debugging](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging)
