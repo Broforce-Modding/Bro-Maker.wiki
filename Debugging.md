@@ -12,8 +12,7 @@ using BroMakerLib.Loggers;
 BMLogger.Log( "Hello World!" );
 ```
 
-<br><br>
-
+<br>
 These messages will appear in the Unity Mod Manager log, which you view by opening the Unity Mod Manager window in game and going to the Logs tab.
 You can also view the log by opening the Log.txt file, which gets written here:
 ```text
@@ -48,8 +47,6 @@ From here you can look through all the variables / functions your bro has, and a
 
 So let's say I want to try adjusting my bro's fire rate, but I don't want to have to close and reopen the game every time I make a change. I can simply filter for it at the top, or scroll through until I find it, and then set my own value:
 ![image](https://github.com/user-attachments/assets/c98f375a-70a1-4c41-83ad-9364710147be)
-
-<br>
 
 ### Time Control
 
