@@ -97,13 +97,15 @@ Make sure this file has the .mod.json file extension.
 
 Then place all those files in a folder in your BroMaker_Storage folder, and you should be able to load your bro in-game. With only this code, your bro will basically behave exactly the same as Rambro. 
 
-# Other Details
+# Next Steps
 
 * [Viewing Broforce's Code](https://github.com/Gorzontrok/Bro-Maker/wiki/Viewing-Broforce's-Code)
 * [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality)
 * [Loading Custom Sprites and Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-and-Custom-Audio)
 * [Creating Custom Projectiles](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-Custom-Projectiles)
 * [Unity Layers](https://github.com/Gorzontrok/Bro-Maker/wiki/Unity-Layers)
+* [Debugging](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging)
+
 
 ## Automatically Loading Changes to .dll Files
 
