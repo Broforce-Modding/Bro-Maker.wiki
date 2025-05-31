@@ -25,7 +25,7 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 * 2 - Crouch animation
 * 3 - Body parts used when blown up / crushed
 * 4 - Old knife climbing frames (unused)
-* 5 - Highfive, first 3 are the set up for the high five, then it pauses on the 3rd one while waiting for a partner to high five back, if no high five is received, the rest of the animation plays instead
+* 5 - Highfive, first 3 are the set up for the high five, then it pauses on the 3rd one while waiting for a partner to high five back. Once a high five is received or the button is released, the rest of the animation plays 
 * 6 - Melee while standing on the ground
 * 7 - Normal walking
 * 8 - Walking while in one tile gap
@@ -34,14 +34,14 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 * 11 - Jump standing still
 * 12 - Knife climbing on walls
 * 13 - Sprinting on ground
-* 14 - Zipling / Hanging from the ceiling
+* 14 - Ziplinig / Hanging from the ceiling
 * 15 - Pushing animation (unused by default, can be enabled with modding)
 * 16 - Sidewards dash and downwards dash (unused)
 * 17 - Special grenade throw / Special for a lot of characters but not all.
 * 18 - New ladder climbing frames (unused by default, can be enabled with modding)
 * 19 - Melee midair
-* 20 - Chimney flip, when you go up and over a corner
-* 21 - Flexing, called gesture in game
+* 20 - Chimney flip (the move where you go up and over a corner)
+* 21 - Flexing (called gesture in game's code)
 * 22 - In the middle of air jump flex
 * 23 - Start of air jump flex
 * 24 - Start of air jump slam
