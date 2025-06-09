@@ -57,7 +57,7 @@ The > and || buttons are for resuming and pausing the game. The 1.00, controls t
 
 These options are useful for debugging quick moving objects, such as any of the projectiles in the game, or for slowing down the playback of an animation to get a better idea of how it looks and make sure all the frames are playing.
 
-The pause is also very useful for when you want to examine an object in the inspector.
+The pause function is also very useful for when you want to examine an object in the inspector or change its values. You can pause the game, middle-click on a projectile, and set whatever values you want to test, before resuming and seeing how they affect it.
 
 
 
