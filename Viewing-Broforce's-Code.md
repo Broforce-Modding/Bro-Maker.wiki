@@ -6,4 +6,6 @@ C:\Program Files (x86)\Steam\steamapps\common\Broforce\Broforce_beta_Data\Manage
 ```
 Then expand the Assembly-CSharp section, Assembly-CSharp.dll section, and the section just labeled "-", and there you'll be able to see all of Broforce's classes.
 
+If you want to look at the code for a particular game object, but you're not sure what it's called in the game's code, then you can use the [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor) tool in-game to see what the class is called. I go over how to use this tool in the [debugging](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging) page of this wiki.
+
 ![](https://i.imgur.com/uDA06HT.png)
