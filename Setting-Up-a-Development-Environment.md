@@ -2,7 +2,7 @@
 
 You'll want to install most if not all of the following tools.
 
-<br>
+---
 
 ### Required Tools
 * [Visual Studio 2022](https://visualstudio.microsoft.com/)
