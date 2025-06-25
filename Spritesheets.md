@@ -6,13 +6,13 @@
 * The avatar, which is shown in the bottom left of the screen
 * The intro cutscene avatar
 
-Most of these are self explanatory. You can find all of these sheets for Rambro [here](https://github.com/Gorzontrok/Bro-Maker/tree/main/Example%20Spritesheets).
+Most of these are self explanatory. You can find all of these sheets for Rambro [here](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/Example%20Spritesheets).
 
 I would recommend using [GIMP](https://www.gimp.org/) for creating your own sheets. It's free and has a lot of useful tools.
 
 # Explanation of Main Spritesheet
 
-The main sheet is the only one which may be a bit confusing, so I included a labeled version of it in the [example spritesheets](https://github.com/Gorzontrok/Bro-Maker/blob/main/Example%20Spritesheets/rambroAnimLabeled.png), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
+The main sheet is the only one which may be a bit confusing, so I included a labeled version of it in the [example spritesheets](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.png), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
 
 If you open that file you'll see it is split into two layers with the Outlines layer including all the numbers and outlines. This can be toggled on / off so you can keep it on your main spritesheet file to use as a reference, and simply turn it off when you want to export the actual spritesheet for the game to load. You can also copy and paste the layer onto other character's spritesheets. Some of the numbers may not match up with certain character's spritesheets, but for the most part they should.
 
@@ -50,4 +50,4 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 
 The animations above and below the flexing animation are all unused gesture animations which aren't present on characters other than Rambro. If you use RocketLib you can bind keys and actually use these animations, but otherwise they are unused.
 
-![Rambro Labeled Spritesheet](https://github.com/Gorzontrok/Bro-Maker/blob/main/Example%20Spritesheets/rambroAnimLabeled.png)
+![Rambro Labeled Spritesheet](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.png)
