@@ -1,8 +1,8 @@
 Viewing Broforce's code requires a decompilation program such as [dnSpy.](https://github.com/dnSpy/dnSpy)
 
-In order to use dnSpy to view Broforce's code, you have to open the Assembly-CSharp.dll file in dnspy which is located at 
+In order to use dnSpy to view Broforce's code, you have to open dnSpy, click File, click Open..., and select Broforce's Assembly-CSharp.dll, which will likely be located here:
 ```text
-C:\Program Files (x86)\Steam\steamapps\common\Broforce\Broforce_beta_Data\Managed
+C:\Program Files (x86)\Steam\steamapps\common\Broforce\Broforce_beta_Data\Managed\Assembly-CSharp.dll
 ```
 Then expand the Assembly-CSharp section, Assembly-CSharp.dll section, and the section just labeled "-", and there you'll be able to see all of Broforce's classes.
 
