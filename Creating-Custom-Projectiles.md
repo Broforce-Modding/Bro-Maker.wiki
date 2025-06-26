@@ -8,9 +8,14 @@ Grenades don't actually inherit from the Projectile class, and they have some ot
 
 SachelPack inherits from Projectile, so they are pretty similar, but they have some extra code for sticking to enemies and walls that can be useful.
 
-# Creating a Custom Projectile Class
+# Creating a Custom Projectile
 
-Creating custom projectiles isn't too difficult, although BroMaker doesn't really provide any additional support like it does for creating Custom Bros. First you'll want to create a class that inherits from Projectile, Grenade, or SachelPack. Or you can inherit from some other more specific Projectile if you want to make a similar Projectile to an existing one with slightly different behavior.
+Creating custom projectiles isn't too difficult. BroMaker provides the following classes that you can inherit from:
+* `BroMakerLib.CustomObjects.Projectiles.CustomProjectile`
+* `BroMakerLib.CustomObjects.Projectiles.CustomGrenade`
+* `BroMakerLib.CustomObjects.Projectiles.CustomSachelPack`
+
+These classes provide some additional utilities to ease the creation of custom projectiles, but using them is not required. You can instead inherit from one of the base game's classes, which may be a good idea if you want to mostly copy an existing projectile with some slight modifications. But keep in mind you may need to add some additional code to handle some of the things that BroMaker's custom classes do.
 
 Your Projectile class should look something like this probably:
 ```csharp
