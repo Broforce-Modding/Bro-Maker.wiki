@@ -21,9 +21,9 @@ There are 2 ways to create the file
 
 Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"name"` is the name of the bro as it appears in BroMaker's menus
-* `"characterPreset"` is the "base" of the character. It can be the name of a [vanilla bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Vanilla-Bro-Presets) or a custom preset that you've created via programming.
-* `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
-* `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
+* `"characterPreset"` is the "base" of the character. It can be the name of a [[vanilla bro|Vanilla Bro Presets]] or a custom preset that you've created via programming.
+* `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [[Parameters]]
+* `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [[Cutscenes]]
 * `"abilities"`: contains abilities to call at a certain moment.
 Example:
 ```json
