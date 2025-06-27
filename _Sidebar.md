@@ -9,7 +9,7 @@
 * ### [[Creating a Bro Via Programming]]
   * ### [[Setting up a Development Environment]]
   * ### [[Creating a New Custom Bro]]
-    * ### [[Using the create-bro.py Script]]
+    * ### [[Using the create-bro.py Script|Using-the-create‐bro.py-Script]]
     * ### [[Manual Setup]]
   * ### [[Viewing Broforce's Code]]
   * ### [[Overriding Methods to Add New Functionality]]
