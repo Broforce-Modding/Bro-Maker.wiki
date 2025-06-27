@@ -54,7 +54,7 @@ e.g.
 # Variables
 
 To see what variables you can assign values to, you can take a look at [[this page|Variables]] which has most of the variables.  
-To find more you can use [DnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
+To find more you can use [dnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
 ## Handled Types
 
