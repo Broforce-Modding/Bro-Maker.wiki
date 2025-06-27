@@ -1,19 +1,19 @@
-* ### [Home](https://github.com/Gorzontrok/Bro-Maker/wiki/Home)
-* ### [Creating a Mod File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File)
-* ### [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)
-  * ### [Variables](https://github.com/Gorzontrok/Bro-Maker/wiki/Variables)
-  * ### [Parameters](https://github.com/Gorzontrok/Bro-Maker/wiki/Parameters)
-  * ### [Cutscenes](https://github.com/Gorzontrok/Bro-Maker/wiki/Cutscenes)
-  * ### [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets)
-  * ### [Vanilla Bro Presets](https://github.com/Gorzontrok/Bro-Maker/wiki/Vanilla-Bro-Presets)
-* ### [Creaing a Bro Via Programming](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-Programming)
-  * ### [Setting up a Development Environment](https://github.com/Gorzontrok/Bro-Maker/wiki/Setting-Up-a-Development-Environment)
-  * ### [Creating a New Custom Bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-New-Custom-Bro)
-    * ### [Using the create-bro.py Script](https://github.com/Gorzontrok/Bro-Maker/wiki/Using-the-create%E2%80%90bro-Script)
-    * ### [Manual Setup](https://github.com/Gorzontrok/Bro-Maker/wiki/Manual-Setup)
-  * ### [Viewing Broforce's Code](https://github.com/Gorzontrok/Bro-Maker/wiki/Viewing-Broforce's-Code)
-  * ### [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality)
-  * ### [Loading Custom Sprites and Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-and-Custom-Audio)
-  * ### [Creating Custom Projectiles](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-Custom-Projectiles)
-  * ### [Debugging](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging)
-  * ### [FAQ & Common Issues](https://github.com/Gorzontrok/Bro-Maker/wiki/FAQ-&-Common-Issues)
+* ### [[Home|Home]]
+* ### [[Creating a Mod File|Creating-a-Mod-File]]
+* ### [[Creating a Bro Via a JSON File|Creating-a-Bro-Via-a-JSON-File]]
+  * ### [[Variables|Variables]]
+  * ### [[Parameters|Parameters]]
+  * ### [[Cutscenes|Cutscenes]]
+  * ### [[Spritesheets|Spritesheets]]
+  * ### [[Vanilla Bro Presets|Vanilla-Bro-Presets]]
+* ### [[Creating a Bro Via Programming|Creating-a-Bro-Via-Programming]]
+  * ### [[Setting up a Development Environment|Setting-Up-a-Development-Environment]]
+  * ### [[Creating a New Custom Bro|Creating-a-New-Custom-Bro]]
+    * ### [[Using the create-bro.py Script|Using-the-create‐bro-Script]]
+    * ### [[Manual Setup|Manual-Setup]]
+  * ### [[Viewing Broforce's Code|Viewing-Broforce's-Code]]
+  * ### [[Overriding Methods to Add New Functionality|Overriding-Methods-to-Add-New-Functionality]]
+  * ### [[Loading Custom Sprites and Custom Audio|Loading-Custom-Sprites-and-Custom-Audio]]
+  * ### [[Creating Custom Projectiles|Creating-Custom-Projectiles]]
+  * ### [[Debugging|Debugging]]
+  * ### [[FAQ & Common Issues|FAQ-&-Common-Issues]]
