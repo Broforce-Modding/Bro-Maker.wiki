@@ -1,4 +1,4 @@
-# Loading Custom Sprites and Custom Audio
+# Loading Custom Sprites & Custom Audio
 
 If you are looking to replace the sprites for your bro's Main Sprite, Gun Sprite, Special Icon Sprite, Avatar Sprite, or Cutscene Sprite, this can all be done with a JSON file, and will be a lot easier than doing it via programming. However if you need to load additional sprites, for custom projectiles or if you need to perhaps replace your main sprite with a different one when you activate an ability or something, similar to what Brominator does for his special, then it is also possible to load new sprites via programming.
 
