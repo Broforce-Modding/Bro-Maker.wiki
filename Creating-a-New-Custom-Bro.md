@@ -1,6 +1,6 @@
 There's two options for setting up a new custom bro project:
 
-* [[Using my python script|Using-the-create‐bro.py-Script]]
+* [[Using my python script|Using-the-create‐project.py-Script]]
   * This script copies the files you need into the locations you need them in, and renames all the references to the bro name to the name you set.
 * [[Manual Setup]]
   * Or you can set up the Visual Studio project manually, add the references to the .dll files you need, and set up the .json files needed to load your bro into BroMaker
