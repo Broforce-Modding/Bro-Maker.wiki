@@ -1,12 +1,12 @@
 # Types of Projectiles
 
-The first thing you'll want to do is decide what type of projectile you want to create. The three main projectile classes in Broforce are **Projectile**, **Grenade**, and **SachelPack**. 
+The first thing you'll want to do is decide what type of projectile you want to create. The three main projectile classes in Broforce are `Projectile`, `Grenade`, and `SachelPack`. 
 
-The Projectile class is what all bullet projectiles inherit from. By default they are deleted on contact but you can make them pierce instead if you want. 
+The `Projectile` class is what all bullet projectiles inherit from. By default they are deleted on contact but you can make them pierce instead if you want. 
 
-Grenades don't actually inherit from the Projectile class, and they have some other weird properties. They have a color trail, start flashing when they are about to explode, and can be rethrown. All of these properties can be changed however.
+`Grenades` don't actually inherit from the Projectile class, and they have some other weird properties. They have a color trail, start flashing when they are about to explode, and can be rethrown. All of these properties can be changed however.
 
-SachelPack inherits from Projectile, so they are pretty similar, but they have some extra code for sticking to enemies and walls that can be useful.
+`SachelPack` inherits from `Projectile`, so they are pretty similar, but they have some extra code for sticking to enemies and walls that can be useful.
 
 # Creating a Custom Projectile
 
