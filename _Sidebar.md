@@ -14,7 +14,7 @@
   * ### [[Viewing Broforce's Code]]
   * ### [[Overriding Methods to Add New Functionality]]
   * ### [[Glossary of Important Methods]]
-  * ### [[Loading Custom Sprites and Custom Audio]]
+  * ### [[Loading Custom Sprites & Custom Audio]]
   * ### [[Creating Custom Projectiles]]
   * ### [[Debugging]]
   * ### [[FAQ & Common Issues]]
