@@ -11,6 +11,7 @@ If you don't have any experience with programming, I would probably advise again
   - [Manual Setup](Manual-Setup)
 - [Viewing Broforce's Code](Viewing-Broforce's-Code)
 - [Overriding Methods to Add New Functionality](Overriding-Methods-to-Add-New-Functionality)
+- [[Glossary of Important Methods]]
 - [Loading Custom Sprites and Custom Audio](Loading-Custom-Sprites-and-Custom-Audio)
 - [Creating Custom Projectiles](Creating-Custom-Projectiles)
 - [Debugging](Debugging)
