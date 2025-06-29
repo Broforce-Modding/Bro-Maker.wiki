@@ -118,4 +118,4 @@ After you've created these files, you can copy your bro's compiled .dll, which s
 
 Then you should be able to start up the game and see your bro in the BroMaker menu. If you start a level, you can then switch to your bro by clicking on them and pressing "Switch to Bro". 
 
-With only this code, your bro will basically behave the same as Rambro. 
+With only this code, your bro will basically behave the same as Rambro.
