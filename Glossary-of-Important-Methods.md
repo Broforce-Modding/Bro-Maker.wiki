@@ -8,60 +8,31 @@ This page provides an overview of commonly overridden methods when creating cust
 
 #### [`protected override void Awake()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-awake)
 
-This method is called once when the Bro is created, before Start(). You can use this method for initializing any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
+Awake() is called once when the Bro is created, before Start(). You can use this method for initializing any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
 
 **Note that your bro's sprite / gunsprite / avatar materials won't be loaded by BroMaker yet when Awake() is called. If you want to store those, in case you wanted to swap to different materials, then you'll want to place that in Start() instead.**
 
 <br>
 
-#### `Start()`
-**Unity Lifecycle:** Called once before the first frame update, after all Awake() methods have run. Only called if GameObject is active.
+#### [`protected override void Start()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-start)
 
-**Purpose:** Initialization that depends on other objects being awake, or setup that needs to happen right before gameplay begins.
-
-**Common Uses:**
-- Initializing audio sources and sound systems
-- Setting up initial weapon states or randomizing loadouts
-- Counting instances of the same bro type for special mechanics
-- Setting initial materials and sprites
-- Establishing connections to other game objects
-
-**Call Order:** Awake() → Start() → Update()
+Start() is called once when the Bro is created, after Awake(). You can use this method to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], your bro's meleeType (important to have custom melee functions called), or any other variables that need initializing. If you want to store the original sprite materials, in case you'd like to swap them later, you should make sure you call base.Start() first, to allow BroMaker to load your sprites.
 
 ---
 
 ### Update Methods
 
-<br>
+#### [`protected override void Update()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#update)
 
-#### `Update()`
-**Unity Lifecycle:** Called every frame during gameplay.
+Update() runs every frame during gameplay. You can use this method to handle ongoing logic like state management, timers, and any mechanics that need constant updating.
 
-**Purpose:** Main game loop logic for the bro.
-
-**Common Uses:**
-- Managing state transitions and transformations
-- Handling special ability states and cooldowns
-- Managing held objects or grabbed units
-- Checking for input or state changes
-- Updating visual effects and particle systems
-- Tracking timers and durations
-
-**Performance Note:** Keep Update() lightweight as it runs every frame.
-
+**Note:** Since this runs every frame, avoid heavy calculations. Use flags and timers to optimize performance.
 
 <br>
-<br>
 
-#### `LateUpdate()`
-**Unity Lifecycle:** Called every frame after all Update() methods have completed.
+#### [`protected virtual void LateUpdate()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-lateupdate)
 
-**Purpose:** Updates that need to happen after all other objects have moved/updated.
-
-**Common Uses:**
-- Updating positions of attached or following objects
-- Ensuring visual elements stay synchronized with physics
-- Applying camera-dependent effects
+LateUpdate() is called every frame after all Update() methods have completed. This makes it useful for positioning objects that need to follow your bro or ensuring visual elements stay synchronized after physics calculations.
 
 ---
 
@@ -69,30 +40,17 @@ This method is called once when the Bro is created, before Start(). You can use 
 
 
 <br>
-<br>
 
-#### `OnDestroy()`
-**Unity Lifecycle:** Called when the GameObject is being destroyed.
+#### [`protected override void OnDestroy()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#ondestroy)
 
-**Purpose:** Clean up references and persistent effects.
-
-**Common Uses:**
-- Updating global counters or shared state
-- Destroying spawned objects or summons
-- Releasing held units or object references
-- Cleaning up visual effects
-- Unsubscribing from events
+OnDestroy() is called when your bro GameObject is being destroyed. Override this to clean up any spawned objects, release held references, or update any global state that tracks your bro.
 
 
 <br>
-<br>
 
-#### `RecallBro()`
-**Purpose:** Called when the bro is despawned but not destroyed (e.g., switching bros in campaign).
+#### [`public override void RecallBro()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#character-state--effects-methods-recallbro)
 
-**Common Uses:**
-- Similar cleanup to OnDestroy() but for temporary removal
-- Releasing units without destroying them
+RecallBro() is called when your bro is despawned but not destroyed (such as when switching bros in campaign mode). Use this for cleanup that should happen during temporary removal, similar to OnDestroy() but without permanent destruction.
 
 ---
 
@@ -100,64 +58,35 @@ This method is called once when the Bro is created, before Start(). You can use 
 
 
 <br>
-<br>
 
-#### `PreloadAssets()`
-**Purpose:** Load custom sprites and sounds before they're needed.
+#### `public static void PreloadAssets()`
 
-**When Called:** During mod initialization.
+PreloadAssets() is a BroMaker-specific method that runs during mod initialization. Use this to load custom sprites, sounds, and other assets into memory before any bros are created.
 
-**Common Uses:**
-- Loading sprite sheets into arrays
-- Loading sound effects
-- Preparing custom assets
-
-**Example Pattern:**
-```csharp
-public static void PreloadAssets()
-{
-    broSprites = new Sprite[8];
-    broSprites[0] = Mod.LoadSprite("sprite1.png");
-    // etc...
-}
-```
+**Note:** As a static method, you cannot access instance variables here. Store loaded assets in static variables for later reference.
 
 
 <br>
-<br>
 
-#### `PrefabSetup()`
-**Purpose:** Set up prefab-specific resources after the bro prefab is created.
+#### `public static void PrefabSetup()`
 
-**Common Uses:**
-- Getting audio clip references from vanilla bros
-- Setting up component references
+PrefabSetup() is called when BroMaker creates your bro's prefab. You can use this to obtain references to vanilla game assets, particularly audio clips from existing bros.
 
 
 <br>
-<br>
 
-#### `HarmonyPatches()`
-**Purpose:** Apply Harmony patches for this specific bro.
+#### `public static void HarmonyPatches()`
 
-**Common Uses:**
-- Patching game methods to add custom behavior
-- Modifying vanilla game logic for this bro
+HarmonyPatches() is where you apply any Harmony patches specific to your bro. Harmony patches allow you to modify vanilla game methods without replacing them entirely.
 
 
 <br>
-<br>
 
-#### `UIOptions()`
-**Purpose:** Create custom UI options for the bro in the mod menu.
+#### `public override string[] UIOptions()`
 
-**Return Value:** String array of option descriptions, or empty array for no options.
+UIOptions() allows you to add custom options to the mod menu for your bro. Return an array of strings describing each option, and BroMaker will create the appropriate UI controls.
 
-**Common Uses:**
-- Toggle options for alternate modes or behaviors
-- Custom keybinding options
-- Debug options for testing
-- Difficulty or gameplay modifiers
+**Return:** An array of option descriptions, or an empty array if no options are needed.
 
 ---
 
@@ -174,110 +103,60 @@ The primary fire system follows this call hierarchy:
 4. `RunFiring()` typically calls → `UseFire()` when ready to shoot
 5. `UseFire()` typically calls → `FireWeapon()` to create projectile
 
-
-<br>
-<br>
-
-#### `StartFiring()`
-**Called:** Once when fire button is first pressed.
-
-**Purpose:** Initialize firing state or begin charging.
-
-**Common Patterns:**
-- Start charging weapons
-- Begin continuous beam or stream effects
-- Play startup sounds
-- Set firing animation states
-- Initialize burst fire counters
-
-**Example:**
-```csharp
-protected override void StartFiring()
-{
-    // Quick-fire weapon starts immediately
-    this.gunFrame = 1;
-    this.gunSprite = 1;
-}
-```
+Additionally:
+- `RunGun()` runs every frame to handle gun animations
+- `SetGunPosition()` is called automatically to position the gun sprite
+- `SetGunSprite()` can be used to change gun visuals
 
 
 <br>
-<br>
 
-#### `RunFiring()`
-**Called:** Every frame while fire button is held.
+#### [`protected override void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#startfiring)
 
-**Purpose:** Handle continuous firing logic.
-
-**Common Patterns:**
-- Charge weapons over time
-- Manage burst fire timing and intervals
-- Apply continuous damage for beam weapons
-- Check if ready to call UseFire()
-- Update charging visual effects
-
-**Calls:** Usually calls `UseFire()` when ready to shoot.
+StartFiring() is called once when the fire button is first pressed. Use this to initialize firing state, whether that's starting a charge timer, beginning a continuous effect, or setting up firing animations.
 
 
 <br>
-<br>
 
-#### `StopFiring()`
-**Called:** Once when fire button is released.
+#### [`protected override void RunFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#runfiring)
 
-**Purpose:** Clean up firing state.
-
-**Common Uses:**
-- Stop continuous effects and beams
-- Reset charge states and counters
-- Play shutdown or cooldown sounds
-- Clean up visual effects
+RunFiring() is called every frame while the fire button is held. This method handles ongoing firing logic like charging, burst timing, or continuous effects. It typically calls `UseFire()` when ready to shoot.
 
 
 <br>
-<br>
 
-#### `ReleaseFire()`
-**Called:** When fire button is released (before StopFiring).
+#### [`protected override void StopFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#stopfiring)
 
-**Purpose:** Mark that fire has been released, used by some charging weapons.
-
-**Note:** Used for weapons that need to track button release separately from StopFiring().
+StopFiring() is called when the fire button is released or when firing is interrupted. Use this to clean up any firing state, stop continuous effects, or reset charge timers.
 
 
 <br>
-<br>
 
-#### `UseFire()`
-**Called By:** `RunFiring()` when ready to shoot.
+#### [`protected virtual void ReleaseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-releasefire)
 
-**Purpose:** Trigger a single shot.
-
-**Default Behavior:** Cancels melee and calls `FireWeapon()`.
-
-**Common Overrides:**
-- Check special conditions before firing
-- Implement alternate fire modes
-- Handle weapon-specific logic
+ReleaseFire() is called when the fire button is released, before StopFiring(). This method is rarely needed but can be useful for weapons that fire on button release or need to track how long the button was held.
 
 
 <br>
+
+#### [`protected override void UseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#usefire)
+
+UseFire() triggers a single shot. By default, it cancels melee and calls FireWeapon(). Override this to add conditions before firing or implement alternate fire modes.
+
+**Note:** This is typically called by RunFiring(), not directly by input.
+
+
 <br>
 
-#### `FireWeapon(float x, float y, float xSpeed, float ySpeed)`
-**Called By:** `UseFire()` to actually create projectiles.
+#### [`protected override void FireWeapon(float x, float y, float xSpeed, float ySpeed)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#fireweapon)
+
+FireWeapon() creates the actual projectile or attack effect. The parameters provide the spawn position and initial velocity.
 
 **Parameters:**
-- `x, y`: World position to spawn projectile
-- `xSpeed, ySpeed`: Initial velocity of projectile
+- `x, y` - World position to spawn the projectile (accounts for gun position)
+- `xSpeed, ySpeed` - Initial velocity for the projectile
 
-**Purpose:** Create the actual projectile or attack effect.
-
-**Common Patterns:**
-- Spawn custom projectiles
-- Create special effects and particles
-- Trigger alternate attacks instead of projectiles
-- Apply recoil or knockback to the bro
+Override this to spawn custom projectiles, create special patterns, or implement entirely different attack types.
 
 ---
 
@@ -285,227 +164,130 @@ protected override void StartFiring()
 
 
 <br>
-<br>
 
-#### `RunGun()`
-**Called:** Every frame to update gun animations.
+#### [`protected virtual void RunGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#rungun)
 
-**Purpose:** Animate the gun sprite during various states.
-
-**Common Uses:**
-- Animate muzzle flash
-- Show charging animations
-- Handle weapon switching animations
-- Coordinate with firing states
-- Display reload animations
+RunGun() is called every frame to handle gun sprite animations. Use this for muzzle flashes, charging effects, or weapon switching animations. The base game uses gunFrame to track animation progress.
 
 
 <br>
-<br>
 
-#### `SetGunPosition(float xOffset, float yOffset)`
-**Called:** To adjust gun sprite position.
+#### [`protected override void SetGunPosition(float xOffset, float yOffset)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#setgunposition)
 
-**Purpose:** Position the gun sprite relative to the bro.
-
-**Common Patterns:**
-- Adjust for different weapon types
-- Compensate for animation frames
-- Special positioning for unique weapons
+SetGunPosition() adjusts where the gun sprite appears relative to your bro. The offsets are added to the base position. This is called automatically by the game during rendering.
 
 
 <br>
-<br>
 
-#### `SetGunSprite(int spriteFrame, int spriteId)`
-**Called:** To change the gun's visual appearance.
+#### [`protected virtual void SetGunSprite(int spriteFrame, int spriteRow)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-setgunsprite)
+
+SetGunSprite() changes which gun sprite is displayed. Most bros set `this.gunSprite` directly instead of overriding this method.
 
 **Parameters:**
-- `spriteFrame`: Frame of animation
-- `spriteId`: Which sprite set to use
+- `spriteFrame` - Animation frame to display
+- `spriteRow` - Gun sprite row to use
 
-**Note:** Not commonly overridden; usually gunSprite is set directly.
+#### [`public override void ActivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-activategun) / [`DeactivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-deactivategun)
 
-#### `ActivateGun()` / `DeactivateGun()`
-**Purpose:** Show/hide the gun sprite.
-
-**Common Uses:**
-- Toggle gun visibility for melee weapons
-- Hide gun during special animations
-- Switch between weapon and tool sprites
+ActivateGun() and DeactivateGun() show or hide the gun sprite. Override these when you need to control gun visibility, such as for melee weapons that only appear during attacks.
 
 ---
 
 ## Melee Methods
 
+The melee system follows this pattern:
+1. Player presses melee → `SetMeleeType()` determines melee type
+2. `StartCustomMelee()` initializes the melee attack
+3. During melee → `AnimateCustomMelee()` and `RunCustomMeleeMovement()` run each frame
+4. `AnimateCustomMelee()` calls → `PerformCustomMeleeAttack()` at the damage frame
+5. Melee ends naturally or → `CancelMelee()` if interrupted
 
 <br>
-<br>
 
-#### `StartCustomMelee()`
-**Called:** When melee button is pressed.
+#### [`protected override void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
 
-**Purpose:** Initialize melee attack based on current state.
+StartCustomMelee() is called when the melee button is pressed. Use this to initialize your melee attack, set the melee type, and configure damage values. You can implement different melee attacks based on your bro's current state or equipment.
 
-**Common Patterns:**
-- Check if holding special items to throw
-- Different melees based on current form or state
-- Set melee type and damage values
-- Initialize melee movement and range
-
-**Example:**
-```csharp
-protected override void StartCustomMelee()
-{
-    if (holdingSpecialWeapon) {
-        // Special weapon melee
-        meleeType = MeleeType.Dash;
-    } else {
-        // Default ranged melee
-        meleeType = MeleeType.ThrowingKnife;
-    }
-}
-```
+**Note:** For custom melee to work properly, you need to set `this.meleeType` in Start() to something other than `MeleeType.Knife`.
 
 
 <br>
-<br>
 
-#### `SetMeleeType()`
-**Called:** Before starting melee to determine type.
+#### [`protected override void SetMeleeType()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-setmeleetype)
 
-**Purpose:** Set the melee type based on current state (standing, jumping, etc.).
-
-**Note:** Override to enable special melee types in different states.
+SetMeleeType() is called before starting melee to determine the melee type based on your bro's state (standing, jumping, dashing). Override this if you need different melee behaviors in different states.
 
 
 <br>
-<br>
 
-#### `AnimateCustomMelee()`
-**Called:** Every frame during melee to handle animation.
+#### [`protected override void AnimateCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-animatecustommelee)
 
-**Purpose:** Update melee animation frames and trigger damage.
-
-**Common Patterns:**
-- Progress through animation frames
-- Call PerformCustomMeleeAttack() at damage frame
-- Handle different animations for different melee types
-- Create visual effects
+AnimateCustomMelee() is called every frame during melee to handle animations. Use this to progress through animation frames and call PerformCustomMeleeAttack() at the appropriate frame to deal damage.
 
 
 <br>
-<br>
 
-#### `RunCustomMeleeMovement()`
-**Called:** Every frame during melee to handle movement.
+#### [`protected override void RunCustomMeleeMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-runcustommeleemovement)
 
-**Purpose:** Apply movement during melee attacks.
-
-**Common Uses:**
-- Dash forward during attacks
-- Limit or stop movement
-- Apply special physics
+RunCustomMeleeMovement() is called every frame during melee to control movement. Use this to add dashing attacks, limit movement, or apply special physics during melee.
 
 
 <br>
-<br>
 
-#### `CancelMelee()`
-**Called:** When melee is interrupted.
+#### [`protected override void CancelMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
 
-**Purpose:** Clean up melee state.
-
-**Common Uses:**
-- Stop ongoing sound effects
-- Reset held units or objects
-- Clear melee flags and states
-- Cancel visual effects
+CancelMelee() is called when melee is interrupted by other actions. Use this to clean up any melee state, stop sounds, or reset visual effects.
 
 
 <br>
-<br>
 
-#### `ThrowBackMook()`
-**Called:** When throwing enemies.
+#### [`protected override void ThrowBackMook(Unit mook)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-throwbackmook)
 
-**Purpose:** Handle special logic when throwing mooks.
-
-**Example Use:** Attach special effects or objects to thrown enemies.
+ThrowBackMook() is called when your bro throws an enemy. Override this to add special effects or behaviors to thrown enemies.
 
 ---
 
 ## Special Ability Methods
 
-The special ability system typically follows this pattern:
-1. Player presses special → `PressSpecial()` called
-2. If charging specials → player holds button, releases → `ReleaseSpecial()`
-3. When ready → `UseSpecial()` called to consume ammo and trigger effect
-4. `AnimateSpecial()` handles the animation
+The special ability system follows this pattern:
+1. Player presses special → `PressSpecial()` called (sets usingSpecial = true)
+2. `UseSpecial()` is called to consume ammo and trigger the effect
+3. `AnimateSpecial()` handles the animation frames
+4. Player releases special → `ReleaseSpecial()` called (rarely used)
 
 
 <br>
-<br>
 
-#### `PressSpecial()`
-**Called:** When special button is first pressed.
+#### [`protected override void PressSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-pressspecial)
 
-**Purpose:** Begin special ability or charging.
-
-**Common Patterns:**
-- Set charging flags for held abilities
-- Trigger immediate transformation abilities
-- Check if special can be used
-- Start charging visual effects
+PressSpecial() is called when the special button is first pressed. Use this to start charging abilities, trigger instant effects, or set up special states. The default behavior sets `usingSpecial = true`.
 
 
 <br>
-<br>
 
-#### `UseSpecial()`
-**Called:** To actually use the special ability.
+#### [`protected override void UseSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-usespecial)
 
-**Purpose:** Consume special ammo and trigger the effect.
-
-**Common Patterns:**
-- Spawn special objects (grenades, traps, vehicles)
-- Toggle alternate modes or transformations
-- Apply temporary buffs or status effects
-- Summon companions or helpers
-
-**Default:** Throws a grenade.
+UseSpecial() consumes special ammo and executes the special ability. By default, this throws a grenade. Override to implement custom abilities like spawning objects, transforming, or applying buffs.
 
 
 <br>
-<br>
 
-#### `AnimateSpecial()`
-**Called:** During special ability use for animation.
+#### [`protected override void AnimateSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-animatespecial)
 
-**Purpose:** Handle special ability animations.
-
-**Common Uses:**
-- Throwing animations
-- Transformation animations
-- Charging effects
+AnimateSpecial() handles the animation frames for special abilities. Use this to animate throwing motions, transformations, or charging effects.
 
 
 <br>
+
+#### [`protected virtual void ReleaseSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-releasespecial)
+
+ReleaseSpecial() is called when the special button is released. In the base game, this is mostly unused, other than BroLander who uses it to allow holding down special to continuously use specials. Most custom bros won't need to override this.
+
 <br>
 
-#### `ReleaseSpecial()`
-**Called:** When special button is released (for charging specials).
+#### [`public override int SpecialAmmo { get; set; }`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#special-abilities-properties-specialammo)
 
-**Purpose:** Handle release of charged specials.
-
-**Note:** Used for abilities that charge while holding the special button.
-
-#### `SpecialAmmo` (property)
-**Type:** Property (get/set)
-
-**Purpose:** Track special ability ammunition.
-
-**Usage:** Override to implement custom ammo systems or infinite specials.
+SpecialAmmo is a property that tracks special ability ammunition. Override the getter/setter to implement custom ammo systems or infinite specials.
 
 ---
 
@@ -515,70 +297,38 @@ The special ability system typically follows this pattern:
 
 ### Jumping and Air Movement
 
+#### [`protected override void Jump(bool wallJump)`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-jump)
 
-<br>
-<br>
-
-#### `Jump(bool wallJump)`
-**Called:** When jump is initiated.
-
-**Parameter:** `wallJump` - true if jumping from a wall.
-
-**Purpose:** Apply jump force and effects.
-
-**Common Overrides:**
-- Modify jump force or height
-- Cancel other states when jumping
-- Add special effects or sounds
-- Enable multi-jumps
+Jump() is called when a jump is initiated. The `wallJump` parameter indicates if this is a wall jump. Override this to modify jump behavior, cancel states, or add effects.
 
 
 <br>
-<br>
 
-#### `AirJump()`
-**Called:** For double jumps or air jumps.
+#### [`protected virtual void AirJump()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-airjump)
 
-**Purpose:** Handle mid-air jump abilities.
+AirJump() handles double jumps or other mid-air jump abilities. Override this to add special mechanics during air jumps.
 
-**Note:** Override to add special abilities during air jumps.
+#### [`protected virtual void AirDashLeft()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-airdashleft) / [`AirDashRight()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-airdashright)
 
-#### `AirDashLeft()` / `AirDashRight()`
-**Called:** When air dashing in a direction.
-
-**Purpose:** Initialize air dash state.
-
-**Example Use:** Trigger special dash attacks with invulnerability.
+AirDashLeft() and AirDashRight() are called to initiate directional air dashes. Override these to implement custom dash attacks or movement abilities.
 
 
 <br>
-<br>
 
-#### `RunAirDashing()`
-**Called:** Every frame during air dash.
+#### [`protected virtual void RunAirDashing()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-runairdashing)
 
-**Purpose:** Continue air dash logic.
+RunAirDashing() is called every frame during an air dash. Use this to maintain dash effects or update dash physics.
 
-#### `RunLeftAirDash()` / `RunRightAirDash()`
-**Called:** During directional air dashes.
+#### [`protected virtual void RunLeftAirDash()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-runleftairdash) / [`RunRightAirDash()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-runrightairdash)
 
-**Purpose:** Apply dash movement and damage.
-
-**Example Use:** Apply damage and effects during directional dashes.
+RunLeftAirDash() and RunRightAirDash() handle the physics and damage for directional air dashes. Override to customize dash behavior and effects.
 
 
 <br>
-<br>
 
-#### `ApplyFallingGravity()`
-**Called:** Every frame when falling.
+#### [`protected override void ApplyFallingGravity()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-applyfallinggravity)
 
-**Purpose:** Apply gravity to the bro.
-
-**Common Overrides:**
-- Disable gravity for grappling or hanging mechanics
-- Modify fall speed for gliding or floating
-- Apply special physics during abilities
+ApplyFallingGravity() is called every frame when the bro is falling. Override this to modify gravity, implement gliding mechanics, or disable gravity during special abilities.
 
 ---
 
@@ -586,51 +336,28 @@ The special ability system typically follows this pattern:
 
 
 <br>
-<br>
 
-#### `CalculateMovement()`
-**Called:** Every frame to calculate movement.
+#### [`protected override void CalculateMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-calculatemovement)
 
-**Purpose:** Determine movement velocity based on input.
-
-**Common Overrides:**
-- Modify movement when in special states
-- Limit movement during abilities
+CalculateMovement() is called every frame to determine movement velocity based on player input. Override to modify movement speed or restrict movement during special states.
 
 
 <br>
-<br>
 
-#### `RunMovement()`
-**Called:** Every frame to update position.
+#### [`protected override void RunMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-runmovement)
 
-**Purpose:** Apply calculated movement and handle physics.
+RunMovement() is called every frame to apply movement and update the bro's position. Override to implement custom movement mechanics or update attached objects.
 
-**Common Uses:**
-- Update grapple hook positions
-- Apply special movement logic
+#### [`protected override void AddSpeedLeft()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-addspeedleft) / [`AddSpeedRight()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-addspeedright)
 
-#### `AddSpeedLeft()` / `AddSpeedRight()`
-**Called:** To add directional velocity.
-
-**Purpose:** Modify bro's horizontal speed.
-
-**Example Use:** Limit or boost speed during special moves.
+AddSpeedLeft() and AddSpeedRight() add horizontal velocity to the bro. Override these to limit or modify speed during special moves or abilities.
 
 
 <br>
-<br>
 
-#### `Land()`
-**Called:** When bro touches ground after falling.
+#### [`protected override void Land()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-land)
 
-**Purpose:** Handle landing effects and state changes.
-
-**Common Overrides:**
-- Play landing effects or particles
-- Silent landings for stealth mechanics
-- Different landing animations for alternate forms
-- Reset air abilities on landing
+Land() is called when the bro touches ground after falling. Override to handle landing effects, reset air abilities, or implement special landing mechanics.
 
 ---
 
@@ -638,111 +365,66 @@ The special ability system typically follows this pattern:
 
 
 <br>
-<br>
 
-#### `ChangeFrame()`
-**Called:** When animation frame needs to update.
+#### [`protected override void ChangeFrame()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-changeframe)
 
-**Purpose:** Handle frame-by-frame animation logic.
-
-**Common Uses:**
-- Cancel abilities during certain animations
-- Update visual elements and sprites
-- Prevent animation conflicts
-- Sync audio with animation frames
+ChangeFrame() is called when the animation frame updates. Use this to handle frame-specific logic, cancel abilities during certain animations, or prevent animation conflicts.
 
 
 <br>
-<br>
 
-#### `SetGestureAnimation(GestureElement gestureElement)`
-**Called:** When bro performs gestures (flexing, etc.).
+#### [`protected override void SetGestureAnimation(GestureElement gestureElement)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-setgestureanimation)
 
-**Purpose:** Handle gesture animations and their side effects.
-
-**Common Overrides:**
-- Cancel abilities during gestures
-- Release held items or weapons
-- Play special gesture animations
+SetGestureAnimation() is called when the bro performs gestures like flexing. Override to handle gesture-specific behavior or cancel ongoing abilities.
 
 
 <br>
-<br>
 
-#### `AnimateInseminationFrames()`
-**Called:** For special victory animations.
+#### [`protected override void AnimateInseminationFrames()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-animateinseminationframes)
 
-**Purpose:** Special animation after boss defeats.
-
-**Note:** Rarely overridden, used for special victory animations.
+AnimateInseminationFrames() handles special victory animations after boss defeats. This method is rarely overridden.
 
 
 <br>
-<br>
 
-#### `AnimateFakeDeath()`
-**Called:** For fake death animations.
+#### [`protected virtual void AnimateFakeDeath()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-animatefakedeath)
 
-**Purpose:** Play death animation without actually dying.
-
-**Note:** Used for transformation sequences without actual death.
+AnimateFakeDeath() plays a death animation without actually killing the bro. Use this for transformation sequences or fake-out mechanics.
 
 
 <br>
-<br>
 
-#### `AnimateWallAnticipation()`
-**Called:** Before grabbing walls.
+#### [`protected override void AnimateWallAnticipation()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-animatewallanticipation)
 
-**Purpose:** Prepare for wall grab animations.
-
-**Common Use:** Cancel abilities before wall grab.
+AnimateWallAnticipation() is called before the bro grabs a wall. Override to cancel abilities or prepare for wall grab animations.
 
 
 <br>
-<br>
 
-#### `AnimateWallDrag()`
-**Called:** While sliding down walls.
+#### [`protected override void AnimateWallDrag()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--visuals-methods-animatewalldrag)
 
-**Purpose:** Handle wall sliding animations.
-
-**Note:** Override to enable special actions while wall sliding.
+AnimateWallDrag() is called while the bro slides down walls. Override to enable special actions or animations during wall slides.
 
 
 <br>
-<br>
 
-#### `CanCheckClimbAlongCeiling()`
-**Called:** To check if bro can grab ceilings.
+#### [`protected virtual bool CanCheckClimbAlongCeiling()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-cancheckclimbalongceiling)
 
-**Purpose:** Enable/disable ceiling climbing.
-
-**Note:** Override to enable ceiling climbing mechanics.
+CanCheckClimbAlongCeiling() determines if the bro can grab and climb along ceilings. Override to enable ceiling mechanics.
 
 
 <br>
-<br>
 
-#### `AttachToZipline(float x, float y)`
-**Called:** When grabbing ziplines.
+#### [`public override void AttachToZipline(float x, float y)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-attachtozipline)
 
-**Parameters:** Zipline position.
-
-**Purpose:** Handle zipline attachment.
-
-**Common Use:** Cancel abilities, finish animations.
+AttachToZipline() is called when the bro grabs a zipline. The parameters specify the zipline position. Override to handle cleanup or state changes when attaching.
 
 
 <br>
-<br>
 
-#### `StartPilotingUnit()`
-**Called:** When entering vehicles.
+#### [`public override void StartPilotingUnit(Unit unitToPilot)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-startpilotingunit)
 
-**Purpose:** Handle vehicle entry.
-
-**Note:** Override to handle special cleanup when entering vehicles.
+StartPilotingUnit() is called when the bro enters a vehicle. Override to handle cleanup or state changes when entering vehicles.
 
 ---
 
@@ -750,56 +432,36 @@ The special ability system typically follows this pattern:
 
 
 <br>
-<br>
 
-#### `Damage(int damage, DamageType damageType, float xI, float yI, int direction, MonoBehaviour damageSender, float hitX, float hitY)`
-**Called:** When bro takes damage.
+#### [`public override void Damage(int damage, DamageType damageType, float xI, float yI, int direction, MonoBehaviour damageSender, float hitX, float hitY)`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-damage)
 
-**Parameters:**
-- `damage`: Amount of damage
-- `damageType`: Type of damage 
-- `xI, yI`: Knockback force
-- `direction`: Direction of damage (-1 or 1)
-- `damageSender`: What caused the damage
-- `hitX, hitY`: Impact position
-
-**Purpose:** Handle taking damage.
-
-**Common Overrides:**
-- Trigger transformations based on damage
-- Use held objects as shields
-- Apply damage resistance or immunity
-- Special reactions to damage types
-
-
-<br>
-<br>
-
-#### `Death(float xI, float yI, DamageObject damage)`
-**Called:** When bro dies.
+Damage() is called when the bro takes damage. Override to implement damage resistance, trigger transformations, or create special reactions to specific damage types.
 
 **Parameters:**
-- `xI, yI`: Death knockback
-- `damage`: What killed the bro
-
-**Purpose:** Handle death and cleanup.
-
-**Common Uses:**
-- Special death animations or effects
-- Release held objects and references
-- Transform instead of dying
-- Spawn items on death
+- `damage` - Amount of damage to apply
+- `damageType` - Type of damage (Bullet, Fire, Crush, etc.)
+- `xI, yI` - Knockback force
+- `direction` - Direction of impact (-1 left, 1 right)
+- `damageSender` - The object that caused the damage
+- `hitX, hitY` - World position of impact
 
 
 <br>
+
+#### [`public override void Death(float xI, float yI, DamageObject damage)`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-death)
+
+Death() is called when the bro dies. Override to handle special death behavior, release held objects, or trigger transformations instead of dying.
+
+**Parameters:**
+- `xI, yI` - Death knockback velocity
+- `damage` - The damage object that killed the bro
+
+
 <br>
 
-#### `Gib()`
-**Called:** When bro is gibbed (exploded).
+#### [`public override void Gib()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-gib)
 
-**Purpose:** Handle violent death.
-
-**Note:** Override for special gibbing effects or alternate forms.
+Gib() is called when the bro is violently killed (exploded). Override for special gibbing effects or alternate death animations.
 
 ---
 
@@ -807,39 +469,24 @@ The special ability system typically follows this pattern:
 
 
 <br>
-<br>
 
-#### `CheckInput()`
-**Called:** To process player input.
+#### [`protected override void CheckInput()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#character-state--effects-methods-checkinput)
 
-**Purpose:** Handle custom input processing.
-
-**Example Use:** Detect special input patterns like double-taps.
+CheckInput() processes player input. Override to detect custom input patterns or implement special controls.
 
 
 <br>
-<br>
 
-#### `CheckFacingDirection()`
-**Called:** To update which direction bro faces.
+#### [`protected override void CheckFacingDirection()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-checkfacingdirection)
 
-**Purpose:** Control facing direction.
-
-**Example Use:** Lock facing direction during special moves.
+CheckFacingDirection() updates which direction the bro faces based on input. Override to lock facing direction during certain abilities.
 
 
 <br>
-<br>
 
-#### `PressHighFiveMelee()`
-**Called:** When high-five or melee button pressed.
+#### [`public override void PressHighFiveMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-presshighfivemelee)
 
-**Purpose:** Handle high-five interactions.
-
-**Common Overrides:**
-- Trigger air dash abilities
-- Detach from surfaces or grapples
-- Special melee interactions
+PressHighFiveMelee() is called when the high-five button is pressed. Override to trigger special abilities or handle detachment from surfaces.
 
 ---
 
@@ -847,14 +494,10 @@ The special ability system typically follows this pattern:
 
 
 <br>
-<br>
 
-#### `AlertNearbyMooks()`
-**Called:** When making noise that alerts enemies.
+#### [`protected override void AlertNearbyMooks()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#character-state--effects-methods-alertnearbymooks)
 
-**Purpose:** Alert enemies to bro's presence.
-
-**Example Use:** Disable alerts during stealth or quiet abilities.
+AlertNearbyMooks() is called when the bro makes noise that should alert enemies. Override to disable alerts during stealth abilities or modify alert behavior.
 
 ---
 
