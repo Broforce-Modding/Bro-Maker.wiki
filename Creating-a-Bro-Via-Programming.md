@@ -7,7 +7,7 @@ If you don't have any experience with programming, I would probably advise again
 ## Table of Contents
 - [Setting up a Development Environment](Setting-up-a-Development-Environment)
 - [Creating a New Custom Bro](Creating-a-New-Custom-Bro)
-  - [Using the create-bro.py Script](Using-the-create‐bro.py-Script)
+  - [Using the create-project.py Script](Using-the-create‐project.py-Script)
   - [Manual Setup](Manual-Setup)
 - [Viewing Broforce's Code](Viewing-Broforce's-Code)
 - [Overriding Methods to Add New Functionality](Overriding-Methods-to-Add-New-Functionality)
