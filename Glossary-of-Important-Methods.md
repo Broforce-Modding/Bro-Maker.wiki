@@ -6,15 +6,12 @@ This page provides an overview of commonly overridden methods when creating cust
 
 ### Initialization Methods
 
-<br>
-
-#### `Awake()`
+#### [`protected override void Awake()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-awake)
 
 This method is called once when the Bro is created, before Start(). You can use this method for initializing any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
 
-**Note that your bro's sprite / gunsprite / avatar materials won't be loaded by BroMaker until 
+**Note that your bro's sprite / gunsprite / avatar materials won't be loaded by BroMaker yet when Awake() is called. If you want to store those, in case you wanted to swap to different materials, then you'll want to place that in Start() instead.**
 
-<br>
 <br>
 
 #### `Start()`
