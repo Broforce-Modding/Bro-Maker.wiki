@@ -13,6 +13,7 @@
     * ### [[Manual Setup]]
   * ### [[Viewing Broforce's Code]]
   * ### [[Overriding Methods to Add New Functionality]]
+  * ### [[Glossary of Important Methods]]
   * ### [[Loading Custom Sprites and Custom Audio]]
   * ### [[Creating Custom Projectiles]]
   * ### [[Debugging]]
