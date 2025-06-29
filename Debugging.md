@@ -15,9 +15,11 @@ BMLogger.Log( "Hello World!" );
 <br>
 These messages will appear in the Unity Mod Manager log, which you view by opening the Unity Mod Manager window in game and going to the Logs tab.
 You can also view the log by opening the Log.txt file, which gets written here:
+
 ```text
 C:\Program Files (x86)\Steam\steamapps\common\Broforce\Broforce_beta_Data\Managed\UnityModManager\Log.txt
 ```
+
 This file actively updates as the game is running, so if you open it in an editor that supports actively reloading the file, such as Visual Studio Code, you can watch the log from there.
 
 
