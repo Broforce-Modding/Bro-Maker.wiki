@@ -2,6 +2,27 @@
 
 This page provides an overview of commonly overridden methods when creating custom bros, organized by functionality.
 
+## Table of Contents
+- [General](#general)
+  - [Initialization Methods](#initialization-methods)
+  - [Update Methods](#update-methods)
+  - [Cleanup Methods](#cleanup-methods)
+  - [BroMaker Methods](#bromaker-methods)
+- [Primary Methods](#primary-methods)
+  - [Core Firing Methods](#core-firing-methods)
+  - [Gun Animation and Positioning](#gun-animation-and-positioning)
+- [Melee Methods](#melee-methods)
+- [Special Ability Methods](#special-ability-methods)
+- [Movement and Physics Methods](#movement-and-physics-methods)
+  - [Jumping and Air Movement](#jumping-and-air-movement)
+  - [Ground Movement](#ground-movement)
+- [Animation Methods](#animation-methods)
+- [Damage and Health Methods](#damage-and-health-methods)
+- [Input and Control Methods](#input-and-control-methods)
+- [Misc Methods](#misc-methods)
+
+---
+
 ## General
 
 ### Initialization Methods
@@ -80,7 +101,7 @@ UIOptions() allows you to add custom options to the mod menu for your bro. Retur
 
 ---
 
-## Primary Fire
+## Primary Methods
 
 ### Core Firing Methods
 
