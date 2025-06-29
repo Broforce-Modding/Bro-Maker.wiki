@@ -16,6 +16,6 @@ protected override void Awake()
 }
 ``` 
 
-When you are looking to add a new Primary, Melee, or Special to a character, then I would first recommend trying to find a similar type of ability in the existing Broforce codebase.
+When you are looking to add a new Primary, Melee, or Special to a character, then I would first recommend trying to find a similar type of ability in the existing Broforce codebase, or in one of the existing custom bros.
 
 ### You can read about some of the important methods that you may want to override in your custom bro on the [[glossary page.|Glossary of Important Methods]]
