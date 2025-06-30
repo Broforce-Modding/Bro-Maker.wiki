@@ -104,7 +104,7 @@ public override void PreloadAssets()
 
 <br>
 
-#### `public static void PrefabSetup()`
+#### `public override void PrefabSetup()`
 
 `PrefabSetup()` is called when BroMaker creates your bro's prefab. This is only called once when your bro spawns for the first time, but after that BroMaker will use the cached prefab instead. So you can use this method to load assets once so you don't have to load them every time your bro spawns.
 
@@ -134,3 +134,37 @@ The base method also stores the path to your bro's directory in the `this.direct
 
 Any assets that you load here need to be assigned to public variables, otherwise Unity will ignore them when instantiating GameObjects using the prefab, which means they'll be null when your bro actually spawns. Another option to get around this is to use the [`SerializeField`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/SerializeField.html) attribute.
 
+<br>
+
+#### `public override void HarmonyPatches(Harmony harmony)`
+
+`HarmonyPatches()` lets you apply harmony patches to your bro. Most bro's probably won't need to use any harmony patches, but if you want to create an effect that modifies the behavior of enemies then it can be useful. For example, Brostbuster's ghost trap and Furibrosa's grab both use them.
+
+**Parameters:**
+- `harmony` - Harmony instance
+
+**Example:**
+```csharp
+public override void HarmonyPatches( Harmony harmony )
+{
+    Assembly assembly = Assembly.GetExecutingAssembly();
+    harmony.PatchAll( assembly );
+}
+```
+
+<br>
+
+#### `public override void UIOptions()`
+
+`UIOptions()` allows you to add custom options to the BroMaker menu for your bro. You can see [this page](https://github.com/newman55/unity-mod-manager/wiki/How-to-render-mod-options) for information on the different methods you have available.
+
+**Example:**
+```csharp
+
+```
+
+**Note:**
+
+A new instance of your bro is created to dispay these options, so it will be unconnected to your actual bro in-game. Therefore you'll need to use static variables to have the variables set by your menu options available to your actual bro in-game.
+
+If you'd like to have the options in this menu saved between game sessions, you can use the [SaveableSettings] attribute.

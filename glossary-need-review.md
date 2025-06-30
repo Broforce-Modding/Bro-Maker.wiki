@@ -1,16 +1,3 @@
-<br>
-
-#### `public static void HarmonyPatches()`
-
-`HarmonyPatches()` is where you apply any Harmony patches specific to your bro. Harmony patches allow you to modify vanilla game methods without replacing them entirely.
-
-<br>
-
-#### `public override string[] UIOptions()`
-
-`UIOptions()` allows you to add custom options to the mod menu for your bro. Return an array of strings describing each option, and BroMaker will create the appropriate UI controls.
-
-**Return:** An array of option descriptions, or an empty array if no options are needed.
 
 ---
 
@@ -26,7 +13,7 @@ The primary fire system follows this call hierarchy:
 5. `UseFire()` typically calls → `FireWeapon()` to create projectile
 
 Additionally:
-- `RunGun()` runs every frame to handle gun animations
+- `RunGun()` runs every frame to handle gun sprite animations
 - `SetGunPosition()` is called automatically to position the gun sprite
 - `SetGunSprite()` can be used to change gun visuals
 
