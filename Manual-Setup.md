@@ -10,7 +10,7 @@ Name your bro whatever you want. Choose .NET Framework 3.5. If you don't see it 
 ![image](https://github.com/user-attachments/assets/d6723a3b-36d1-403f-8bc4-de1d71ab2bcf)
 
 # Adding Required References
-Now you should have your project open in Visual Studios.
+Now you should have your project open in Visual Studio.
 
 Next you'll need to add the required references needed to compile the bro.
 
