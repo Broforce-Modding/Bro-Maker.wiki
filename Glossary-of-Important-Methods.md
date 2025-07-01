@@ -167,4 +167,4 @@ public override void HarmonyPatches( Harmony harmony )
 
 A new instance of your bro is created to dispay these options, so it will be unconnected to your actual bro in-game. Therefore you'll need to use static variables to have the variables set by your menu options available to your actual bro in-game.
 
-If you'd like to have the options in this menu saved between game sessions, you can use the [`[SaveableSetting]`](https://github.com/Gorzontrok/Bro-Maker/wiki/FAQ-&-Common-Issues#how-do-i-save-settings-between-game-sessions) attribute.
+If you'd like to have the options in this menu saved between game sessions, you can use the [`[SaveableSetting]`](https://github.com/Gorzontrok/Bro-Maker/wiki/Glossary-of-Important-Methods#how-do-i-save-settings-between-game-sessions) attribute.
