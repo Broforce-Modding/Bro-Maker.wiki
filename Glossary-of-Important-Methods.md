@@ -160,7 +160,19 @@ public override void HarmonyPatches( Harmony harmony )
 
 **Example:**
 ```csharp
+public override void UIOptions()
+{
+    GUILayout.Space( 10 );
+    // Only display tooltip if it's currently unset (otherwise we'll display BroMaker's tooltips
+    switchWeaponKey.OnGUI( out _, (GUI.tooltip == string.Empty) );
+    GUILayout.Space( 10 );
 
+    if ( doubleTapSwitch != ( doubleTapSwitch = GUILayout.Toggle( doubleTapSwitch, "Double Tap Down to Switch Weapons" ) ) )
+    {
+        // Settings changed, update json
+        this.SaveSettings();
+    }
+}
 ```
 
 **Note:**
