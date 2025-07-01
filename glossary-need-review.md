@@ -1,28 +1,4 @@
 
----
-
-## Primary Methods
-
-### Core Firing Methods
-
-The primary fire system follows this call hierarchy:
-1. Player presses fire button → `StartFiring()` called once
-2. While holding fire → `RunFiring()` called every frame
-3. Player releases fire → `StopFiring()` called once
-4. `RunFiring()` typically calls → `UseFire()` when ready to shoot
-5. `UseFire()` typically calls → `FireWeapon()` to create projectile
-
-Additionally:
-- `RunGun()` runs every frame to handle gun sprite animations
-- `SetGunPosition()` is called automatically to position the gun sprite
-- `SetGunSprite()` can be used to change gun visuals
-
-
-<br>
-
-#### [`protected override void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
-
-`StartFiring()` is called once when the fire button is first pressed. Use this to initialize firing state, whether that's starting a charge timer, beginning a continuous effect, or setting up firing animations.
 
 
 <br>

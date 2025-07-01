@@ -180,3 +180,27 @@ public override void UIOptions()
 A new instance of your bro is created to dispay these options, so it will be unconnected to your actual bro in-game. Therefore you'll need to use static variables to have the variables set by your menu options available to your actual bro in-game.
 
 If you'd like to have the options in this menu saved between game sessions, you can use the [[[SaveableSetting]|FAQ-&-Common-Issues#how-do-i-save-settings-between-game-sessions]] attribute.
+
+---
+
+## Primary Methods
+
+### Core Firing Methods
+
+The primary fire system follows this call hierarchy:
+1. Player presses fire button → `StartFiring()` called once. Sets `fireCounter` to `fireRate` if `fireRate` < 0.3f
+2. While holding fire → `RunFiring()` called every `Update()` to increment `fireCounter`
+3. `RunFiring()` calls → `UseFire()` when `fireCounter >= fireRate`
+4. `UseFire()` calls → `FireWeapon()` to spawn projectile or deal damage
+5. Player releases fire → `StopFiring()` called once
+
+Additionally:
+- `RunGun()` runs every `Update()` to handle gun sprite animations
+- `RunGun()` calls → `SetGunSprite()` to change the gun sprite frame
+- `SetGunPosition()` is usually called each frame to position the gun sprite
+
+<br>
+
+#### [`protected override void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
+
+`StartFiring()` is called once when the fire button is first pressed. You can override this to reset any additional firing variables you've created or start playing a continuous sound effect.
