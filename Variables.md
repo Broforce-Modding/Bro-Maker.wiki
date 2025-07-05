@@ -1,4 +1,4 @@
-These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's json file. They are shown with their default value.  
+These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's JSON file. They are shown with their default values.  
 Some variables don't have an impact, because they are for enemies.
 
 Textures variables should be set in the `afterStart` section to avoid problems.  
@@ -7,253 +7,285 @@ The value of a texture variable should be set to the name of the image file. Don
 # Variables
 ## Global
 
-```csharp
-// Acid
-canBeCoveredInAcid = true;
-meltDuration = 0.7f;
-// Air Dash
-canAirdash = false;
-airdashMaxTime = 0.5f;
-defaultAirdashDelay = 0.15f
-// Animation
-canDoIndependentMeleeAnimation = false;
-doRollOnLand = false;
-useDashFrames = false;
-useNewFrames = false;
-useNewKnifingFrames = false;
-useNewLedgeGrappleFrames = false;
-useNewThrowingFrames = false;
-useNewPushingFrames = false; 
-useNewHighFivingFrames = false;
-hasNewAirFlexFrames = false;
-useNewKnifeClimbingFrames = false;
-useNewLadderClimbingFrames = false;
-useLadderClimbingTransition = false;
-useDuckingFrames = true;
-useNewDuckingFrames = false;
-// Boost
-highFiveBoostTime = 3.7f;
-highFiveBoostM = 1.4f;
-// Cheat
-immuneToOutOfBounds = false;
-// Dash
-canDash = true;
-dashSpeedM = 1f;
-// Death
-canGib = true;
-bloodColor = BloodColor.Red;
-bloodCountAmount = 80;
-deathSoundVolume = 0.4f;
-willComeBackToLife = false;
-reviveZombieTime = 2f;
-canDisembowel = false;
-// Physics
-JUMP_TIME = 0.123f; 
-speed = 110.0f; 
-maxFallSpeed = -400f;
-_jumpForce = 260f;
-quicksandChokeCounter = 2f;
-// Sound
-bypassNewVoicesOnThisBro = false;
-pitchShiftAmount = 1f;
-// Specials
-originalSpecialAmmo = 3;
-turnAroundWhileUsingSpecials = true;
-specialAttackYIBoost = 0f;
-specialAttackXIBoost = 0f;
-// Weapon
-rumbleAmountPerShot = 0.3f;
-fireRate = 0.0334f;
-fireDelay = 0f;
-breakDoorsOpen = false;
-// Other
-canWallClimb = true;
-canPushBlocks = true;
-canLedgeGrapple = false;
-canUnFreeze = false;
-canBeStrungUp = false;
-maxHealth = 1
-canCeilingHang = true;
-hangGraceTime = 0.3f;
-cancelMeleeOnChangeDirection = false;
-BroBase.MeleeType meleeType = BroBase.MeleeType.Knife;
-knifeClimbStabHeight = 18f;
-maxWallClimbYI = 100f;
-usePrimaryAvatar = true;
+```json
+{
+  // Acid
+  "canBeCoveredInAcid": true,
+  "meltDuration": 0.7,
+  // Air Dash
+  "canAirdash": false,
+  "airdashMaxTime": 0.5,
+  "defaultAirdashDelay": 0.15,
+  // Animation
+  "canDoIndependentMeleeAnimation": false,
+  "doRollOnLand": false,
+  "useDashFrames": false,
+  "useNewFrames": false,
+  "useNewKnifingFrames": false,
+  "useNewLedgeGrappleFrames": false,
+  "useNewThrowingFrames": false,
+  "useNewPushingFrames": false,
+  "useNewHighFivingFrames": false,
+  "hasNewAirFlexFrames": false,
+  "useNewKnifeClimbingFrames": false,
+  "useNewLadderClimbingFrames": false,
+  "useLadderClimbingTransition": false,
+  "useDuckingFrames": true,
+  "useNewDuckingFrames": false,
+  // Boost
+  "highFiveBoostTime": 3.7,
+  "highFiveBoostM": 1.4,
+  // Cheat
+  "immuneToOutOfBounds": false,
+  // Dash
+  "canDash": true,
+  "dashSpeedM": 1.0,
+  // Death
+  "canGib": true,
+  "bloodColor": "Red",
+  "bloodCountAmount": 80,
+  "deathSoundVolume": 0.4,
+  "willComeBackToLife": false,
+  "reviveZombieTime": 2.0,
+  "canDisembowel": false,
+  // Physics
+  "JUMP_TIME": 0.123,
+  "speed": 110.0,
+  "maxFallSpeed": -400.0,
+  "_jumpForce": 260.0,
+  "quicksandChokeCounter": 2.0,
+  // Sound
+  "bypassNewVoicesOnThisBro": false,
+  "pitchShiftAmount": 1.0,
+  // Specials
+  "specialGrenade": "GRENADENAME_SEEBELOW",
+  "originalSpecialAmmo": 3,
+  "turnAroundWhileUsingSpecials": true,
+  "specialAttackYIBoost": 0.0,
+  "specialAttackXIBoost": 0.0,
+  // Weapon
+  "projectile": "PROJECTILENAME_SEEBELOW",
+  "rumbleAmountPerShot": 0.3,
+  "fireRate": 0.0334,
+  "fireDelay": 0.0,
+  "breakDoorsOpen": false,
+  // Other
+  "canWallClimb": true,
+  "canPushBlocks": true,
+  "canLedgeGrapple": false,
+  "canUnFreeze": false,
+  "canBeStrungUp": false,
+  "maxHealth": 1,
+  "canCeilingHang": true,
+  "hangGraceTime": 0.3,
+  "cancelMeleeOnChangeDirection": false,
+  "meleeType": "Knife",
+  "knifeClimbStabHeight": 18.0,
+  "maxWallClimbYI": 100.0,
+  "usePrimaryAvatar": true
+}
 ```
 
 ### Textures
-```
-disarmedGunMaterial
-gunSprite
-sprite
+```json
+{
+  "disarmedGunMaterial": "filename.png",
+  "gunSprite": "filename.png",
+  "sprite": "filename.png"
+}
 ```
 Special Icon and Avatar textures can be set in parameters.
 
 # Grenade Names
 
-```
-Grenade
-Default
-Martini
-TearGas
-FlameWave
-AirStrike
-FlashBang
-Hologram
-Cluster
-Sticky
-GrenadeTollBroad
-SummonTank
-Molotove
-HolyWater
-Freeze
-MechDrop
-AlienPheromones
-EvilSmall
-EvilBig
-EvilBigShortLife
+```json
+{
+  "specialGrenade": "Grenade",
+  "specialGrenade": "Default",
+  "specialGrenade": "Martini",
+  "specialGrenade": "TearGas",
+  "specialGrenade": "FlameWave",
+  "specialGrenade": "AirStrike",
+  "specialGrenade": "FlashBang",
+  "specialGrenade": "Hologram",
+  "specialGrenade": "Cluster",
+  "specialGrenade": "Sticky",
+  "specialGrenade": "GrenadeTollBroad",
+  "specialGrenade": "SummonTank",
+  "specialGrenade": "Molotove",
+  "specialGrenade": "HolyWater",
+  "specialGrenade": "Freeze",
+  "specialGrenade": "MechDrop",
+  "specialGrenade": "AlienPheromones",
+  "specialGrenade": "EvilSmall",
+  "specialGrenade": "EvilBig",
+  "specialGrenade": "EvilBigShortLife"
+}
 ```
 
 # Projectile Names
-```
-Default
-Bullet
-Rambro
-Rocket
-DrunkRocket
-ShotgunAdjusted
-ThrowingKnife
-ShockWave
-Turkey
-SachelPack
-NoisyCricket
-BroboCop
-RocketRemote
-BulletSeeking
-IndianaBrones
-Shotgun
-Machete
-MacheteSpray
-Plasma
-TimeBro
-BroniversalSoldier
-KnifeSpray
-GrenadeSticky
-Sniper
-ShotgunFlame
-Boomerang
-Silence
-PredabroCanon
-SpearCharged
-Spear
-Vomit
-Sword
-RocketBig
-Arrow
-Stake
-SachelPackSmall
-DemolitionBomb
-Huge
-MookMiniGun
-RocketHuge
-ShellHeavy
-BabyDog
-SlimeVomit
-Airstrike
-RocketSeeking
-RocketSeekingBig
-FireBall
-FireBallBombardment
-WarlockPortalGuided
-ShellMedium
-ShellHeavyEvil
+
+```json
+{
+  "projectile": "Default",
+  "projectile": "Bullet",
+  "projectile": "Rambro",
+  "projectile": "Rocket",
+  "projectile": "DrunkRocket",
+  "projectile": "ShotgunAdjusted",
+  "projectile": "ThrowingKnife",
+  "projectile": "ShockWave",
+  "projectile": "Turkey",
+  "projectile": "SachelPack",
+  "projectile": "NoisyCricket",
+  "projectile": "BroboCop",
+  "projectile": "RocketRemote",
+  "projectile": "BulletSeeking",
+  "projectile": "IndianaBrones",
+  "projectile": "Shotgun",
+  "projectile": "Machete",
+  "projectile": "MacheteSpray",
+  "projectile": "Plasma",
+  "projectile": "TimeBro",
+  "projectile": "BroniversalSoldier",
+  "projectile": "KnifeSpray",
+  "projectile": "GrenadeSticky",
+  "projectile": "Sniper",
+  "projectile": "ShotgunFlame",
+  "projectile": "Boomerang",
+  "projectile": "Silence",
+  "projectile": "PredabroCanon",
+  "projectile": "SpearCharged",
+  "projectile": "Spear",
+  "projectile": "Vomit",
+  "projectile": "Sword",
+  "projectile": "RocketBig",
+  "projectile": "Arrow",
+  "projectile": "Stake",
+  "projectile": "SachelPackSmall",
+  "projectile": "DemolitionBomb",
+  "projectile": "Huge",
+  "projectile": "MookMiniGun",
+  "projectile": "RocketHuge",
+  "projectile": "ShellHeavy",
+  "projectile": "BabyDog",
+  "projectile": "SlimeVomit",
+  "projectile": "Airstrike",
+  "projectile": "RocketSeeking",
+  "projectile": "RocketSeekingBig",
+  "projectile": "FireBall",
+  "projectile": "FireBallBombardment",
+  "projectile": "WarlockPortalGuided",
+  "projectile": "ShellMedium",
+  "projectile": "ShellHeavyEvil"
+}
 ```
 
 # Bro-Specific Variables
 
 ## Ash Brolliams
-```csharp
-// Textures
-bloodyAvatar
+```json
+{
+  // Textures
+  "bloodyAvatar": "filename.png"
+}
 ```
 ## Bro Ceasar
-```csharp
-miniGunFireDelay = 1.25f;
-pushBackForceM = 1f;
+```json
+{
+  "miniGunFireDelay": 1.25,
+  "pushBackForceM": 1.0
+}
 ```
 ## Brochete
-```csharp
-knifeSpeed = 270f;
-knifeSpraySpeed = 320f;
-knifeSprayCount = 12;
-test6Frames = false;
+```json
+{
+  "knifeSpeed": 270.0,
+  "knifeSpraySpeed": 320.0,
+  "knifeSprayCount": 12,
+  "test6Frames": false
+}
 ```
 ## Broden
-```csharp
-sliceVolume = 0.3f;
-maxElectricShocks = 4;
-upperCutAnimationRow = 7;
-lightningRange = 50;
-chainLightningRange = 40;
-zapperXOffset = -16f;
-zapperYOffset = -12f;
+```json
+{
+  "sliceVolume": 0.3,
+  "maxElectricShocks": 4,
+  "upperCutAnimationRow": 7,
+  "lightningRange": 50,
+  "chainLightningRange": 40,
+  "zapperXOffset": -16.0,
+  "zapperYOffset": -12.0
+}
 ```
 ## Bro Dredd
-```csharp
-remoteProjectileSpeed = 90f;
+```json
+{
+  "remoteProjectileSpeed": 90.0
+}
 ```
 ## Bro Gummer
-```csharp
-remoteProjectileSpeed = 800f;
-extraFireDelay = 0.3f;
-scanningRange = 10f;
-specialCooldownDelay = 0.13f
+```json
+{
+  "remoteProjectileSpeed": 800.0,
+  "extraFireDelay": 0.3,
+  "scanningRange": 10.0,
+  "specialCooldownDelay": 0.13
+}
 ```
 ## Brominator
-```csharp
-miniGunFireDelay = 1.25f;
-pushBackForceM = 1f;
-
-// Textures
-metalBrominator
-humanBrominator
-metalGunBrominator
-humanGunBrominator
-brominatorHumanAvatar
-brominatorRobotAvatar
+```json
+{
+  "miniGunFireDelay": 1.25,
+  "pushBackForceM": 1.0,
+  // Textures
+  "metalBrominator": "filename.png",
+  "humanBrominator": "filename.png",
+  "metalGunBrominator": "filename.png",
+  "humanGunBrominator": "filename.png",
+  "brominatorHumanAvatar": "filename.png",
+  "brominatorRobotAvatar": "filename.png"
+}
 ```
 ## Bromando
-```csharp
-barageCount = 4;
+```json
+{
+  "barageCount": 4
+}
+```
 ## Bronnar Jensen
-```csharp
-shootGrenadeSpeedY = 60f;
-shootGrenadeSpeedX = 300f;
+```json
+{
+  "shootGrenadeSpeedY": 60.0,
+  "shootGrenadeSpeedX": 300.0
+}
 ```
 ## Brove Heart
-```csharp
-groundSwordDamage = 10;
-enemySwordDamage = 8;
-sliceVolume = 0.7f;
-wallHitVolume = 0.6f;
+```json
+{
+  "groundSwordDamage": 10,
+  "enemySwordDamage": 8,
+  "sliceVolume": 0.7,
+  "wallHitVolume": 0.6
+}
 ```
-
 ## Robocop
-```csharp
-scanningRange = 10f;
-chargeTimePerBulletFired = 0.075f;
-specialCooldownDelay = 0.13f;
+```json
+{
+  "scanningRange": 10.0,
+  "chargeTimePerBulletFired": 0.075,
+  "specialCooldownDelay": 0.13
+}
 ```
-
 ## Seth Brondle
-```csharp
-checkCeilingForHangRadius = 6;
-
-// Textures
-teleportInAnimation
-teleportOutAnimation
-coveredInBloodMaterial
-openMouthMaterial
-openMouthBloodyMaterial
+```json
+{
+  "checkCeilingForHangRadius": 6,
+  // Textures
+  "teleportInAnimation": "filename.png",
+  "teleportOutAnimation": "filename.png",
+  "coveredInBloodMaterial": "filename.png",
+  "openMouthMaterial": "filename.png",
+  "openMouthBloodyMaterial": "filename.png"
+}
 ```
