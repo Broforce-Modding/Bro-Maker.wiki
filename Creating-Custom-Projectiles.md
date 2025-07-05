@@ -51,6 +51,8 @@ CustomProjectile will also automatically set the width, height, and pixel dimens
 	}
 ```
 
+You can view other options that CustomProjectile provides by typing `this.` and looking at the different variables available. You'll need to make sure you have [[your .xml files|FAQ & Common Issues#how-do-i-get-visual-studio-intellisense-to-show-the-description-of-members]] set up though.
+
 # Creating a Custom Projectile Prefab
 
 After you've created your custom Projectile class, you'll want to create a prefab of the object that you can continually spawn. So you'll want to have something like this in the Awake function or Start function of your bro, and you should make sure you store the prefab you're creating for use in other functions:
