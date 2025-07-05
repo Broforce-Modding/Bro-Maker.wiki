@@ -513,7 +513,7 @@ because `SetGunSprite()` has the additional handling for checking if you're on a
 
 #### [`protected override void SetGunPosition(float xOffset, float yOffset)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-setgunposition)
 
-`SetGunPosition()` positions the gun sprite relative to your bro. You shouldn't need to override this or call it generally. If you want to adjust the values for the offset, you can use the [[`GunSpriteOffset` parameter|Parameters]] rather than overriding the method.
+`SetGunPosition()` positions the gun sprite relative to your bro. You shouldn't need to override this or call it generally. If you want to adjust the values for the offset, you can use the [[GunSpriteOffset parameter|Parameters]] rather than overriding this method.
 
 **Parameters:**
 - `xOffset, yOffset` - Offset relative to your bro
