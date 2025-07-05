@@ -15,17 +15,19 @@ Creating custom projectiles isn't too difficult. BroMaker provides the following
 * `BroMakerLib.CustomObjects.Projectiles.CustomGrenade`
 * `BroMakerLib.CustomObjects.Projectiles.CustomSachelPack`
 
-These classes provide some additional utilities to ease the creation of custom projectiles, but using them is not required. You can instead inherit from one of the base game's classes, which may be a good idea if you want to mostly copy an existing projectile with some slight modifications. But keep in mind you may need to add some additional code to handle some of the things that BroMaker's custom classes do.
+These classes provide some additional utilities to ease the creation of custom projectiles, but using them is not required. You can instead inherit from one of the base game's classes, which may be a good idea if you want to mostly copy an existing projectile with some slight modifications. But keep in mind you may need to add some additional code to handle some of the things that BroMaker's custom classes do. You can consult the source code of `CustomProjectile` / `CustomGrenade` to see what all they do if you want to inherit from a specific base game projectile instead.
 
 Your Projectile class should look something like this probably:
 ```csharp
-    class YourProjectileName: CustomProjectile
-    {
-		protected override void Awake()
-		{
-			base.Awake();
-		}
-    }
+using BroMakerLib.CustomObjects.Projectiles;
+
+class YourProjectileClass : CustomProjectile
+{
+	protected override void Awake()
+	{
+		base.Awake();
+	}
+}
 ```
 
 By default the CustomProjectile class will assume the sprite for your projectile is in a folder called "projectiles" in your bro's folder in BroMaker_Storage. It'll assume the name of your sprite file is "the name of your class.png". You can change these defaults like so:
@@ -45,7 +47,23 @@ CustomProjectile will also automatically set the width, height, and pixel dimens
 ```csharp
     protected override void Awake()
 	{
-		this.
+		// Assuming your sprite has multiple 16 pixel by 16 pixel frames
+		this.spriteHeight = 16;
+		this.spriteWidth = 16;
+		this.spriteLowerLeftPixel = new Vector2( 0, 16 );
+		this.spritePixelDimensions = new Vector2( 16, 16 );
+
+		base.Awake();
+	}
+```
+
+`spriteHeight` and `spriteWidth` can also be set to any value to change the size of your projectile as it appears in-game. They don't have to match the actual width and height of your projectile's sprite file.
+
+```csharp
+    protected override void Awake()
+	{
+		this.spriteHeight = 20;
+		this.spriteWidth = 40;
 
 		base.Awake();
 	}
@@ -53,29 +71,22 @@ CustomProjectile will also automatically set the width, height, and pixel dimens
 
 You can view other options that CustomProjectile provides by typing `this.` and looking at the different variables available. You'll need to make sure you have [[your .xml files|FAQ & Common Issues#how-do-i-get-visual-studio-intellisense-to-show-the-description-of-members]] set up though.
 
+`CustomGrenade` and `CustomSachelPack` provide all those same options for easily loading sprites.
+
 # Creating a Custom Projectile Prefab
 
-After you've created your custom Projectile class, you'll want to create a prefab of the object that you can continually spawn. So you'll want to have something like this in the Awake function or Start function of your bro, and you should make sure you store the prefab you're creating for use in other functions:
+After you've created your custom projectile class, you'll want to create a prefab of the object that you can continually spawn. So you'll want to have something like this in the Awake method or Start method of your bro, and you should make sure you store the prefab you're creating for use in other methods:
 ```csharp
-            projectile = new GameObject("YourProjectileName", new Type[] { typeof(Transform), typeof(MeshFilter), typeof(MeshRenderer), typeof(SpriteSM), typeof(YourProjectileName) }).GetComponent<YourProjectileName>();
-            projectile.soundHolder = (HeroController.GetHeroPrefab(HeroType.Rambro) as Rambro).projectile.soundHolder;
-            projectile.enabled = false;
+this.yourProjectilePrefab = CustomProjectile.CreatePrefab<YourProjectileClass>();
 ```
-The "YourProjectileName" string just controls the name of the GameObject, and can actually be whatever. It doesn't have to match the name of your class, but the typeof(YourProjectileName) and GetComponent<YourProjectileName>() do have to match the name of your class.
-
-The Transform, MeshFilter, MeshRenderer, SpriteSM, and YourProjectileName, are all the components you're attaching to your Projectile GameObject. Some projectiles in the base game may have some other slightly different components like an AnimatedTexture, or a BoxCollider, but for the most part, most projectiles just use the ones I just listed, minus YourProjectileName, which would obviously be replaced with your own Projectile class. If you're modeling your own Projectile after a specific one that already exists in game, I would just check which components that Projectile uses by viewing it in UnityRuntimeEditor, and then use the same ones.
-
-Setting the SoundHolder to some other SoundHolder is usually a good idea just to make sure that the Projectile doesn't try to use the SoundHolder to play a sound. If it does and you don't set it to something, it will crash because it'll be accessing a null pointer. Setting it to something is a good idea to prevent this, but you can avoid using the SoundHolder when you want to add your own sounds, and just save them in AudioClip variables.
-
-By default I think GameObjects are enabled when you create them, and this object is meant to just be a blueprint for all your future Projectiles, so we set enabled to false to make sure it's not running for no reason (which can lead to it getting destroyed and causing errors when you try to use it later).
+The prefab created by this method is automatically stored in a cache to avoid having to recreate it in the future. For grenades you simply have to use `CustomGrenade` instead of `CustomProjectile`
 
 # Spawning a Custom Projectile
-Finally when you want to actually spawn the Projectile when your character does a specific action, like shooting, using their special, or meleeing, you'll want to do something like this:
+Finally when you want to actually spawn the projectile when your character does a specific action, like shooting, using their special, or meleeing, you'll want to do something like this:
 ```csharp
-Projectile lastFiredProjectile = ProjectileController.SpawnProjectileLocally(this.projectile, this, x, y, xSpeed, ySpeed, base.playerNum) as Projectile;
-lastFiredProjectile.enabled = true;
+this.yourProjectilePrefab.SpawnProjectileLocally( this, x, y, xSpeed, ySpeed, base.playerNum );
 ```
-The this.projectile should be replaced with whatever you've called the variable that is storing your Projectile prefab. It's important to make sure you set enabled to true after you've fired the Projectile, because I think with the way we create them, for some reason they just don't get set to enabled when you fire them. This problem doesn't seem to exist with the base game Projectiles for whatever reason. 
+The this.yourProjectilePrefab should be replaced with whatever you've called the variable that is storing your `CustomProjectile` prefab.
 
 x and y should be replaced with the location you want the projectile to spawn, which is usually an offset of your character's position, for example:
 ```csharp
@@ -91,10 +102,3 @@ If you want to add spread to your projectiles you could do something like this f
 ```csharp
 (float)UnityEngine.Random.Range(-20, 20)
 ```
-
-<br>
-Note that the SpawnProjectileLocally function won't work for custom Grenades, instead you'll want to use the SpawnGrenadeLocally function.
-
-It's important to use the Spawn___Locally functions because custom Projectiles and custom Bros don't work with functions that try to spawn them over the network. This also means that you'll want to override the default FireWeapon method to make sure it isn't trying to spawn your Projectile over the network.
-
-Something to note is that if you spawn a Projectile using a disabled prefab, meaning that you set .enabled to false, the prefab will have its Awake() and Start() functions called immediately, even before the Fire function. However if you create it using a prefab with a deactivated GameObject, meaning that you called SetActive(false), the Awake() and Start() functions won't be called until you call SetActive on the GameObject. So generally you'll probably want to use disabled prefabs in order to ensure Awake() and Start() are called before Fire().
