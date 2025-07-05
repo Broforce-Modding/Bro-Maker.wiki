@@ -1,93 +1,21 @@
 
 
 
-<br>
 
-### Core Firing Methods
 
-The primary fire system follows this call hierarchy:
-1. Player presses fire button → `StartFiring()` called once
-2. While holding fire → `RunFiring()` called every update  
-3. `RunFiring()` calls → `UseFire()` when `fireCounter >= fireRate`
-4. `UseFire()` calls → `FireWeapon()` to spawn projectile
-5. Player releases fire → `StopFiring()` called once
 
-Additionally:
-- `RunGun()` runs every update to handle gun sprite animations
-- `SetGunPosition()` is called each frame to position the gun sprite
 
-<br>
 
-#### [`protected virtual void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
 
-`StartFiring()` is called once when the fire button is first pressed. It sets `fireCounter` to `fireRate` if `fireRate` < 0.3f, otherwise sets it to 0. Override this to initialize firing states, start charge effects, or set up burst fire modes.
 
-<br>
 
-#### [`protected virtual void RunFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-runfiring)
 
-`RunFiring()` is called every update while the fire button is held. It increments `fireCounter` by delta time and calls `UseFire()` when `fireCounter >= fireRate`. Override this to implement charging weapons, continuous beams, or custom firing timing.
 
-<br>
 
-#### [`protected virtual void StopFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-stopfiring)
 
-`StopFiring()` is called when the fire button is released. Override this to stop continuous effects, release charged shots, or clean up firing states.
 
-<br>
 
-#### [`protected virtual void ReleaseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-releasefire)
 
-`ReleaseFire()` is called when the fire button is released. This method is rarely overridden - use `StopFiring()` instead unless you specifically need to handle the release event separately.
-
-<br>
-
-#### [`protected virtual void UseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-usefire)
-
-`UseFire()` executes a single attack. It cancels any active melee, calls `FireWeapon()` with standard parameters, plays attack sounds, and disturbs wildlife. Override this to modify firing behavior, add ammo consumption, or implement alternate fire modes.
-
-**Note:** Called automatically by `RunFiring()` when `fireCounter >= fireRate`.
-
-<br>
-
-#### [`protected virtual void FireWeapon(float x, float y, float xSpeed, float ySpeed)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-fireweapon)
-
-`FireWeapon()` creates the actual projectile. It sets gun animation frame, creates muzzle flash, and spawns the projectile. Override this to spawn custom projectiles, create multiple shots, or implement non-projectile attacks.
-
-**Parameters:**
-- `x, y` - World position to spawn the projectile
-- `xSpeed, ySpeed` - Initial velocity (base uses 400 horizontal, random -20 to 20 vertical)
-
----
-
-### Gun Animation and Positioning
-
-#### [`protected virtual void RunGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-rungun)
-
-`RunGun()` is called every update to handle gun sprite animations. It decrements `gunFrame` over time when > 0, calling `SetGunSprite()` to update the sprite. Override this to implement custom gun animations, muzzle flashes, or weapon state visuals.
-
-<br>
-
-#### [`protected override void SetGunPosition(float xOffset, float yOffset)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-setgunposition)
-
-`SetGunPosition()` positions the gun sprite relative to your bro. Override this to adjust gun placement for different animations or weapon types. Called automatically during rendering.
-
-**Parameters:**
-- `xOffset, yOffset` - Offset from the bro's position
-
-<br>
-
-#### [`protected virtual void SetGunSprite(int spriteFrame, int spriteRow)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-setgunsprite)
-
-`SetGunSprite()` updates the gun sprite's texture coordinates. It handles different positions for hanging, ladder climbing, and zipline states. Override this only if you need custom sprite positioning logic.
-
-**Parameters:**
-- `spriteFrame` - Horizontal frame index in the sprite sheet
-- `spriteRow` - Vertical row index in the sprite sheet
-
-#### [`public override void ActivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-activategun) / [`DeactivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-deactivategun)
-
-`ActivateGun()` and `DeactivateGun()` control gun sprite visibility. Override these to show/hide weapons at specific times, such as holstering during melee or special abilities.
 
 ---
 
