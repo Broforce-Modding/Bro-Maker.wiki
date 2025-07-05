@@ -11,7 +11,18 @@ If you want to display these options and allow users to change them, you can use
 public static bool doubleTapSwitch = true;
 ```
 
+<br>
+
 ### How do I get Visual Studio IntelliSense to show the description of members?
+Visual Studio has the ability to show descriptions of methods when you're hovering over them or typing them out and looking at them in autocomplete:
+
+![image](https://github.com/user-attachments/assets/52be1ba2-3ed1-47b3-8184-99e6eb18e0db)
+
+In order for these to show up, you'll need to make sure that you have the .xml files for whichever assembly contains the given member. So for methods provided by BroMaker, you'll need the BroMakerLib.xml file, which you can find [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml).
+
+You'll want to download that file and place it next to your BroMakerLib.dll. You need to make sure that it's the same .dll that you [[added to your solution's references|Manual Setup#adding-required-references]] though, as you may have some of these .dlls in multiple locations.
+
+I'd recommend making sure you have all of the following .xml files [from here](https://github.com/alexneargarder/BroforceMods/tree/master/libs), as well as [BroMakerLib.xml](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml), and [RocketLib.xml](https://github.com/Gorzontrok/Mods-Broforce/blob/main/RocketLib/src/RocketLibUMM/_Mod/RocketLib.xml)
 
 
 
