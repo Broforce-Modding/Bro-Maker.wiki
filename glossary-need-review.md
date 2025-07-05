@@ -1,22 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ---
 
 ## Melee Methods
@@ -35,14 +16,6 @@ The melee system follows this pattern:
 `StartCustomMelee()` is called when the melee button is pressed and `meleeType` is not `MeleeType.Knife`. It initializes the melee attack animation and sets up dashing movement. Override this to implement custom melee initialization, damage setup, or special melee states.
 
 **Note:** For custom melee to work, set `this.meleeType` in `Start()` to something other than `MeleeType.Knife`.
-
-
-<br>
-
-#### [`protected virtual void SetMeleeType()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-setmeleetype)
-
-`SetMeleeType()` is called before starting melee to determine whether it's a standing, jumping, or dashing melee based on the bro's current state. Override this to implement context-sensitive melee attacks or custom melee types.
-
 
 <br>
 
@@ -64,15 +37,6 @@ The melee system follows this pattern:
 
 `CancelMelee()` is called when melee is interrupted by other actions. It resets all melee flags and returns to the appropriate action state. Override this to clean up custom melee states, stop effects, or handle interruption logic.
 
-
-<br>
-
-#### [`protected virtual void ThrowBackMook(Unit mook)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-throwbackmook)
-
-`ThrowBackMook()` is called when your bro throws an enemy during melee. Override this to add special throw effects, modify throw physics, or implement custom throw behaviors.
-
-**Parameters:**
-- `mook` - The enemy unit being thrown
 
 ---
 
@@ -127,10 +91,6 @@ The special ability system follows this pattern:
 
 
 <br>
-
-#### [`protected virtual void AirJump()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#position--physics-methods-airjump)
-
-`AirJump()` handles double jumps or other mid-air jump abilities. Override this to implement special air jump mechanics or effects.
 
 #### [`protected virtual void AirDashLeft()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-airdashleft) / [`AirDashRight()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-airdashright)
 
@@ -201,12 +161,6 @@ The special ability system follows this pattern:
 
 <br>
 
-#### [`protected virtual void AnimateInseminationFrames()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-animateinseminationframes)
-
-`AnimateInseminationFrames()` handles special victory animations after boss defeats. This method is rarely overridden.
-
-<br>
-
 #### [`protected virtual void AnimateWallAnticipation()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-animatewallanticipation)
 
 `AnimateWallAnticipation()` is called before the bro grabs a wall. Override to cancel abilities or prepare for wall grab animations.
@@ -221,13 +175,6 @@ The special ability system follows this pattern:
 
 <br>
 
-#### [`protected virtual bool CanCheckClimbAlongCeiling()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#environmental-interaction-methods-cancheckclimbalongceiling)
-
-`CanCheckClimbAlongCeiling()` determines if the bro can grab and climb along ceilings. Returns false by default. Override to enable ceiling climbing mechanics.
-
-
-<br>
-
 #### [`public override void AttachToZipline(float x, float y)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#position--physics-methods-attachtozipline)
 
 `AttachToZipline()` is called when the bro grabs a zipline. Override to handle cleanup or state changes when attaching.
@@ -235,15 +182,6 @@ The special ability system follows this pattern:
 **Parameters:**
 - `x, y` - The zipline attachment position
 
-
-<br>
-
-#### [`public override void StartPilotingUnit(Unit unitToPilot)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unit-management-methods-startpilotingunit)
-
-`StartPilotingUnit()` is called when the bro enters a vehicle. Override to handle cleanup or state changes when entering vehicles.
-
-**Parameters:**
-- `unitToPilot` - The vehicle being entered
 
 ---
 
@@ -272,13 +210,6 @@ The special ability system follows this pattern:
 - `xI, yI` - Death knockback velocity
 - `damage` - The damage object that killed the bro
 
-
-<br>
-
-#### [`public override void Gib()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-gib)
-
-`Gib()` is called when the bro is violently killed (exploded). It creates gore effects and destroys the bro. Override for special gibbing effects or alternate death animations.
-
 ---
 
 ## Input and Control Methods
@@ -303,13 +234,5 @@ The special ability system follows this pattern:
 
 **Parameters:**
 - `forceHighFive` - If true, forces a high-five attempt
-
----
-
-## Misc Methods
-
-#### [`protected virtual void AlertNearbyMooks()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#character-state--effects-methods-alertnearbymooks)
-
-`AlertNearbyMooks()` is called when the bro makes noise that should alert enemies. It notifies nearby enemies of the bro's presence. Override to disable alerts during stealth abilities or modify alert behavior.
 
 ---
