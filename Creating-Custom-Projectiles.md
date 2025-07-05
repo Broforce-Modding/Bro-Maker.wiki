@@ -19,36 +19,36 @@ These classes provide some additional utilities to ease the creation of custom p
 
 Your Projectile class should look something like this probably:
 ```csharp
-    class YourProjectileName: Projectile
+    class YourProjectileName: CustomProjectile
     {
-                public static Material storedMat;
-		public SpriteSM storedSprite;
 		protected override void Awake()
 		{
-			MeshRenderer renderer = this.gameObject.GetComponent<MeshRenderer>();
-
-			string directoryPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-		        storedMat = ResourcesController.GetMaterial(directoryPath, "YourProjectileSprite.png");
-
-			renderer.material = storedMat;
-
-			SpriteSM sprite = this.gameObject.GetComponent<SpriteSM>();
-                        // Replace (16, 16) with the (width, height) of your actual sprite file
-                        // or if you're making an animated projectile then this should be the size of one frame of your animation
-			sprite.lowerLeftPixel = new Vector2(0, 16);
-			sprite.pixelDimensions = new Vector2(16, 16);
-
-			sprite.plane = SpriteBase.SPRITE_PLANE.XY;
-                        // These width and heights can be anything, they control how big the sprite appears in game.
-			sprite.width = 16;
-			sprite.height = 16;
-			sprite.offset = new Vector3(0, 0, 0);
-
-			storedSprite = sprite;
-
 			base.Awake();
 		}
     }
+```
+
+By default the CustomProjectile class will assume the sprite for your projectile is in a folder called "projectiles" in your bro's folder in BroMaker_Storage. It'll assume the name of your sprite file is "the name of your class.png". You can change these defaults like so:
+
+```csharp
+    protected override void Awake()
+	{
+		this.spriteFolder = "folderwithmysprites"
+		this.spriteFileName = "mysprite.png";
+
+		base.Awake();
+	}
+```
+
+CustomProjectile will also automatically set the width, height, and pixel dimensions of your projectile's sprite based on the actual width and height of the sprite file. This is fine for most projectiles, but if you have a projectile with multiple frames then you'll want to ensure you set these yourself, like so:
+
+```csharp
+    protected override void Awake()
+	{
+		this.
+
+		base.Awake();
+	}
 ```
 
 # Creating a Custom Projectile Prefab

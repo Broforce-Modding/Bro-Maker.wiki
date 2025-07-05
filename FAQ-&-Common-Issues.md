@@ -11,6 +11,9 @@ If you want to display these options and allow users to change them, you can use
 public static bool doubleTapSwitch = true;
 ```
 
+### How do I get Visual Studio IntelliSense to show the description of members?
+
+
 
 ## Sprites
 
