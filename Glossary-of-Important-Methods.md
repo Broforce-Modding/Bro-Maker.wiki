@@ -11,13 +11,7 @@ This page provides an overview of commonly overridden methods when creating cust
   - [Gun Animation and Positioning](#gun-animation-and-positioning)
 - [Melee Methods](#melee-methods)
 - [Special Methods](#special-methods)
-- [Movement and Physics Methods](#movement-and-physics-methods)
-  - [Jumping and Air Movement](#jumping-and-air-movement)
-  - [Ground Movement](#ground-movement)
 - [Animation Methods](#animation-methods)
-- [Damage and Health Methods](#damage-and-health-methods)
-- [Input and Control Methods](#input-and-control-methods)
-- [Misc Methods](#misc-methods)
 
 ---
 
@@ -517,3 +511,169 @@ because `SetGunSprite()` has the additional handling for checking if you're on a
 
 **Parameters:**
 - `xOffset, yOffset` - Offset relative to your bro
+
+---
+
+## Melee Methods
+
+The melee system follows this call hierarchy:
+1. Player presses melee → `StartMelee()` is called
+2. `StartMelee()` calls → `StartKnifeMelee()` or `StartPunch()` or `StartCustomMelee()`, depending on your bro's `meleeType`
+2. `StartCustomMelee()` checks that a melee can be performed, if so, it performs melee initialization, and sets `doingMelee` to true.
+3. While `doingMelee` is true → `AnimateCustomMelee()` is called every frame change, and `RunCustomMeleeMovement()` is called every update
+4. `AnimateCustomMelee()` calls → `AnimateKnifeMelee()` by default, but you'll end up completely overriding this though for your custom melee.
+5. `AnimateKnifeMelee()` calls → `PerformKnifeMeleeAttack()` when it reaches the damage frame (3 by default).
+6. `AnimateKnifeMelee()` calls → `CancelMelee()` when melee reaches final frame, or if cancelled early.
+7. `CancelMelee()` resets melee variables and sets `doingMelee` to false.
+
+<br>
+
+#### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startmelee)
+
+`StartMelee()` is called when the melee button is pressed. It sets `currentMeleeType` to `meleeType`, which determines what type of melee you perform. There are only 3 types of melees really, `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch` / `BroBase.MeleeType.JetpackPunch`, and then all others. If you want to have a custom melee, you can set `meleeType` to anything other than those three melee types that I listed, in which case `StartMelee()` will call `StartCustomMelee`. If you do that you shouldn't need to override this method, you can just override `StartCustomMelee()` instead.
+
+**Note:**
+
+This method also checks if you are standing on a pig, in which case it ignores `meleeType`, and sets `currentMeleeType` to `BroBase.MeleeType.Knife` instead. So keep in mind that you may still want to keep an animation on your bro's spritesheet for the knife melee, since all bros are capable of performing it. Or you can override this function to make it impossible to perform a knife melee, but then you won't be able to pig surf.
+
+<br>
+
+#### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
+
+`StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee to true`. You can override this if you need to initialize any additional variables related to your custom melee
+
+**Note:** For custom melees to work, set `this.meleeType` in `Start()` to something other than `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch`, or `BroBase.MeleeType.JetpackPunch`.
+
+<br>
+
+#### [`protected virtual void AnimateCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-animatecustommelee)
+
+`AnimateCustomMelee()` is called every frame change during custom melee attacks. It defaults to calling `AnimateKnifeMelee()`. You can override this to handle custom melee animations. You'll also want to handle the damage logic in this method for whatever damage / effect you want your melee to do.
+
+**Examples:**
+```csharp
+protected override void AnimateCustomMelee()
+{
+    this.AnimateMeleeCommon();
+    // Release Slimer
+    if ( this.usingSlimerMelee )
+    {
+        base.frameRate = 0.06f;
+        int num = 11 + base.frame;
+        this.sprite.SetLowerLeftPixel( (float)( num * this.spritePixelWidth ), (float)( 9 * this.spritePixelHeight ) );
+        if ( base.frame == 0 && !this.playedSlimerAudio )
+        {
+            this.slimerPortalSource = this.sound.PlaySoundEffectAt( this.slimerTrapOpen, 0.4f, base.transform.position, 1f, true, false, true, 0f );
+            this.playedSlimerAudio = true;
+        }
+        else if ( base.frame == 8 && !this.alreadySpawnedSlimer )
+        {
+            base.counter -= 0.066f;
+            SpawnSlimer();
+        }
+        else if ( base.frame >= 9 )
+        {
+            base.frame = 0;
+            this.CancelMelee();
+        }
+    }
+    // Proton Bash
+    else
+    {
+        if ( !this.throwingMook )
+        {
+            base.frameRate = 0.04f;
+        }
+        int num = 25 + Mathf.Clamp( base.frame, 0, 6 );
+        int num2 = 1;
+        if ( !this.standingMelee )
+        {
+            if ( this.jumpingMelee )
+            {
+                num = 17 + Mathf.Clamp( base.frame, 0, 6 );
+                num2 = 6;
+            }
+            else if ( this.dashingMelee )
+            {
+                num = 17 + Mathf.Clamp( base.frame, 0, 6 );
+                num2 = 6;
+                if ( base.frame == 4 )
+                {
+                    base.counter -= 0.0334f;
+                }
+                else if ( base.frame == 5 )
+                {
+                    base.counter -= 0.0334f;
+                }
+            }
+        }
+        this.sprite.SetLowerLeftPixel( (float)( num * this.spritePixelWidth ), (float)( num2 * this.spritePixelHeight ) );
+        if ( base.frame == 3 )
+        {
+            base.counter -= 0.066f;
+            this.MeleeAttack( true, true );
+        }
+        else if ( base.frame > 3 && !this.meleeHasHit )
+        {
+            this.MeleeAttack( false, false );
+        }
+        if ( base.frame >= 6 )
+        {
+            base.frame = 0;
+            this.CancelMelee();
+        }
+    }
+}
+```
+
+Here's what a melee attack could look like:
+```csharp
+protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
+{
+    bool flag;
+    Map.DamageDoodads( 3, DamageType.Knock, base.X + (float)( base.Direction * 4 ), base.Y, 0f, 0f, 6f, base.playerNum, out flag, null );
+    this.KickDoors( 24f );
+    if ( Map.HitClosestUnit( this, base.playerNum, 4, DamageType.Knock, 14f, 24f, base.X + base.transform.localScale.x * 8f, base.Y + 8f, base.transform.localScale.x * 200f, 500f, true, false, base.IsMine, false, true ) )
+    {
+        this.sound.PlaySoundEffectAt( this.soundHolder.alternateMeleeHitSound, 1f, base.transform.position, 1f, true, false, false, 0f );
+        this.meleeHasHit = true;
+    }
+    else if ( playMissSound )
+    {
+        this.sound.PlaySoundEffectAt( this.soundHolder.missSounds, 0.3f, base.transform.position, 1f, true, false, false, 0f );
+    }
+    this.meleeChosenUnit = null;
+    if ( shouldTryHitTerrain && this.TryMeleeTerrain( 0, 2 ) )
+    {
+        this.meleeHasHit = true;
+    }
+    this.TriggerBroMeleeEvent();
+}
+```
+
+<br>
+
+#### [`protected virtual void RunCustomMeleeMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-runcustommeleemovement)
+
+`RunCustomMeleeMovement()` is called every update during custom melees to control movement. It defaults to calling `RunKnifeMeleeMovement()`. You can override this if you want to change how movement works during your custom melee. I'd recommend starting with the code from `RunKnifeMeleeMovement()` and making minor adjustments to it as needed.
+
+
+<br>
+
+#### [`protected virtual void CancelMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
+
+`CancelMelee()` is called when the melee animatino finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state. You can override this if you have additional variables or things you need to clean up after your custom melee.
+
+**Example:**
+```csharp
+protected override void CancelMelee()
+{
+    // Stop portal sound if melee was cancelled before slimer spawned
+    if ( this.slimerPortalSource != null && !this.alreadySpawnedSlimer && this.usingSlimerMelee )
+    {
+        this.slimerPortalSource.Stop();
+    }
+    base.CancelMelee();
+    this.usingSlimerMelee = false;
+}
+```
