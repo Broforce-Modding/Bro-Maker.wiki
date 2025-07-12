@@ -662,7 +662,7 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 
 #### [`protected virtual void CancelMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
 
-`CancelMelee()` is called when the melee animatino finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state. You can override this if you have additional variables or things you need to clean up after your custom melee.
+`CancelMelee()` is called when the melee animation finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state. You can override this if you have additional variables or things you need to clean up after your custom melee.
 
 **Example:**
 ```csharp
