@@ -181,7 +181,7 @@ If you'd like to have the options in this menu saved between game sessions, you 
 
 ### Core Firing Methods
 
-The primary fire system follows this call hierarchy:
+The primary fire system follows this pattern:
 1. Player presses fire button → `StartFiring()` called once. Sets `fireCounter` to `fireRate` if `fireRate` < 0.3f
 2. `Update()` → calls `RunFiring()` which checks if you're holding fire, and if so, increments `fireCounter`
 3. `RunFiring()` calls → `UseFire()` when `fireCounter >= fireRate`
@@ -675,5 +675,106 @@ protected override void CancelMelee()
     }
     base.CancelMelee();
     this.usingSlimerMelee = false;
+}
+```
+
+---
+
+## Special Methods
+
+The special ability system follows this pattern:
+1. Player presses special → `PressSpecial()` called (if not using a pocketted special) and it sets `usingSpecial` to true
+2. While `usingSpecial` is true → `AnimateSpecial()` is called each frame change
+3. `AnimateSpecial()` calls → `UseSpecial()` when it reaches the frame where the grenade should spawn (2 by default)
+4. `UseSpecial()` checks if the player has enough `SpecialAmmo`, if so → spawns the `specialGrenade` and subtracts 1 from `SpecialAmmo`
+
+
+<br>
+
+#### [`protected virtual void PressSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-pressspecial)
+
+`PressSpecial()` is called when the special button is first pressed, unless you have pocketted special ammo to use first. It checks that you're not covered in acid or doing a melee, and if so, sets `usingSpecial` to true and resets `frame` to 0. You may want to override this if you'd prefer to have the special animation not play out if you are out of special ammo. By default, the special ammo check happens in `UseSpecial()` rather than `PressSpecial()`, so the special animation will always play out, and if you don't have special ammo, `UseSpecial()` will just flash the special icons red instead.
+
+This method is also useful to override in case you just want to add additional variables to your special that need initializing.
+
+<br>
+
+#### [`protected virtual void AnimateSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-animatespecial)
+
+`AnimateSpecial()` handles the animation for special abilities. It's called each frame change, and it calls `UseSpecial()` at the appropriate frame to spawn the special grenade. It sets `usingSpecial` to false when the animation has finished. You can override this to change the number of frames in your special animation, change the framerate, or change what frame `UseSpecial()` is called on.
+
+**Example:**
+```csharp
+protected override void AnimateSpecial()
+{
+    this.SetSpriteOffset( 0f, 0f );
+    this.DeactivateGun();
+    this.invulnerable = true;
+    this.invulnerableTime = 0.3f;
+    // Animate drinking to become drunk
+    if ( !this.wasDrunk )
+    {
+        this.frameRate = 0.1f;
+        this.sprite.SetLowerLeftPixel( (float)( this.usingSpecialFrame * this.spritePixelWidth ), (float)( this.spritePixelHeight * 8 ) );
+        if ( this.usingSpecialFrame < 10 && this.IsWalking() )
+        {
+            this.speed = 0f;
+        }
+        else
+        {
+            this.speed = this.originalSpeed;
+        }
+        if ( this.usingSpecialFrame == 4 )
+        {
+            this.frameRate = 0.35f;
+            this.PlayDrinkingSound();
+        }
+        else if ( this.usingSpecialFrame == 6 )
+        {
+            this.frameRate = 0.15f;
+            this.UseSpecial();
+        }
+        else if ( this.usingSpecialFrame >= 7 )
+        {
+            this.frameRate = 0.2f;
+            this.StopUsingSpecial();
+            return;
+        }
+        this.usingSpecialFrame++;
+    }
+}
+```
+
+<br>
+
+#### [`protected virtual void UseSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-usespecial)
+
+`UseSpecial()` checks that you have enough `SpecialAmmo`, and if so, it executes the special ability. By default, it spawns whatever grenade you have set in `specialGrenade`. If you don't have enough `SpecialAmmo`, it flashes the special icons red. You can override this to change what happens when your special activates, if you'd rather have it be some sort of buff, some other type of projectile, or anything.
+
+**Examples:**
+
+```csharp
+protected override void UseSpecial()
+{
+    if ( this.SpecialAmmo > 0 && this.specialGrenade != null )
+    {
+        this.SpecialAmmo--;
+        // Only clear reference, don't destroy existing War Rigs
+        this.ClearCurrentWarRig();
+        this.currentWarRig = UnityEngine.Object.Instantiate<WarRig>( warRigPrefab, DetermineWarRigSpawn(), Quaternion.identity );
+        this.currentWarRig.SetTarget( this, base.X + base.transform.localScale.x * 10f, new Vector3( base.transform.localScale.x, this.currentWarRig.transform.localScale.y, this.currentWarRig.transform.localScale.z ), base.transform.localScale.x );
+        this.currentWarRig.gameObject.SetActive( true );
+        if ( this.special )
+        {
+            this.holdingSpecial = true;
+            this.holdingSpecialTime = 0f;
+        }
+    }
+    else
+    {
+        HeroController.FlashSpecialAmmo( base.playerNum );
+        this.ActivateGun();
+    }
+    this.pressSpecialFacingDirection = 0;
 }
 ```
