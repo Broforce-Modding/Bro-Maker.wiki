@@ -23,12 +23,7 @@ The main methods I would recommend that you use for loading AudioClips are
 public static AudioClip GetAudioClip(string filePath);
 public static AudioClip GetAudioClip(string path, string fileName);
 ```
-These methods also cache the results similar to the previous ones. The only caveat to watch out for is that if you expect that these AudioClips may be played several times simultaneously, for example if you have multiple people all using the same custom bro, then if the same AudioClip is played more than once, it will glitch out. If this is something you expect might happen then you should use the 
-```csharp
-public static AudioClip CreateAudioClip(string filePath);
-public static AudioClip CreateAudioClip(string path, string fileName);
-```
-methods instead, which will avoid using the cache and create unique AudioClips each time, which will avoid that issue.
+These methods also cache the results similar to the previous ones.
 
 <br></br>
 
@@ -43,4 +38,4 @@ In order to change the sprite of a Broforce Object you'll generally need to chan
 base.GetComponent<Renderer>().material = nameOfYourCustomMaterialVariable;
 ``` 
 
-I would definitely avoid changing the sharedMaterial variable, because this can often affect other unrelated objects.
+I would avoid changing the sharedMaterial variable, because this can often affect other unrelated objects.
