@@ -35,6 +35,65 @@ This page provides an overview of commonly overridden methods when creating cust
 
 **You can override this** to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], your bro's meleeType (needed if you want to have custom melee methods called), or any other variables that need initializing. This is also good place to store your bro's original sprite materials (in case you'd like to swap them later).
 
+**Example:**
+
+```csharp
+// From Drunken Broster
+protected override void Start()
+{
+    base.Start();
+
+    // Needed to have custom melee functions called, actual type is irrelevant
+    this.meleeType = MeleeType.Disembowel;
+
+    this.originalSpeed = this.speed;
+    BroLee broLeePrefab = HeroController.GetHeroPrefab( HeroType.BroLee ) as BroLee;
+    this.faderSpritePrefab = broLeePrefab.faderSpritePrefab;
+    this.shrapnelSpark = broLeePrefab.shrapnelSpark;
+    this.hitPuff = broLeePrefab.hitPuff;
+
+    // Load sprites
+    this.normalSprite = base.GetComponent<Renderer>().material;
+    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+
+    // Setup melee gunsprite
+    gunSpriteMelee = new GameObject( "GunSpriteMelee", new Type[] { typeof( MeshFilter ), typeof( MeshRenderer ), typeof( SpriteSM ) } ).GetComponent<MeshRenderer>();
+    gunSpriteMelee.transform.parent = this.transform;
+    gunSpriteMelee.gameObject.SetActive( false );
+    gunSpriteMelee.material = ResourcesController.GetMaterial( directoryPath, "gunSpriteMelee.png" );
+    gunSpriteMeleeSprite = gunSpriteMelee.gameObject.GetComponent<SpriteSM>();
+    gunSpriteMeleeSprite.RecalcTexture();
+    gunSpriteMeleeSprite.SetTextureDefaults();
+    gunSpriteMeleeSprite.lowerLeftPixel = new Vector2( 0, 32 );
+    gunSpriteMeleeSprite.pixelDimensions = new Vector2( 32, 32 );
+    gunSpriteMeleeSprite.plane = SpriteBase.SPRITE_PLANE.XY;
+    gunSpriteMeleeSprite.width = 32;
+    gunSpriteMeleeSprite.height = 32;
+    gunSpriteMeleeSprite.transform.localPosition = new Vector3( 0, 0, -0.9f );
+    gunSpriteMeleeSprite.CalcUVs();
+    gunSpriteMeleeSprite.UpdateUVs();
+    gunSpriteMeleeSprite.offset = new Vector3( 0f, 15f, 0f );
+
+    // Store original gunsprite
+    this.originalGunSprite = this.gunSprite;
+
+    // Load melee sprite for grabbing and throwing animations
+    this.meleeSpriteGrabThrowing = ResourcesController.GetMaterial( directoryPath, "meleeSpriteGrabThrowing.png" );
+
+    // Setup throwables
+    tireProjectile = CustomGrenade.CreatePrefab<TireProjectile>();
+    acidEggProjectile = CustomProjectile.CreatePrefab<AcidEggProjectile>();
+    beehiveProjectile = CustomProjectile.CreatePrefab<BeehiveProjectile>();
+    bottleProjectile = CustomGrenade.CreatePrefab<BottleProjectile>();
+    crateProjectile = CustomProjectile.CreatePrefab<CrateProjectile>();
+    coconutProjectile = CustomGrenade.CreatePrefab<CoconutProjectile>();
+    explosiveBarrelProjectile = CustomGrenade.CreatePrefab<ExplosiveBarrelProjectile>();
+    soccerBallProjectile = CustomGrenade.CreatePrefab<SoccerBallProjectile>();
+    alienEggProjectile = CustomProjectile.CreatePrefab<AlienEggProjectile>();
+    skullProjectile = SkullProjectile.CreatePrefab();
+}
+```
+
 <br>
 
 #### [`protected override void Update()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-update)
