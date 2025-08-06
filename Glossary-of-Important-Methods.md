@@ -272,6 +272,39 @@ A new instance of your bro is created to dispay these options, so it will be a d
 
 If you'd like to have the options in this menu saved between game sessions, you can use the [[[SaveableSetting]|FAQ-&-Common-Issues#how-do-i-save-settings-between-game-sessions]] attribute.
 
+<br>
+
+#### `public override int GetVariant()`
+
+`GetVariant()` is called to determine which variant of your bro will spawn, if you have more than one variant.
+
+**You can override this** to adjust the variant selection logic.
+
+**Example:**
+```csharp
+// From Brostbuster
+public override int GetVariant()
+{
+    // Don't duplicate brostbuster variants
+    if ( Brostbuster.currentBros.Count > 0 )
+    {
+        List<int> available = new List<int> { 0, 1, 2, 3 };
+        foreach ( Brostbuster bro in currentBros )
+        {
+            available.Remove( bro.CurrentVariant );
+        }
+
+        Brostbuster.currentBros.Add( this );
+        return available[UnityEngine.Random.Range( 0, available.Count )];
+    }
+    else
+    {
+        Brostbuster.currentBros.Add( this );
+        return base.GetVariant();
+    }
+}
+```
+
 ---
 
 ## Primary Methods
