@@ -21,7 +21,9 @@ This page provides an overview of commonly overridden methods when creating cust
 
 #### [`protected override void Awake()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-awake)
 
-`Awake()` is called once when the Bro is created, before `Start()`. You can use this method for initializing any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
+`Awake()` is called once when the Bro is created, before `Start()`.
+
+**You can override this** to initialize any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
 
 **Note that your bro's sprite / gunsprite / avatar materials won't be loaded by BroMaker yet when `Awake()` is called. If you want to store those, in case you wanted to swap to different materials, then you'll want to place that in `Start()` instead.**
 
@@ -29,20 +31,23 @@ This page provides an overview of commonly overridden methods when creating cust
 
 #### [`protected override void Start()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-start)
 
-`Start()` is called once when the Bro is created, after `Awake()`. You can use this method to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], your bro's meleeType (needed if you want to have custom melee methods called), or any other variables that need initializing. 
+`Start()` is called once when the Bro is created, after `Awake()`.
 
-If you want to store your bro's original sprite materials (in case you'd like to swap them later) you should make sure you call base.Start() first, to allow BroMaker to load your sprites.
+**You can override this** to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], your bro's meleeType (needed if you want to have custom melee methods called), or any other variables that need initializing. This is also good place to store your bro's original sprite materials (in case you'd like to swap them later).
 
 <br>
 
 #### [`protected override void Update()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-update)
 
-`Update()` runs every frame during gameplay. You can use this method to handle ongoing logic, timers, and any mechanics that need constant updating.
+`Update()` runs every frame during gameplay.
+
+**You can override this** to handle ongoing logic, timers, and any mechanics that need constant updating.
 
 **Examples:**
 
 You might use it to track if a custom keybinding you have set is pressed:
 ```csharp
+// From Furibrosa
 // Switch Weapon Pressed
 if ( playerNum >= 0 && playerNum < 4 && switchWeaponKey.IsDown( playerNum ) )
 {
@@ -52,6 +57,7 @@ if ( playerNum >= 0 && playerNum < 4 && switchWeaponKey.IsDown( playerNum ) )
 
 Or you can use it to countdown any cooldowns / timers you have set:
 ```csharp
+// From Drunken Broster
 // Count down to becoming sober
 if ( this.drunk )
 {
@@ -68,7 +74,9 @@ if ( this.drunk )
 
 #### [`protected override void OnDestroy()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-ondestroy)
 
-`OnDestroy()` is called when your bro's GameObject is being destroyed. Override this if you want to clean up any spawned objects that you don't want to remain after your bro's death. 
+`OnDestroy()` is called when your bro's GameObject is being destroyed.
+
+**You can override this** to clean up any spawned objects that you don't want to remain after your bro's death. 
 
 ---
 
@@ -85,6 +93,7 @@ The sprite, gunSprite, SpecialIcons, Avatar, cutscene sprites, and cutscene soun
 **Example:**
 
 ```csharp
+// From Mission Impossibro
 public override void PreloadAssets()
 {
     string directoryPath = Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location );
@@ -98,18 +107,47 @@ public override void PreloadAssets()
 
 <br>
 
-#### `public override void PrefabSetup()`
+#### `public override void BeforePrefabSetup()`
 
-`PrefabSetup()` is called when BroMaker creates your bro's prefab. This is only called once when your bro spawns for the first time, but after that BroMaker will use the cached prefab instead. So you can use this method to load assets once so you don't have to load them every time your bro spawns.
+`BeforePrefabSetup()` is called when BroMaker creates your bro's prefab, before the `PrefabSetup()` method. `PrefabSetup()` is only called once when your bro spawns for the first time, but after that BroMaker will use the cached prefab instead.
+
+**You can override this** to set the `this.SoundHolderHeroType` and `this.SoundHolderVoiceType` variables. These variables control which vanilla bro is used to initialize your bro's `soundHolder` (which controls your bro's primary attack sound effects, special attack sounds, melee attack sounds, etc), and which `soundHolderVoice` your bro uses (which controls your bros grunt sounds).
 
 **Example:**
 
 ```csharp
-public override void PrefabSetup()
+public override void BeforePrefabSetup()
 {
-    // Make sure you include this
-    base.PrefabSetup();
+    this.SoundHolderHeroType = HeroType.BroLee;
+    this.SoundHolderVoiceType = SoundHolderVoiceTypes.MaleLight;
+}
+```
 
+**Important Notes:**
+
+If you leave both of these variables unset, the HeroType you have specified here will be used as the default for your `soundHolder` and `soundHolderVoice`: 
+```csharp
+[HeroPreset( "Mission Impossibro", HeroType.Rambro )]
+```
+
+If you have `this.SoundHolderHeroType` set, it will be used for both the `soundHolder` and `soundHolderVoice` instead.
+
+If you have `this.SoundHolderVoiceType` set, it will be used for your `soundHolderVoice`, and it will take priority over `this.SoundHolderHeroType`.
+
+<br>
+
+#### `public override void AfterPrefabSetup()`
+
+`AfterPrefabSetup()` is called when BroMaker creates your bro's prefab, after the `PrefabSetup()` method. `PrefabSetup()` is only called once when your bro spawns for the first time, but after that BroMaker will use the cached prefab instead.
+
+**You can override this** to load assets once so you don't have to load them every time your bro spawns.
+
+**Example:**
+
+```csharp
+// From Furibrosa
+public override void AfterPrefabSetup()
+{
     // Load Audio
     string soundPath = Path.Combine( directoryPath, "sounds" );
     this.crossbowSounds = new AudioClip[4];
@@ -122,9 +160,7 @@ public override void PrefabSetup()
 
 **Important Notes:**
 
-You need to make sure to include a call to `base.PrefabSetup()`, because this method handles some initialization as well. 
-
-The base method also stores the path to your bro's directory in the `this.directoryPath` variable, so you can use it for loading assets.
+The `PrefabSetup()` method stores the path to your bro's directory in the `this.directoryPath` variable, so you can use it for loading assets.
 
 Any assets that you load here need to be assigned to public variables, otherwise Unity will ignore them when instantiating GameObjects using the prefab, which means they'll be null when your bro actually spawns. Another option to get around this is to use the [`SerializeField`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/SerializeField.html) attribute.
 
@@ -139,6 +175,7 @@ Any assets that you load here need to be assigned to public variables, otherwise
 
 **Example:**
 ```csharp
+// From Furibrosa
 public override void HarmonyPatches( Harmony harmony )
 {
     Assembly assembly = Assembly.GetExecutingAssembly();
@@ -154,6 +191,7 @@ public override void HarmonyPatches( Harmony harmony )
 
 **Example:**
 ```csharp
+// From Furibrosa
 public override void UIOptions()
 {
     GUILayout.Space( 10 );
@@ -197,19 +235,25 @@ Additionally:
 
 #### [`protected override void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
 
-`StartFiring()` is called once when the fire button is first pressed. It sets `fireCounter` to `fireRate` if `fireRate` < 0.3f, otherwise sets it to 0. This basically means that if the fireRate is fairly quick, you'll instantly fire as soon as you press fire, but if it's longer then it'll have to charge up before you get your first shot. You can override this to reset any additional firing variables you've created or start playing a continuous sound effect.
+`StartFiring()` is called once when the fire button is first pressed. It sets `fireCounter` to `fireRate` if `fireRate` < 0.3f, otherwise sets it to 0. This basically means that if the fireRate is fairly quick, you'll instantly fire as soon as you press fire, but if it's longer then it'll have to charge up before you get your first shot.
+
+**You can override this** to reset any additional firing variables you've created or start playing a continuous sound effect.
 
 <br>
 
 #### [`protected virtual void RunFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-runfiring)
 
-`RunFiring()` is called every update while the fire button is held. It increments `fireCounter` by `this.t`, which is the amount of time that has passed between the last update and the current one, and calls `UseFire()` when `fireCounter >= fireRate`. You can override this if you want to have your own custom logic for the firing timing, or if you wanted to have a continuous fire effect.
+`RunFiring()` is called every update while the fire button is held. It increments `fireCounter` by `this.t`, which is the amount of time that has passed between the last update and the current one, and calls `UseFire()` when `fireCounter >= fireRate`.
+
+**You can override this** to have your own custom logic for the firing timing, or if you wanted to have a continuous fire effect.
 
 <br>
 
 #### [`protected virtual void StopFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-stopfiring)
 
-`StopFiring()` is called when the fire button is released. You can override this to stop continuous firing effects, release charged shots, or clean up firing states.
+`StopFiring()` is called when the fire button is released.
+
+**You can override this** to stop continuous firing effects, release charged shots, or clean up firing states.
 
 <br>
 
@@ -226,6 +270,7 @@ Additionally:
 **Examples:**
 You can override this if you'd like to adjust the position that your projectiles spawn depending on your bro's state:
 ```csharp
+// From Mission Impossibro
 protected override void UseFire()
 {
     if ( this.doingMelee )
@@ -285,6 +330,7 @@ protected override void UseFire()
 
 Or you could use it to change the projectile / attack spawned depending on your character's state:
 ```csharp
+// From RJ Brocready
 protected override void UseFire()
 {
     if ( !theThing )
@@ -324,7 +370,9 @@ Some of the things that you could change in this method could also be done in `F
 
 #### [`protected virtual void FireWeapon(float x, float y, float xSpeed, float ySpeed)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-fireweapon)
 
-`FireWeapon()` is called to create the projectile for your bro's primary attack. It sets `gunFrame` to the correct frame on your spritesheet for your gun's firing animation, creates a muzzle flash effect, and spawns the projectile. You can override this to spawn custom projectiles, implement non-projectile attacks, or vary the projectile you're spawning based on your bro's state.
+`FireWeapon()` is called to create the projectile for your bro's primary attack. It sets `gunFrame` to the correct frame on your spritesheet for your gun's firing animation, creates a muzzle flash effect, and spawns the projectile.
+
+**You can override this** to spawn custom projectiles, implement non-projectile attacks, or vary the projectile you're spawning based on your bro's state.
 
 **Parameters:**
 - `x, y` - World position to spawn the projectile
@@ -332,6 +380,7 @@ Some of the things that you could change in this method could also be done in `F
 
 **Example:**
 ```csharp
+// From Furibrosa
 protected override void FireWeapon( float x, float y, float xSpeed, float ySpeed )
 {
     // Fire crossbow
@@ -402,12 +451,15 @@ protected override void FireWeapon( float x, float y, float xSpeed, float ySpeed
 
 #### [`protected virtual void RunGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-rungun)
 
-`RunGun()` is called every update to handle gun sprite animations. It decrements `gunFrame` over time when > 0, calling `SetGunSprite()` to update the sprite. You can override this to change any aspect of how your gun sprite is displayed.
+`RunGun()` is called every update to handle gun sprite animations. It decrements `gunFrame` over time when > 0, calling `SetGunSprite()` to update the sprite.
+
+**You can override this** to change any aspect of how your gun sprite is displayed.
 
 **Example:**
 
 You could use it to create new animations (as long as they're on your bro's gun sprite):
 ```csharp
+// From Mission Impossibro
 protected override void RunGun()
 {
     // Placing explosives
@@ -436,6 +488,7 @@ protected override void RunGun()
 ```
 
 ```csharp
+// From Furibrosa
 protected override void RunGun()
 {
     // Other code
@@ -540,7 +593,9 @@ This method also checks if you are standing on a pig, in which case it ignores `
 
 #### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
 
-`StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee to true`. You can override this if you need to initialize any additional variables related to your custom melee
+`StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee to true`.
+
+**You can override this** to initialize any additional variables related to your custom melee.
 
 **Note:** For custom melees to work, set `this.meleeType` in `Start()` to something other than `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch`, or `BroBase.MeleeType.JetpackPunch`.
 
@@ -548,10 +603,13 @@ This method also checks if you are standing on a pig, in which case it ignores `
 
 #### [`protected virtual void AnimateCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-animatecustommelee)
 
-`AnimateCustomMelee()` is called every frame change during custom melee attacks. It defaults to calling `AnimateKnifeMelee()`. You can override this to handle custom melee animations. You'll also want to handle the damage logic in this method for whatever damage / effect you want your melee to do.
+`AnimateCustomMelee()` is called every frame change during custom melee attacks. It defaults to calling `AnimateKnifeMelee()`.
+
+**You can override this** to handle custom melee animations. You'll also want to handle the damage logic in this method for whatever damage / effect you want your melee to do.
 
 **Examples:**
 ```csharp
+// From Brostbuster
 protected override void AnimateCustomMelee()
 {
     this.AnimateMeleeCommon();
@@ -628,6 +686,7 @@ protected override void AnimateCustomMelee()
 
 Here's what a melee attack could look like:
 ```csharp
+// From Brostbuster
 protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 {
     bool flag;
@@ -655,17 +714,22 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 
 #### [`protected virtual void RunCustomMeleeMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-runcustommeleemovement)
 
-`RunCustomMeleeMovement()` is called every update during custom melees to control movement. It defaults to calling `RunKnifeMeleeMovement()`. You can override this if you want to change how movement works during your custom melee. I'd recommend starting with the code from `RunKnifeMeleeMovement()` and making minor adjustments to it as needed.
+`RunCustomMeleeMovement()` is called every update during custom melees to control movement. It defaults to calling `RunKnifeMeleeMovement()`.
+
+**You can override this** to change how movement works during your custom melee. I'd recommend starting with the code from `RunKnifeMeleeMovement()` and making minor adjustments to it as needed.
 
 
 <br>
 
 #### [`protected virtual void CancelMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
 
-`CancelMelee()` is called when the melee animation finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state. You can override this if you have additional variables or things you need to clean up after your custom melee.
+`CancelMelee()` is called when the melee animation finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state.
+
+**You can override this** to clean up if you have additional variables or things you need to clean up after your custom melee.
 
 **Example:**
 ```csharp
+// From Brostbuster
 protected override void CancelMelee()
 {
     // Stop portal sound if melee was cancelled before slimer spawned
@@ -693,7 +757,9 @@ The special ability system follows this pattern:
 
 #### [`protected virtual void PressSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-pressspecial)
 
-`PressSpecial()` is called when the special button is first pressed, unless you have pocketted special ammo to use first. It checks that you're not covered in acid or doing a melee, and if so, sets `usingSpecial` to true and resets `frame` to 0. You may want to override this if you'd prefer to have the special animation not play out if you are out of special ammo. By default, the special ammo check happens in `UseSpecial()` rather than `PressSpecial()`, so the special animation will always play out, and if you don't have special ammo, `UseSpecial()` will just flash the special icons red instead.
+`PressSpecial()` is called when the special button is first pressed, unless you have pocketted special ammo to use first. It checks that you're not covered in acid or doing a melee, and if so, sets `usingSpecial` to true and resets `frame` to 0. 
+
+You may want to override this if you'd prefer to have the special animation not play out if you are out of special ammo. By default, the special ammo check happens in `UseSpecial()` rather than `PressSpecial()`, so the special animation will always play out, and if you don't have special ammo, `UseSpecial()` will just flash the special icons red instead.
 
 This method is also useful to override in case you just want to add additional variables to your special that need initializing.
 
@@ -701,10 +767,13 @@ This method is also useful to override in case you just want to add additional v
 
 #### [`protected virtual void AnimateSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-animatespecial)
 
-`AnimateSpecial()` handles the animation for special abilities. It's called each frame change, and it calls `UseSpecial()` at the appropriate frame to spawn the special grenade. It sets `usingSpecial` to false when the animation has finished. You can override this to change the number of frames in your special animation, change the framerate, or change what frame `UseSpecial()` is called on.
+`AnimateSpecial()` handles the animation for special abilities. It's called each frame change, and it calls `UseSpecial()` at the appropriate frame to spawn the special grenade. It sets `usingSpecial` to false when the animation has finished.
+
+**You can override this** to change the number of frames in your special animation, change the framerate, or change what frame `UseSpecial()` is called on.
 
 **Example:**
 ```csharp
+// From Drunken Broster
 protected override void AnimateSpecial()
 {
     this.SetSpriteOffset( 0f, 0f );
@@ -749,11 +818,14 @@ protected override void AnimateSpecial()
 
 #### [`protected virtual void UseSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-usespecial)
 
-`UseSpecial()` checks that you have enough `SpecialAmmo`, and if so, it executes the special ability. By default, it spawns whatever grenade you have set in `specialGrenade`. If you don't have enough `SpecialAmmo`, it flashes the special icons red. You can override this to change what happens when your special activates, if you'd rather have it be some sort of buff, some other type of projectile, or anything.
+`UseSpecial()` checks that you have enough `SpecialAmmo`, and if so, it executes the special ability. By default, it spawns whatever grenade you have set in `specialGrenade`. If you don't have enough `SpecialAmmo`, it flashes the special icons red.
+
+**You can override this** to change what happens when your special activates, if you'd rather have it be some sort of buff, some other type of projectile, or anything.
 
 **Examples:**
 
 ```csharp
+// From Furibrosa
 protected override void UseSpecial()
 {
     if ( this.SpecialAmmo > 0 && this.specialGrenade != null )
@@ -776,5 +848,98 @@ protected override void UseSpecial()
         this.ActivateGun();
     }
     this.pressSpecialFacingDirection = 0;
+}
+```
+---
+
+## Animation Methods
+
+#### [`protected virtual void ChangeFrame()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-changeframe)
+
+`ChangeFrame()` is called when the animation needs to update, which can either happen due to a frame change, or when you've started / stopped performing an action. It determines which animation method to call (`AnimateIdle()`, `AnimateRunning()`, `AnimateMelee()`, `AnimateSpecial()`, etc). 
+
+**You can override this** if you'd like to add a new animation state. Generally if you want to change the animation of an existing ability, like your bro's primary, melee, or special, it's better to do that in the existing methods. However if you'd like to add a completely new type of animation, you should override `ChangeFrame()`.
+
+**Examples:**
+
+```csharp
+protected override void ChangeFrame()
+{
+    if ( !( this.grappleAttached || this.exitingGrapple) && !( this.IsHangingOneArmed() && this.usingSpecial ) )
+    {
+        base.ChangeFrame();
+    }
+    else
+    {
+        if ( this.usingSpecial )
+        {
+            AnimateSpecial();
+        }
+        else
+        {
+            AnimateGrapple();
+        }
+    }
+}
+```
+
+```csharp
+protected override void ChangeFrame()
+{
+    if ( this.health <= 0 || this.chimneyFlip )
+    {
+        base.ChangeFrame();
+    }
+    else if ( this.attackStationary )
+    {
+        this.AnimateAttackStationary();
+    }
+    else if ( this.attackUpwards )
+    {
+        this.AnimateAttackUpwards();
+    }
+    else if ( this.attackDownwards )
+    {
+        this.AnimateAttackDownwards();
+    }
+    else if ( this.attackForwards )
+    {
+        this.AnimateAttackForwards();
+    }
+    else
+    {
+        base.ChangeFrame();
+    }
+}
+```
+
+
+<br>
+
+#### [`protected virtual void SetGestureAnimation(GestureElement gestureElement)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-setgestureanimation)
+
+`SetGestureAnimation()` is called when you start and stop flexing. The `GestureElement` can be set to a variety of different values: `None, Salute, Wave, Point, Flex, Thrust, KneeDrop, Shhh, HighFive` but nothing other than `Flex` was actually implemented.
+
+**You can override this** to cancel animations when you start flexing, or prevent flexing during certain animations. If you have a particularly long melee attack then it's a good idea to override this to prevent flexing during your melee, because you can actually reset the animation by trying to flex during it.
+
+**Parameters:**
+- `gestureElement` - The gesture being performed
+
+**Example:**
+
+```csharp
+// From Furibrosa
+public override void SetGestureAnimation( GestureElement.Gestures gesture )
+{
+    // Don't allow flexing during melee
+    if ( this.doingMelee )
+    {
+        return;
+    }
+    if ( gesture == GestureElement.Gestures.Flex )
+    {
+        this.ReleaseUnit( false );
+    }
+    base.SetGestureAnimation( gesture );
 }
 ```
