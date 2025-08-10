@@ -1,3 +1,25 @@
+# Table of Contents
+
+## Sections
+- [General](#general)
+  - [How do I save settings between game sessions?](#how-do-i-save-settings-between-game-sessions)
+  - [How do I get Visual Studio IntelliSense to show the description of members?](#how-do-i-get-visual-studio-intellisense-to-show-the-description-of-members)
+  - [How do I check if my bro is attached to a helicopter?](#how-do-i-check-if-my-bro-is-attached-to-a-helicopter)
+- [Sprites](#sprites)
+  - [How do I set my bro's avatar or special icons?](#how-do-i-set-my-bros-avatar-or-special-icons)
+  - [How do I have multiple variants of my bro?](#how-do-i-have-multiple-variants-of-my-bro)
+- [Audio](#audio)
+  - [How do I play an audio clip continuously?](#how-do-i-play-an-audio-clip-continuously)
+- [Projectiles](#projectiles)
+  - [How do I set the hitbox for a projectile?](#how-do-i-set-the-hitbox-for-a-projectile)
+  - [How do I make my projectile obey gravity?](#how-do-i-make-my-projectile-obey-gravity)
+- [Melee](#melee)
+  - [How do I prevent flexing from resetting my melee animation?](#how-do-i-prevent-flexing-from-resetting-my-melee-animation)
+- [Special](#special)
+  - [How do I prevent wall jumping from resetting my special animation?](#how-do-i-prevent-wall-jumping-from-resetting-my-special-animation)
+
+---
+
 ## General
 
 ### How do I save settings between game sessions?
@@ -43,14 +65,48 @@ if ( this.isOnHelicopter )
 
 ## Sprites
 
-### How do I change my bro's avatar or special icons
+### How do I set my bro's avatar or special icons
 
-### how do I have multiple variants of my bro?
+Use the `parameters` section in your JSON file to set these sprites:
+```json
+{
+  "parameters": {
+    "Avatar": "avatar.png",
+    "SpecialIcons": "special_icons.png"
+  }
+}
+```
+See [[Parameters]] for all available sprite parameters.
+
+<br>
+
+### How do I have multiple variants of my bro?
+
+Provide arrays instead of single values in your parameters to create variants that are randomly selected on spawn:
+```json
+{
+  "parameters": {
+    "Sprite": ["sprite1.png", "sprite2.png", "sprite3.png"],
+    "Avatar": ["avatar1.png", "avatar2.png", "avatar3.png"]
+  }
+}
+```
+See [[Parameters#parameter-variants]] for detailed information on variants.
 
 ## Audio
 
 ### How do I play an audio clip continuously?
 
-
-
 ## Projectiles
+
+### How do I set the hitbox for a projectile?
+
+### How do I make my projectile obey gravity?
+
+## Melee
+
+### How do I prevent flexing from resetting my melee animation?
+
+## Special
+
+### How do I prevent wall jumping from resetting my special animation?
