@@ -100,4 +100,4 @@ This creates 2 variants with different sprites, special icons, avatars, gun offs
 
 ### Cutscene Variants
 
-Cutscenes also support variants, allowing different intro animations for each bro variant. See [[Cutscenes#cutscene-variants]] for details on how to implement cutscene variants.
+Cutscenes also support variants, allowing different intro animations for each bro variant. See [[this page|Cutscenes#cutscene-variants]] for details on how to implement cutscene variants.
