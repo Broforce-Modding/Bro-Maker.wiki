@@ -91,7 +91,7 @@ Provide arrays instead of single values in your parameters to create variants th
   }
 }
 ```
-See [[Parameters#parameter-variants]] for detailed information on variants.
+See [[this page|Parameters#parameter-variants]] for detailed information on variants.
 
 ## Audio
 
@@ -217,4 +217,22 @@ public override void SetGestureAnimation(GestureElement.Gestures gesture)
 
 ### How do I prevent wall jumping from resetting my special animation?
 
-Probably the easiest solution is what I did in Drunken Broster, which is to use a separate variable for tracking the current special frames. The other option is to disable wall jumping / wall climbing during the special, but this has several tricky issues, and makes it so the player would stop being able to hold onto a wall when activating their special, which could be frustrating.
+Wall jumping and climbing reset the base frame counter, which can reset special animations. The easiest solution is to track special frames separately:
+
+```csharp
+// Declare a separate frame counter for specials
+protected int usingSpecialFrame = 0;
+
+// Override IncreaseFrame to increment it
+protected override void IncreaseFrame()
+{
+    base.IncreaseFrame();
+    if (this.usingSpecial)
+    {
+        ++this.usingSpecialFrame;
+    }
+}
+
+// Use the separate counter in AnimateSpecial instead of base.frame
+protected override void AnimateSpecial()
+```
