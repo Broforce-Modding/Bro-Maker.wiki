@@ -175,7 +175,26 @@ this.projectileSize = 10f;  // Sets collision radius to 10 pixels
 
 ### How do I make my projectile obey gravity?
 
-Either use a grenade which has gravity built in, or you can just add a method and call it in update to apply downwards force. See AlienEggProjectile.cs for an example.
+Projectiles don't have gravity by default. You have two options:
+
+**Option 1: Inherit from CustomGrenade instead of CustomProjectile**
+Grenades have gravity built-in, so if your projectile should arc and bounce, consider making it a grenade.
+
+**Option 2: Apply gravity manually in Update()**
+```csharp
+protected virtual void ApplyGravity()
+{
+    this.yI -= 500f * this.t;  // 500 is gravity strength
+}
+
+protected override void Update()
+{
+    this.ApplyGravity();
+    base.Update();
+}
+```
+
+The gravity value of 500 is typical for normal falling speed. Adjust higher for faster falling or lower for floatier projectiles.
 
 ## Melee
 
@@ -187,3 +206,4 @@ Override SetGestureAnimation and add a check for if ( this.doingMelee )
 
 ### How do I prevent wall jumping from resetting my special animation?
 
+Probably the easiest solution is what I did in Drunken Broster, which is to use a separate variable for tracking the current special frames. The other option is to disable wall jumping / wall climbing during the special, but this has several tricky issues, and makes it so the player would stop being able to hold onto a wall when activating their special, which could be frustrating.
