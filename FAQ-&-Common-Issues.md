@@ -24,8 +24,33 @@ You'll want to download that file and place it next to your BroMakerLib.dll. You
 
 I'd recommend making sure you have all of the following .xml files [from here](https://github.com/alexneargarder/BroforceMods/tree/master/libs), as well as [BroMakerLib.xml](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml), and [RocketLib.xml](https://github.com/Gorzontrok/Mods-Broforce/blob/main/RocketLib/src/RocketLibUMM/_Mod/RocketLib.xml)
 
+<br>
 
+### How do I check if my bro is attached to a helicopter?
+
+You can check the `isOnHelicopter` variable to see if your bro is attached to a helicopter. It's a good idea to check this if you have some continuous visual / audio effect that you need to cancel when your bro gets on a helicopter.
+
+**Example:**
+
+```csharp
+// Stop proton gun when getting on helicopter
+if ( this.isOnHelicopter )
+{
+    this.StopProtonGun();
+    this.protonAudio.enabled = false;
+}
+```
 
 ## Sprites
+
+### How do I change my bro's avatar or special icons
+
+### how do I have multiple variants of my bro?
+
+## Audio
+
+### How do I play an audio clip continuously?
+
+
 
 ## Projectiles
