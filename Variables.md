@@ -1,8 +1,7 @@
 These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's JSON file. They are shown with their default values.  
 Some variables don't have an impact, because they are for enemies.
 
-Textures variables should be set in the `afterStart` section to avoid problems.  
-The value of a texture variable should be set to the name of the image file. Don't forget to put the image in the same folder as the JSON file.
+Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `SpecialIcons` should be set in the `parameters` section instead. See [[Parameters]] for details.
 
 # Variables
 ## Global
@@ -89,12 +88,10 @@ The value of a texture variable should be set to the name of the image file. Don
 ### Textures
 ```json
 {
-  "disarmedGunMaterial": "filename.png",
-  "gunSprite": "filename.png",
-  "sprite": "filename.png"
+  "disarmedGunMaterial": "filename.png"
 }
 ```
-Special Icon and Avatar textures can be set in parameters.
+Note: `sprite`, `gunSprite`, `SpecialIcons`, and `Avatar` textures should be set in the `parameters` section. See [[Parameters]] for details.
 
 # Grenade Names
 

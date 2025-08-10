@@ -57,8 +57,10 @@ Then you should [create a JSON file](https://github.com/Gorzontrok/Bro-Maker/wik
   "characterPreset": "Bro Template",
   "parameters": {
     "BetterAnimation": true,
+    "Sprite": "sprite.png",
+    "GunSprite": "gunSprite.png",
     "SpecialIcons": "special.png",
-    "Avatar": "avatar.png",
+    "Avatar": "avatar.png"
   },
   "cutscene": {
     "heading": "Bro Template",
@@ -82,13 +84,8 @@ Then you should [create a JSON file](https://github.com/Gorzontrok/Bro-Maker/wik
     "originalSpecialAmmo": 1
   },
   "afterAwake": {},
-  "beforeStart": {
-    "sprite": "sprite.png",
-    "gunSprite": "gunSprite.png"
-  },
-  "afterStart": {
-    
-  }
+  "beforeStart": {},
+  "afterStart": {}
 }
 ```
 This JSON file can also be named anything, but it needs to have the .json extension, and you need to update the `CustomBros` variable in your mod file to point to it, which is explained below.

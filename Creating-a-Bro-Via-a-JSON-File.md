@@ -70,16 +70,16 @@ To find more you can use [dnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 ```json
 {
   [...]
+  "parameters": {
+    "Sprite": "Bronobi_anim.png", // Main character sprite
+    "GunSprite": "Bronobi_gun.png" // Gun sprite
+  },
   "beforeAwake": {
     "speed": 150, // float
     "originalSpecialAmmo": 2, // int
     "canChimneyFlip": true, // bool
     "projectile": "Sniper", // Projectile
     "specialGrenade": "HolyWater" // Grenade
-  },
-  [...]
-  "afterStart": {
-    "sprite": "Bronobi_anim.png" // Texture
   }
 }
 ```

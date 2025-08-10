@@ -48,6 +48,72 @@ Increasing the y value of spriteRect moves the sprite up, decreasing it moves it
 
 These x and y values are actually setting the lower left pixel of the character sprite, so if you alter them too much you can mess up the sprite by cutting off parts of it. If you need to alter the values but can't do so without messing up your character sprite, you'll need to change the image itself to move it in whatever direction you require.
 
+## Cutscene Variants
+
+Just like bro [[parameters|Parameters#parameter-variants]], cutscenes support variants that correspond to your bro's visual variants. When a bro spawns with a specific variant index, the matching cutscene variant will be used. There are two ways to implement cutscene variants:
+
+### Method 1: Simple Sprite Variants (variantSprites)
+
+Use this method when you only need to change the cutscene sprite for each variant while keeping all other properties the same:
+
+```json
+{
+  "cutscene": {
+    "heading": "Brostbuster",
+    "subtitle1": "Joins the Battle!",
+    "headingScale": 0.14,
+    "spritePath": "cutscene.png",
+    "variantSprites": [
+      "variants/cutscene_venkman.png",
+      "variants/cutscene_spengler.png",
+      "variants/cutscene_zeddemore.png"
+    ],
+    "spriteRect": {
+      "x": 16,
+      "y": 256,
+      "width": 256,
+      "height": 256
+    },
+    "anim": "Intro_Bro_Rambro",
+    "playCutsceneOnFirstSpawn": true
+  }
+}
+```
+
+In this example:
+- `spritePath` becomes variant index 0
+- Each entry in `variantSprites` becomes subsequent indices (1, 2, 3)
+- All other properties (heading, animation, etc.) remain the same for all variants
+
+### Method 2: Complete Cutscene Arrays
+
+Use this method when you need full control over each variant's cutscene properties:
+
+```json
+{
+  "cutscene": [
+    {
+      "heading": "R.J. Brocready",
+      "subtitle1": "Joins the Battle!",
+      "spritePath": "cutscene.png",
+      "headingScale": 0.14,
+      "anim": "Intro_Bro_Rambro",
+    },
+    {
+      "heading": "The Thing",
+      "subtitle1": "Reveals Itself!",
+      "spritePath": "thing_cutscene.png",
+      "headingScale": 0.16,
+      "anim": "Intro_Bro_Brominator",
+    }
+  ]
+}
+```
+
+This allows you to customize every aspect of each variant's cutscene.
+
+The cutscene at index 0 corresponds to bro variant 0, index 1 to variant 1, and so on.
+
 ## Possible Values for anim
 
 ```csharp
