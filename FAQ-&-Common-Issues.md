@@ -200,7 +200,18 @@ The gravity value of 500 is typical for normal falling speed. Adjust higher for 
 
 ### How do I prevent flexing from resetting my melee animation?
 
-Override SetGestureAnimation and add a check for if ( this.doingMelee )
+Flexing and other gesture animations can reset the frame counter during melee attacks. To prevent this, override `SetGestureAnimation` and check if the melee is active:
+
+```csharp
+public override void SetGestureAnimation(GestureElement.Gestures gesture)
+{
+    if (this.doingMelee)
+    {
+        return;  // Don't allow gestures during melee
+    }
+    base.SetGestureAnimation(gesture);
+}
+```
 
 ## Special
 
