@@ -97,6 +97,53 @@ See [[Parameters#parameter-variants]] for detailed information on variants.
 
 ### How do I play an audio clip continuously?
 
+To play audio continuously (like for a proton gun, flamethrower, or other sustained effects), you need to add an AudioSource component to your bro or projectile and configure it for looping playback. Here's the typical pattern:
+
+**1. Add and configure the AudioSource:**
+```csharp
+// Declare as public field in your bro class (required for prefab serialization)
+public AudioSource continuousAudio;
+
+// In your bro's AfterPrefabSetup() method
+this.continuousAudio = base.gameObject.AddComponent<AudioSource>();
+this.continuousAudio.rolloffMode = AudioRolloffMode.Linear;
+this.continuousAudio.minDistance = 200f;
+this.continuousAudio.maxDistance = 500f;
+this.continuousAudio.spatialBlend = 1f;
+this.continuousAudio.volume = 0.33f;
+```
+
+**2. Start the continuous loop:**
+```csharp
+// When starting your effect
+if (!this.continuousAudio.isPlaying)
+{
+    this.continuousAudio.clip = myLoopSound;
+    this.continuousAudio.loop = true; 
+    this.continuousAudio.Play();
+}
+```
+
+**3. Stop audio when dying / level ending:**
+```csharp
+// In your Update() method
+if (this.isOnHelicopter || this.actionState == ActionState.Dead)
+{
+    this.continuousAudio.enabled = false;
+}
+```
+
+**Transition from Startup to Loop:**
+```csharp
+// For effects with startup and loop sounds (like Brostbuster's proton gun)
+if (!this.continuousAudio.isPlaying)
+{
+    this.continuousAudio.clip = loopSound;
+    this.continuousAudio.loop = true;
+    this.continuousAudio.Play();
+}
+```
+
 ## Projectiles
 
 ### How do I set the hitbox for a projectile?
