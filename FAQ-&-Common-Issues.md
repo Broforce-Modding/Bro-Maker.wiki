@@ -148,12 +148,42 @@ if (!this.continuousAudio.isPlaying)
 
 ### How do I set the hitbox for a projectile?
 
+The primary way to set a projectile's hitbox is through the `projectileSize` property, which defines the collision radius. This value is used for both horizontal and vertical collision detection by default.
+
+**Basic Configuration:**
+```csharp
+// In your projectile's Awake() method
+this.projectileSize = 10f;  // Sets collision radius to 10 pixels
+```
+
+**Additional Properties:**
+- **`horizontalProjectile`** (default: `true`) - Controls wall collision detection method:
+  - `true`: Raycasts from 2×projectileSize behind (X-offset only) in the velocity direction
+  - `false`: Raycasts from projectile center in the velocity direction
+  
+- **`isWideProjectile`** (default: `false`) - Only affects horizontal projectiles:
+  - `true`: Performs dual collision checks above and below center (for very wide projectiles)
+  - `false`: Single collision check at center
+
+**Important Notes:**
+- Broforce's collision system assumes roughly circular/square hitboxes
+- Very large projectiles (>20 units) may need custom collision code as the default system wasn't designed for them
+- For complex shapes or very large projectiles, you'll need to override collision methods
+- The visual sprite size doesn't need to match `projectileSize` - they're independent
+
+<br>
+
 ### How do I make my projectile obey gravity?
+
+Either use a grenade which has gravity built in, or you can just add a method and call it in update to apply downwards force. See AlienEggProjectile.cs for an example.
 
 ## Melee
 
 ### How do I prevent flexing from resetting my melee animation?
 
+Override SetGestureAnimation and add a check for if ( this.doingMelee )
+
 ## Special
 
 ### How do I prevent wall jumping from resetting my special animation?
+
