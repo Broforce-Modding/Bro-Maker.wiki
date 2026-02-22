@@ -4,9 +4,9 @@ This wiki aims to explain how to make a custom Bro through the mod BroMaker.
 
 # Requirements
 
-* The mod [BroMaker](https://www.nexusmods.com/broforce/mods/13)
-* [RocketLib](https://www.nexusmods.com/broforce/mods/9)
-* [Unity Mod Manager](https://www.nexusmods.com/site/mods/21)
+* The mod [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/)
+* [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/)
+* [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) (install via [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/))
 * A PC
 
 # The Two Methods for Creating Bros

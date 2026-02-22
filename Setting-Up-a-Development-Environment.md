@@ -11,9 +11,9 @@ You'll want to install most if not all of the following tools.
   * This is required for compiling custom bros / Broforce mods. You may already have this installed, but I would recommend running the installer to be sure.
 * [dnSpy](https://github.com/dnSpy/dnSpy)
   * Allows you to view the game's source code by decompiling the dll. See [[this page|Viewing Broforce's Code]] for details on how to use it.
-* [Unity Mod Manager](https://www.nexusmods.com/site/mods/21)
-* [BroMaker](https://www.nexusmods.com/broforce/mods/13)
-* [RocketLib](https://www.nexusmods.com/broforce/mods/9)
+* [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) (install via [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/))
+* [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/)
+* [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/)
 
 ### Optional (but recommended) Tools
 * [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
