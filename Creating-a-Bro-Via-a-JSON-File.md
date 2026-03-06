@@ -37,6 +37,7 @@ Example:
 ```
 The grenade throw ability is going to be called when the player presses the special key/button.
 
+* `"unlockConfig"` controls how the bro is unlocked. By default bros are always available, but you can require rescuing bros or completing a custom level. See [[Unlock Configuration]]
 * `"beforeAwake" "afterAwake" "beforeStart" "afterStart"` are called before or after the methods [Start](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).  
 Inside them, you put the variable name and the value you want to assign to it.
 

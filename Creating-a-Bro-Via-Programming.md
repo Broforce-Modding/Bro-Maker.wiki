@@ -7,7 +7,7 @@ If you don't have any experience with programming, I would probably advise again
 ## Table of Contents
 - [[Setting up a Development Environment]]
 - [[Creating a New Custom Bro]]
-  - [Using the create-project.py Script](Using-the-create‐project.py-Script)
+  - [Using the broforce-tools script](Using-the-broforce‐tools-Script)
   - [[Manual Setup]]
 - [[Viewing Broforce's Code]]
 - [[Overriding Methods to Add New Functionality]]
@@ -22,6 +22,6 @@ If you don't have any experience with programming, I would probably advise again
 * [BroforceMods](https://github.com/alexneargarder/BroforceMods)
   * This repo contains the source code for all of my bros, which you can reference / reuse in your bros as needed.
 * [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
-  * This repo contains template files for creating new mods or custom bros. It also has the create-project.py script which makes the process of setting up a new bro project easier.
+  * This repo contains template files for creating new mods or custom bros, the broforce-tools CLI for project creation and Thunderstore packaging, and a universal build system for Broforce mods and bros.
 * [Broforce-Docs](https://github.com/alexneargarder/Broforce-Docs)
   * This repo contains .xml documentation for the Broforce source code, which can be used with Visual Studio's intellisense and gives you descriptions of Broforce's methods / properties / fields.

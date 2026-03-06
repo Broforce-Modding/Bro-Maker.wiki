@@ -85,7 +85,7 @@ In this example:
   "parameters": {
     "Sprite": ["sprite.png", "thingSprite.png"],
     "GunSprite": "gunSprite.png",
-    "SpecialIcons": ["special.png", "thingSpecial.png"],
+    "SpecialIcons": [["special.png"], ["thingSpecial.png"]],
     "Avatar": ["avatar.png", "thingAvatar.png"],
     "GunSpriteOffset": [
       {"x": 0, "y": 0},
@@ -97,6 +97,36 @@ In this example:
 ```
 
 This creates 2 variants with different sprites, special icons, avatars, gun offsets, and icon spacing.
+
+### SpecialIcons with Multiple Ammo Types
+
+`SpecialIcons` supports an additional format that the other variant parameters don't. If your bro has a special that uses multiple types of ammo (each with a different icon), you can provide an array of icon paths for a single variant. This gives each ammo slot its own icon rather than using the same icon for all of them.
+
+There are three formats you can use:
+
+**Single icon for all ammo slots:**
+```json
+"SpecialIcons": "special.png"
+```
+
+**Multiple icons per ammo slot (one variant):**
+```json
+"SpecialIcons": ["ammo1.png", "ammo2.png", "ammo3.png"]
+```
+Each file becomes a separate icon for each ammo slot, so the first ammo slot would show `ammo1.png`, the second `ammo2.png`, etc.
+
+**Multiple variants, each with multiple icons per ammo slot:**
+```json
+"SpecialIcons": [["ammo1.png", "ammo2.png"], ["alt_ammo1.png", "alt_ammo2.png"]]
+```
+The outer array is one entry per variant, and the inner arrays are the icons for each ammo slot within that variant.
+
+If you only have one icon per variant but still want different icons per variant, you still need to use the nested array format:
+```json
+"SpecialIcons": [["special.png"], ["thingSpecial.png"]]
+```
+
+This is because a flat array like `["special.png", "thingSpecial.png"]` would be interpreted as two ammo slot icons for a single variant, not two variants with one icon each.
 
 ### Cutscene Variants
 

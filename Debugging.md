@@ -62,7 +62,71 @@ These options are useful for debugging quick moving objects, such as any of the 
 The pause function is also very useful for when you want to examine an object in the inspector or change its values. You can pause the game, middle-click on a projectile, and set whatever values you want to test, before resuming and seeing how they affect it.
 
 
+## RocketLib Draw Utilities
+
+RocketLib provides a `DrawDebug` class that lets you draw debug lines and shapes in the game world. This can be useful for visualizing hitboxes, ranges, or positions while you're testing your bro.
+
+To use it, you'll need to add a reference to `RocketLib.dll` in your project if you don't already have one. You can do this the same way you [[added your other references|Manual Setup#adding-required-references]].
+
+Then add the using statement at the top of your file:
+```csharp
+using RocketLib.Utils;
+```
+
+<br>
+
+**DrawLine** - Draws a line from one point to another:
+```csharp
+// 0.3f = line width
+DrawDebug.DrawLine( "myLine", startPosition, endPosition, Color.red, 0.3f );
+```
+
+**DrawRectangle** - Draws a rectangle outline using two opposite corners:
+```csharp
+// 0.3f = line width
+DrawDebug.DrawRectangle( "myRect", corner1, corner2, Color.green, 0.3f );
+```
+
+**DrawCrosshair** - Draws a crosshair at a position:
+```csharp
+// 10f = crosshair length, 0.3f = line width
+DrawDebug.DrawCrosshair( "myCrosshair", center, 10f, Color.yellow, 0.3f );
+```
+
+The first parameter is an ID string. If you use the same ID, it will update the existing line/shape rather than creating a new one. This makes it easy to have a constantly updating visualization by calling these methods every frame with the same ID.
 
 
+## UIOptions for Runtime Debugging
+
+The [[UIOptions()|Glossary-of-Important-Methods#public-override-void-uioptions]] method can be a useful debugging tool. Since the options you create are displayed in the BroMaker menu while the game is running, you can use them to add toggles and settings that help you test your bro without having to recompile.
+
+For example, you could add a slider to adjust a value like damage, speed, or position in real-time, or a toggle for enabling / disabling whatever. Combined with the [[[SaveableSetting]|FAQ-&-Common-Issues#how-do-i-save-settings-between-game-sessions]] attribute, you can have these settings persist between restarts.
+
+**Example:**
+```csharp
+// From Drunken Broster
+public override void UIOptions()
+{
+    GUILayout.Space( 5 );
+
+    bool previousEnableState = enableCameraTilt;
+    enableCameraTilt = GUILayout.Toggle( enableCameraTilt, "Enable Camera Tilt" );
+
+    GUILayout.Space( 5 );
+
+    bool previousLowIntensityState = lowIntensityMode;
+    if ( enableCameraTilt )
+    {
+        lowIntensityMode = GUILayout.Toggle( lowIntensityMode, "Low Intensity Mode" );
+    }
+
+    if ( previousEnableState != enableCameraTilt || previousLowIntensityState != lowIntensityMode )
+    {
+        DrunkenCameraManager.OnSettingsChanged();
+    }
+}
+```
+
+You can see [this page](https://github.com/newman55/unity-mod-manager/wiki/How-to-render-mod-options) for information on the different GUI methods you have available, and see the [[Glossary|Glossary-of-Important-Methods#public-override-void-uioptions]] for more details on UIOptions().
 
  

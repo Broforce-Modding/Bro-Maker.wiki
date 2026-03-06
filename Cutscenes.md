@@ -9,7 +9,9 @@
 | playCutsceneOnFirstSpawn  | bool    | Determines whether the cutscene will automatically play the first time you spawn as this character.   | false             |
 | spritePath                | String  | Path to the image file that is displayed in the cutscene.                                             | Empty             |
 | spriteSize                | Vector2 | Controls the scaling of the sprite.                                                                   | 0                 |
-| spriteRect                | Rect    | Useful for repositioning sprites without having to try several anims.                                 | 0                 |
+| spriteRect                | Rect    | Defines the region of the sprite image to display. See [Positioning Sprites](#positioning-sprites) below. | 0                 |
+| spriteOffset              | Vector2 | Offsets the sprite position in the cutscene. See [Positioning Sprites](#positioning-sprites) below.   | 0                 |
+| spriteMenuOffset          | Vector2 | Offsets the sprite position when displayed in the custom bro detail menu.                             | 0                 |
 | spriteAnimRateFramesWidth | Vector3 |                                                                                                       | 0                 |
 | barkPath                  | String  | Path to the sound clip that is played to announce the character. Needs to be in .wav format.          | Empty             |
 | fanfarePath               | String  | Path to the music that is played when announcing the character. Needs to be in .wav format.           | Empty             |
@@ -28,12 +30,10 @@
       "x": 1,
       "y": 1
     },
-    "spriteRect":
+    "spriteOffset":
     {
-      "x": 0,
-      "y": 256,
-      "width": 256,
-      "height": 256
+      "x": 10,
+      "y": -5
     },
     "spritePath": "captainAmeribroCutscene.png",
     "anim": "Intro_Bro_Brominator",
@@ -42,11 +42,13 @@
 }
 ```
 
-Increasing the x value of spriteRect moves the sprite to the left, decreasing it moves it to the right. The value can be negative.
+## Positioning Sprites
 
-Increasing the y value of spriteRect moves the sprite up, decreasing it moves it down.
+The recommended way to position your cutscene sprite is with `spriteOffset`. Positive x moves the sprite to the right, negative x moves it to the left. Positive y moves it up, negative y moves it down.
 
-These x and y values are actually setting the lower left pixel of the character sprite, so if you alter them too much you can mess up the sprite by cutting off parts of it. If you need to alter the values but can't do so without messing up your character sprite, you'll need to change the image itself to move it in whatever direction you require.
+If your sprite also appears in a weird position in the custom bro detail menu, which shows when you go to the Custom Bros menu from the Main Menu and click on your bro there, you can use `spriteMenuOffset` to adjust it separately.
+
+`spriteRect`'s width and height values define the dimensions of the sprite region to display from the source image.
 
 ## Cutscene Variants
 

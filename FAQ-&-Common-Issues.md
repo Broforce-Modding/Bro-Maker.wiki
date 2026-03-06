@@ -5,6 +5,8 @@
   - [How do I save settings between game sessions?](#how-do-i-save-settings-between-game-sessions)
   - [How do I get Visual Studio IntelliSense to show the description of members?](#how-do-i-get-visual-studio-intellisense-to-show-the-description-of-members)
   - [How do I check if my bro is attached to a helicopter?](#how-do-i-check-if-my-bro-is-attached-to-a-helicopter)
+  - [How do I get a prefab by its resource name?](#how-do-i-get-a-prefab-by-its-resource-name)
+  - [How do I call a private method?](#how-do-i-call-a-private-method)
 - [Sprites](#sprites)
   - [How do I set my bro's avatar or special icons?](#how-do-i-set-my-bros-avatar-or-special-icons)
   - [How do I have multiple variants of my bro?](#how-do-i-have-multiple-variants-of-my-bro)
@@ -13,8 +15,11 @@
 - [Projectiles](#projectiles)
   - [How do I set the hitbox for a projectile?](#how-do-i-set-the-hitbox-for-a-projectile)
   - [How do I make my projectile obey gravity?](#how-do-i-make-my-projectile-obey-gravity)
+  - [How do I prevent a piercing projectile from one-shotting bosses?](#how-do-i-prevent-a-piercing-projectile-from-one-shotting-bosses)
 - [Melee](#melee)
   - [How do I prevent flexing from resetting my melee animation?](#how-do-i-prevent-flexing-from-resetting-my-melee-animation)
+  - [How do I allow jumping during melee?](#how-do-i-allow-jumping-during-melee)
+  - [How do I prevent double jumping after a melee jump?](#how-do-i-prevent-double-jumping-after-a-melee-jump)
 - [Special](#special)
   - [How do I prevent wall jumping from resetting my special animation?](#how-do-i-prevent-wall-jumping-from-resetting-my-special-animation)
 
@@ -62,6 +67,40 @@ if ( this.isOnHelicopter )
     this.protonAudio.enabled = false;
 }
 ```
+
+<br>
+
+### How do I get a prefab by its resource name?
+
+You can use `InstantiationController.GetPrefabFromResourceName()` to get a reference to any prefab in the game by its resource name. This is useful for getting references to effects, theme holders, or other game objects.
+
+```csharp
+// Get a theme holder
+ThemeHolder theme = InstantiationController.GetPrefabFromResourceName( "themeholders:Themeholder Jungle" ).GetComponent<ThemeHolder>();
+```
+
+For theme holders specifically, you can also access them directly through `Map.Instance`:
+```csharp
+ThemeHolder jungleTheme = Map.Instance.jungleThemeReference;
+```
+
+<br>
+
+### How do I call a private method?
+
+If you need to call a private method on a base game class, you can use reflection:
+```csharp
+typeof(TestVanDammeAnim).GetMethod( "Gib", BindingFlags.NonPublic | BindingFlags.Instance ).Invoke( targetObject, new object[] { DamageType.InstaGib, 0f, 0f } );
+```
+
+You'll need to add `using System.Reflection;` at the top of your file.
+
+The same approach works for accessing private fields:
+```csharp
+typeof(TestVanDammeAnim).GetField( "fieldName", BindingFlags.NonPublic | BindingFlags.Instance ).GetValue( targetObject );
+```
+
+If you're doing this frequently, it's a good idea to cache the `MethodInfo` or `FieldInfo` in a static variable so you're not doing the reflection lookup every time.
 
 ## Sprites
 
@@ -196,6 +235,27 @@ protected override void Update()
 
 The gravity value of 500 is typical for normal falling speed. Adjust higher for faster falling or lower for floatier projectiles.
 
+<br>
+
+### How do I prevent a piercing projectile from one-shotting bosses?
+
+Piercing projectiles (ones that pass through enemies instead of being destroyed on contact) have a problem with some bosses. Some bosses are made up of multiple `BossBlockPiece` segments, and a piercing projectile will hit each segment as it passes through, dealing its full damage to each one. This means a projectile that's balanced for normal enemies can do massive damage to bosses.
+
+The solution is to check if the unit you're hitting is a boss and stop piercing if so. BroMaker provides `BroMakerUtilities.IsBoss()` for this:
+
+```csharp
+// From Furibrosa - Harpoon.cs
+firstUnit.Damage( damageInternal, DamageType.Melee, xI, yI, (int)Mathf.Sign( xI ), firedBy, X, Y );
+MakeEffects( false, X, Y, false, raycastHit.normal, raycastHit.point );
+Sound.GetInstance().PlaySoundEffectAt( soundHolder.specialSounds, 0.4f, transform.position, 1f, true, false, false, 0f );
+if ( BroMakerUtilities.IsBoss( firstUnit ) )
+{
+    Death();
+}
+```
+
+In this example, the harpoon normally pierces through enemies, but when it hits a boss it calls `Death()` on itself so it doesn't continue through and hit additional boss segments. You'll need to add `using BroMakerLib;` to use `BroMakerUtilities`.
+
 ## Melee
 
 ### How do I prevent flexing from resetting my melee animation?
@@ -212,6 +272,48 @@ public override void SetGestureAnimation(GestureElement.Gestures gesture)
     base.SetGestureAnimation(gesture);
 }
 ```
+
+<br>
+
+### How do I allow jumping during melee?
+
+By default, the game doesn't allow jumping during melee attacks. If you jump while doing a melee attack it'll just be cancelled. If you want to let your bro jump during a melee, you can override `Jump()` and set `jumpingMelee = true` when the jump happens during a melee. This tells the game that the melee should continue in the air rather than being cancelled.
+
+```csharp
+protected override void Jump( bool wallJump )
+{
+    base.Jump( wallJump );
+
+    if ( doingMelee )
+    {
+        jumpingMelee = true;
+        dashingMelee = false;
+    }
+}
+```
+
+The default `RunKnifeMeleeMovement()` already handles gravity when `jumpingMelee` is true, so you shouldn't need to override `RunCustomMeleeMovement()` just for this.
+
+You may also want to block wall jumping during melee by returning early when `wallJump` is true and `doingMelee` is true, since the wall jump animation won't play properly while in a melee animation.
+
+<br>
+
+### How do I prevent double jumping after a melee jump?
+
+If you've allowed jumping during melee (see above), you may notice that the bro can get extra height by holding the jump button after the melee jump. This is because `Jump()` sets `jumpTime` to `JUMP_TIME`, which is normally decremented by `RunMovement()`, but not while your melee is active, so once your melee ends, `jumpTime` will still be at its initial value and give you basically a full additional jump's worth of momentum.
+
+To prevent this, set `jumpTime` to 0 in your `CancelMelee()` override:
+
+```csharp
+// From Drunken Broster
+protected override void CancelMelee()
+{
+    jumpTime = 0f;
+    base.CancelMelee();
+}
+```
+
+This stops the jump continuation, so the bro gets a normal-height jump out of the melee rather than being able to hold jump for extra height.
 
 ## Special
 
