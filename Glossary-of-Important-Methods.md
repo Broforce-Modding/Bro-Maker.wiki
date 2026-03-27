@@ -12,6 +12,9 @@ This page provides an overview of commonly overridden methods when creating cust
 - [Melee Methods](#melee-methods)
 - [Special Methods](#special-methods)
 - [Animation Methods](#animation-methods)
+- [Lifecycle and State](#lifecycle-and-state)
+  - [Death and Revival](#death-and-revival)
+  - [Invulnerability Tint](#invulnerability-tint)
 
 ---
 
@@ -33,7 +36,7 @@ This page provides an overview of commonly overridden methods when creating cust
 
 `Start()` is called once when the Bro is created, after `Awake()`.
 
-**You can override this** to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], your bro's meleeType (needed if you want to have custom melee methods called), or any other variables that need initializing. This is also good place to store your bro's original sprite materials (in case you'd like to swap them later).
+**You can override this** to set up any additional sprites that your bro uses, [[custom projectile prefabs|Creating Custom Projectiles]], or any other variables that need initializing. This is also a good place to store your bro's original sprite materials (in case you'd like to swap them later).
 
 **Example:**
 
@@ -41,10 +44,8 @@ This page provides an overview of commonly overridden methods when creating cust
 // From Drunken Broster
 protected override void Start()
 {
+    useCustomMelee = true;
     base.Start();
-
-    // Needed to have custom melee functions called, actual type is irrelevant
-    this.meleeType = MeleeType.Disembowel;
 
     this.originalSpeed = this.speed;
     BroLee broLeePrefab = HeroController.GetHeroPrefab( HeroType.BroLee ) as BroLee;
@@ -101,6 +102,8 @@ protected override void Start()
 `Update()` runs every frame during gameplay.
 
 **You can override this** to handle ongoing logic, timers, and any mechanics that need constant updating.
+
+**Note:** CustomHero's `Update()` manages death/revival state and invulnerability tint automatically. After calling `base.Update()`, check `if (acceptedDeath) return;` to skip your own logic when the bro is dead. See [[Lifecycle and State|Glossary-of-Important-Methods#lifecycle-and-state]] for details.
 
 **Examples:**
 
@@ -278,30 +281,22 @@ If you'd like to have the options in this menu saved between game sessions, you 
 
 `GetVariant()` is called to determine which variant of your bro will spawn, if you have more than one variant.
 
-**You can override this** to adjust the variant selection logic.
+**Built-in deduplication:** If you want to prevent multiplayer instances from getting the same variant, set `deduplicateVariants = true` in your `Awake()`. CustomHero will automatically track active instances and select a variant not already in use.
+
+**You can override this** if you need more control over which variants are available. Call `GetUniqueVariant(allowedVariants)` with a filtered list to combine deduplication with custom filtering:
 
 **Example:**
 ```csharp
-// From Brostbuster
+// From Brostbuster — only allow variants the user has enabled
 public override int GetVariant()
 {
-    // Don't duplicate brostbuster variants
-    if ( Brostbuster.currentBros.Count > 0 )
+    List<int> allowed = new List<int>();
+    for ( int i = 0; i < enabledVariants.Length; i++ )
     {
-        List<int> available = new List<int> { 0, 1, 2, 3 };
-        foreach ( Brostbuster bro in currentBros )
-        {
-            available.Remove( bro.CurrentVariant );
-        }
-
-        Brostbuster.currentBros.Add( this );
-        return available[UnityEngine.Random.Range( 0, available.Count )];
+        if ( enabledVariants[i] )
+            allowed.Add( i );
     }
-    else
-    {
-        Brostbuster.currentBros.Add( this );
-        return base.GetVariant();
-    }
+    return GetUniqueVariant( allowed );
 }
 ```
 
@@ -671,9 +666,13 @@ The melee system follows this call hierarchy:
 6. `AnimateKnifeMelee()` calls → `CancelMelee()` when melee reaches final frame, or if cancelled early.
 7. `CancelMelee()` resets melee variables and sets `doingMelee` to false.
 
+**Setting up custom melee:** Set `useCustomMelee = true` in your `Awake()` or before `base.Start()`. CustomHero will automatically set `meleeType` and `currentMeleeType` to `MeleeType.Custom` in `Start()`, which causes the base game to call `StartCustomMelee()` instead of the default melee.
+
+**Gesture blocking:** CustomHero blocks gesture animations (flexing) during melee by default via the `blockGesturesDuringMelee` flag. Set `blockGesturesDuringMelee = false` if you want to allow gestures during melee.
+
 <br>
 
-#### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startmelee)
+#### [`protected virtual void StartMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startmelee)
 
 `StartMelee()` is called when the melee button is pressed. It sets `currentMeleeType` to `meleeType`, which determines what type of melee you perform. There are only 3 types of melees really, `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch` / `BroBase.MeleeType.JetpackPunch`, and then all others. If you want to have a custom melee, you can set `meleeType` to anything other than those three melee types that I listed, in which case `StartMelee()` will call `StartCustomMelee`. If you do that you shouldn't need to override this method, you can just override `StartCustomMelee()` instead.
 
@@ -685,11 +684,11 @@ This method also checks if you are standing on a pig, in which case it ignores `
 
 #### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
 
-`StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee to true`.
+`StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee` to `true`.
 
 **You can override this** to initialize any additional variables related to your custom melee.
 
-**Note:** For custom melees to work, set `this.meleeType` in `Start()` to something other than `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch`, or `BroBase.MeleeType.JetpackPunch`.
+**Note:** For custom melees to work, set `useCustomMelee = true` in your `Awake()` or before `base.Start()`. This automatically sets `meleeType` to `MeleeType.Custom`.
 
 <br>
 
@@ -1008,11 +1007,13 @@ protected override void ChangeFrame()
 
 <br>
 
-#### [`protected virtual void SetGestureAnimation(GestureElement gestureElement)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-setgestureanimation)
+#### [`public override void SetGestureAnimation(GestureElement.Gestures gesture)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-setgestureanimation)
 
 `SetGestureAnimation()` is called when you start and stop flexing. The `GestureElement` can be set to a variety of different values: `None, Salute, Wave, Point, Flex, Thrust, KneeDrop, Shhh, HighFive` but nothing other than `Flex` was actually implemented.
 
-**You can override this** to cancel animations when you start flexing, or prevent flexing during certain animations. If you have a particularly long melee attack then it's a good idea to override this to prevent flexing during your melee, because you can actually reset the animation by trying to flex during it.
+**Built-in melee blocking:** CustomHero automatically blocks gestures during melee when `blockGesturesDuringMelee` is true (the default).
+
+**You can override this** if you need additional gesture handling beyond melee blocking, such as cancelling other states when a gesture starts.
 
 **Parameters:**
 - `gestureElement` - The gesture being performed
@@ -1020,18 +1021,130 @@ protected override void ChangeFrame()
 **Example:**
 
 ```csharp
-// From Furibrosa
+// From Furibrosa — release grabbed unit when flexing
 public override void SetGestureAnimation( GestureElement.Gestures gesture )
 {
-    // Don't allow flexing during melee
-    if ( this.doingMelee )
-    {
-        return;
-    }
     if ( gesture == GestureElement.Gestures.Flex )
     {
         this.ReleaseUnit( false );
     }
     base.SetGestureAnimation( gesture );
+}
+```
+
+---
+
+## Lifecycle and State
+
+CustomHero provides several flags that manage common bro patterns automatically. Set these in your `Awake()` or before `base.Start()`.
+
+| Flag | Type | Default | Purpose |
+|------|------|---------|---------|
+| `trackDeathRevival` | `bool` | `true` | Manages `acceptedDeath` state, calls `OnDeath()` / `OnRevived()` |
+| `trackInvulnerabilityTint` | `bool` | `true` | Auto-resets `_TintColor` on renderer, gun sprite, and registered materials |
+| `useCustomMelee` | `bool` | `false` | Auto-sets `MeleeType.Custom` in `Start()` |
+| `blockGesturesDuringMelee` | `bool` | `true` | Blocks gestures during melee in `SetGestureAnimation()` |
+| `deduplicateVariants` | `bool` | `false` | Ensures multiplayer instances get unique variants |
+
+### Death and Revival
+
+When `trackDeathRevival` is enabled, CustomHero's `Update()` tracks the bro's death state and calls `OnDeath()` when the bro dies and `OnRevived()` when the bro is revived. The `acceptedDeath` field is set to `true` when the bro is dead and `false` when alive.
+
+After calling `base.Update()` in your own `Update()` override, check `if (acceptedDeath) return;` to skip your own logic when the bro is dead. This prevents timers, audio, and other effects from running while dead.
+
+#### `protected virtual void OnDeath()`
+
+Called when the bro enters the dead state. Override to perform bro-specific cleanup such as stopping audio, dropping items, or resetting state.
+
+**Always call `base.OnDeath()` when overriding** to preserve variant deduplication if you're using `deduplicateVariants`.
+
+**Example:**
+```csharp
+// From Brostbuster
+protected override void OnDeath()
+{
+    base.OnDeath();
+    this.StopProtonGun();
+    this.protonAudio.enabled = false;
+}
+```
+
+<br>
+
+#### `protected virtual void OnRevived()`
+
+Called when the bro is revived after death. Override to perform bro-specific revival setup such as restoring ammo or resetting materials.
+
+**Always call `base.OnRevived()` when overriding** to preserve variant deduplication if you're using `deduplicateVariants`.
+
+**Example:**
+```csharp
+// From Captain Ameribro
+protected override void OnRevived()
+{
+    base.OnRevived();
+    if ( this.thrownShield != null )
+    {
+        this.thrownShield.ReturnShieldSilent();
+    }
+    this.SpecialAmmo = 1;
+}
+```
+
+<br>
+
+#### Typical `Update()` pattern with death/revival:
+```csharp
+protected override void Update()
+{
+    base.Update();
+    if ( acceptedDeath ) return;
+
+    // Your bro's Update logic goes here — this won't run while dead
+    if ( this.drunk )
+    {
+        this.drunkCounter -= this.t;
+    }
+}
+```
+
+### Invulnerability Tint
+
+When `trackInvulnerabilityTint` is enabled, CustomHero automatically resets `_TintColor` to `Color.gray` on the main renderer, gun sprite, and all registered tint materials when invulnerability ends. This fixes the common issue where additional materials remain tinted after invulnerability wears off.
+
+#### `protected void RegisterTintMaterial(Material mat)`
+
+Registers an additional material for automatic tint reset. Call this for any extra materials your bro uses (alternate sprites, weapon sprites, etc.) that should have their tint reset when invulnerability ends. The main renderer and gun sprite materials are handled automatically — you only need to register additional materials beyond those. Typically called in `Start()` after materials are created.
+
+**Example:**
+```csharp
+// From Drunken Broster
+protected override void Start()
+{
+    useCustomMelee = true;
+    base.Start();
+
+    this.normalSprite = base.GetComponent<Renderer>().material;
+    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+
+    RegisterTintMaterial( this.normalSprite );
+    RegisterTintMaterial( this.drunkSprite );
+}
+```
+
+<br>
+
+#### `public void ResetTintColors()`
+
+Resets `_TintColor` to `Color.gray` on the main renderer, gun sprite, and all registered tint materials. Called automatically when invulnerability ends, but can also be called directly for cases where tint needs to be reset manually (e.g. clearing invulnerability early).
+
+**Example:**
+```csharp
+// From Furibrosa — clearing invulnerability when entering the War Rig
+public void ClearInvulnerability()
+{
+    invulnerableTime = 0;
+    invulnerable = false;
+    ResetTintColors();
 }
 ```

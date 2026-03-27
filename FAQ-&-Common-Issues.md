@@ -17,11 +17,16 @@
   - [How do I make my projectile obey gravity?](#how-do-i-make-my-projectile-obey-gravity)
   - [How do I prevent a piercing projectile from one-shotting bosses?](#how-do-i-prevent-a-piercing-projectile-from-one-shotting-bosses)
 - [Melee](#melee)
+  - [How do I set up a custom melee?](#how-do-i-set-up-a-custom-melee)
   - [How do I prevent flexing from resetting my melee animation?](#how-do-i-prevent-flexing-from-resetting-my-melee-animation)
   - [How do I allow jumping during melee?](#how-do-i-allow-jumping-during-melee)
   - [How do I prevent double jumping after a melee jump?](#how-do-i-prevent-double-jumping-after-a-melee-jump)
 - [Special](#special)
   - [How do I prevent wall jumping from resetting my special animation?](#how-do-i-prevent-wall-jumping-from-resetting-my-special-animation)
+- [Death and State](#death-and-state)
+  - [How do I run cleanup when my bro dies?](#how-do-i-run-cleanup-when-my-bro-dies)
+  - [How do I fix invulnerability tint staying on my bro?](#how-do-i-fix-invulnerability-tint-staying-on-my-bro)
+  - [How do I prevent duplicate variants in multiplayer?](#how-do-i-prevent-duplicate-variants-in-multiplayer)
 
 ---
 
@@ -104,7 +109,7 @@ If you're doing this frequently, it's a good idea to cache the `MethodInfo` or `
 
 ## Sprites
 
-### How do I set my bro's avatar or special icons
+### How do I set my bro's avatar or special icons?
 
 Use the `parameters` section in your JSON file to set these sprites:
 ```json
@@ -258,20 +263,25 @@ In this example, the harpoon normally pierces through enemies, but when it hits 
 
 ## Melee
 
-### How do I prevent flexing from resetting my melee animation?
+### How do I set up a custom melee?
 
-Flexing and other gesture animations can reset the frame counter during melee attacks. To prevent this, override `SetGestureAnimation` and check if the melee is active:
+Set `useCustomMelee = true` in your `Awake()` or before `base.Start()`. CustomHero will automatically set `meleeType` to `MeleeType.Custom` in `Start()`, which causes the base game to route melee presses to `StartCustomMelee()`.
 
 ```csharp
-public override void SetGestureAnimation(GestureElement.Gestures gesture)
+protected override void Awake()
 {
-    if (this.doingMelee)
-    {
-        return;  // Don't allow gestures during melee
-    }
-    base.SetGestureAnimation(gesture);
+    useCustomMelee = true;
+    base.Awake();
 }
 ```
+
+See [[Melee Methods|Glossary-of-Important-Methods#melee-methods]] for the full melee call hierarchy.
+
+<br>
+
+### How do I prevent flexing from resetting my melee animation?
+
+CustomHero handles this automatically via the `blockGesturesDuringMelee` flag, which is `true` by default. Gestures are blocked during melee without any code on your part. Set `blockGesturesDuringMelee = false` if you want to disable this.
 
 <br>
 
@@ -338,3 +348,91 @@ protected override void IncreaseFrame()
 // Use the separate counter in AnimateSpecial instead of base.frame
 protected override void AnimateSpecial()
 ```
+
+---
+
+## Death and State
+
+### How do I run cleanup when my bro dies?
+
+Override `OnDeath()` to perform cleanup when your bro dies, such as stopping audio, dropping held items, or resetting visual state. Override `OnRevived()` to restore state when the bro is revived. These are called automatically when `trackDeathRevival` is enabled (the default).
+
+```csharp
+protected override void OnDeath()
+{
+    base.OnDeath();
+    this.StopProtonGun();
+    this.protonAudio.enabled = false;
+}
+
+protected override void OnRevived()
+{
+    base.OnRevived();
+    if ( this.thrownShield != null )
+    {
+        this.thrownShield.ReturnShieldSilent();
+    }
+    this.SpecialAmmo = 1;
+}
+```
+
+You should also check `if (acceptedDeath) return;` after `base.Update()` in your `Update()` override to skip your own logic while dead:
+
+```csharp
+protected override void Update()
+{
+    base.Update();
+    if ( acceptedDeath ) return;
+
+    // Your logic here won't run while dead
+}
+```
+
+See [[Lifecycle and State|Glossary-of-Important-Methods#lifecycle-and-state]] for full details.
+
+<br>
+
+### How do I fix invulnerability tint staying on my bro?
+
+CustomHero automatically resets `_TintColor` on the main renderer and gun sprite when invulnerability ends (via `trackInvulnerabilityTint`, which is `true` by default).
+
+If your bro uses additional materials (alternate sprites, weapon sprites, etc.), register them with `RegisterTintMaterial()` so they also get reset:
+
+```csharp
+protected override void Start()
+{
+    useCustomMelee = true;
+    base.Start();
+
+    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+    RegisterTintMaterial( this.drunkSprite );
+}
+```
+
+You can also call `ResetTintColors()` directly if you need to manually clear tint at any point.
+
+<br>
+
+### How do I prevent duplicate variants in multiplayer?
+
+Set `deduplicateVariants = true` in your `Awake()`. CustomHero will automatically track active instances and ensure each one gets a different variant. Registration and cleanup are handled through `OnDeath()`, `OnRevived()`, and `OnDestroy()`.
+
+```csharp
+protected override void Awake()
+{
+    deduplicateVariants = true;
+    base.Awake();
+}
+```
+
+If you need to restrict which variants are available, override `GetVariant()` and call `GetUniqueVariant()` with a filtered list:
+
+```csharp
+public override int GetVariant()
+{
+    List<int> allowed = new List<int> { 0, 1, 2 };
+    return GetUniqueVariant( allowed );
+}
+```
+
+See [[GetVariant()|Glossary-of-Important-Methods#public-override-int-getvariant]] for more details.
