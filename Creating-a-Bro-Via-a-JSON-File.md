@@ -1,7 +1,6 @@
 # Create the File
 
-There are 2 ways to create the file
-1. Create a file inside `Broforce\BroMaker_Storage\nameofyourbro` then change the extension to `.json`. Insert The following text inside
+Create a file inside `Broforce\BroMaker_Storage\nameofyourbro` then change the extension to `.json`. Insert The following text inside
 ```json
 {
   "name": "ExampleName",
@@ -15,7 +14,6 @@ There are 2 ways to create the file
   "afterStart": {}
 }
 ```
-2. Launch the game, inside of the BroMaker GUI, go to `Create New Object` tab, give a name to the file then click Create.
 
 # Explanation of the Keys
 
