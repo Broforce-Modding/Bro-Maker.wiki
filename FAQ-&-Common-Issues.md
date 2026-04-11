@@ -10,6 +10,7 @@
 - [Sprites](#sprites)
   - [How do I set my bro's avatar or special icons?](#how-do-i-set-my-bros-avatar-or-special-icons)
   - [How do I have multiple variants of my bro?](#how-do-i-have-multiple-variants-of-my-bro)
+  - [How do I create a sprite with transparent pixels?](#how-do-i-create-a-sprite-with-transparent-pixels)
 - [Audio](#audio)
   - [How do I play an audio clip continuously?](#how-do-i-play-an-audio-clip-continuously)
 - [Projectiles](#projectiles)
@@ -136,6 +137,23 @@ Provide arrays instead of single values in your parameters to create variants th
 }
 ```
 See [[this page|Parameters#parameter-variants]] for detailed information on variants.
+
+<br>
+
+### How do I create a sprite with transparent pixels?
+
+The default shader BroMaker uses (`Unlit/Depth Cutout With ColouredImage`) doesn't render partially-transparent pixels correctly — soft edges show up as black. There are two workarounds:
+
+**Option 1: Use a different shader.** `Unlit/Depth Cutout With Image` handles partial alpha correctly, but doesn't support tinting (so effects like invulnerability flash won't show on materials that use it):
+
+```csharp
+var mat = ResourcesController.CreateMaterial(
+    Path.Combine(yourBroFolder, "YourSprite.png"),
+    ResourcesController.Unlit_DepthCutoutImage
+);
+```
+
+**Option 2: Change the GameObject's layer.** Layers 5, 19, and 28 support transparency. Layer 19 is usually the most useful — layers 5 and 28 draw the sprite in front of things like grass and bridge railings that it would normally appear behind. This keeps tinting working but changes the sort order against the rest of the world.
 
 ## Audio
 

@@ -37,6 +37,17 @@ If you need to create a sprite which has transparent pixels, you should make sur
 
 <br></br>
 
+Alternatively, you can switch to a shader that handles transparency correctly. `GetMaterial` uses `Unlit/Depth Cutout With ColouredImage` by default, which doesn't render partially-transparent pixels correctly. `Unlit/Depth Cutout With Image` handles partial alpha correctly, but it doesn't support tinting:
+
+```csharp
+var mat = ResourcesController.CreateMaterial(
+    Path.Combine(yourBroFolder, "YourSprite.png"),
+    ResourcesController.Unlit_DepthCutoutImage
+);
+```
+
+<br></br>
+
 # Changing Sprites of Objects
 
 In order to change the sprite of a Broforce Object you'll generally need to change the material of the MeshRenderer. This should look something like this:
