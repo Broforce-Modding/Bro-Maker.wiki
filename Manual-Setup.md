@@ -62,7 +62,7 @@ You should add that code to your class and build the solution.
 
 ## Setting up your JSON Files
 
-Next you'll want to create a folder in [[`BroMaker_Storage`|Finding-the-Mods-Folder]] for your bro, which can be named whatever you want, but it should probably match your bro's name.
+Next you'll want to create a folder in [[BroMaker_Storage|Finding-the-Mods-Folder]] for your bro, which can be named whatever you want, but it should probably match your bro's name.
 
 Then you should [create a JSON file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) such as this:
 ```json
