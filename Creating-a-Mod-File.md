@@ -20,15 +20,15 @@ Example from Bronobi:
 }
 ```
 ---
-| Field | Type | Purpose |
-|---|---|---|
-| `Name` | String | Name of the mod. |
-| `Version` | String | Version of the mod. |
-| `BroMakerVersion` | String | Minimum version of BroMaker required to load the mod. |
-| `Author` | String | Author of the mod. |
-| `Assemblies` | String[] | Paths to custom `.dll` files the mod needs. Paths start from the mod file's folder. |
-| `CustomBros` | String[] | Paths to the [[Custom Bro JSON files\|Creating-a-Bro-Via-a-JSON-File]] to load. Paths start from the mod file's folder. |
-| `Abilities` | String[] | Paths to ability JSON files to load. Paths start from the mod file's folder. |
+| Field | Type | Required | Purpose |
+|---|---|---|---|
+| `Name` | String | Yes | Name of the mod. |
+| `Version` | String | Yes | Version of the mod. |
+| `BroMakerVersion` | String | Yes | Minimum version of BroMaker required to load the mod. |
+| `Author` | String | No | Author of the mod. |
+| `Assemblies` | String[] | No | Paths to custom `.dll` files the mod needs. Paths start from the mod file's folder. |
+| `CustomBros` | String[] | Yes | Paths to the [[Custom Bro JSON files\|Creating-a-Bro-Via-a-JSON-File]] to load. Paths start from the mod file's folder. |
+| `Abilities` | String[] | No | Paths to ability JSON files to load. Paths start from the mod file's folder. |
 
 `BroMakerVersion` is required. BroMaker rejects bros whose `BroMakerVersion` is older than the installed BroMaker, so set this to the version you're developing against.
 
