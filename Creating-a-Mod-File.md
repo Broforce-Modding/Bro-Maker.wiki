@@ -25,7 +25,7 @@ Example from Bronobi:
 | `Name` | String | Yes | Name of the mod. |
 | `Version` | String | Yes | Version of the mod. |
 | `BroMakerVersion` | String | Yes | Minimum version of BroMaker required to load the mod. |
-| `Author` | String | No | Author of the mod. |
+| `Author` | String | Yes | Author of the mod. |
 | `Assemblies` | String[] | No | Paths to custom `.dll` files the mod needs. Paths start from the mod file's folder. |
 | `CustomBros` | String[] | Yes | Paths to the [[Custom Bro JSON files\|Creating-a-Bro-Via-a-JSON-File]] to load. Paths start from the mod file's folder. |
 | `Abilities` | String[] | No | Paths to ability JSON files to load. Paths start from the mod file's folder. |
