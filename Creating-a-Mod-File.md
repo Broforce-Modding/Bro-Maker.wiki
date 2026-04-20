@@ -19,7 +19,7 @@ Example from Bronobi:
     ]
 }
 ```
-
+---
 | Field | Type | Purpose |
 |---|---|---|
 | `Name` | String | Name of the mod. |
