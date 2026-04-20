@@ -73,7 +73,7 @@ This is the one file you set up yourself. `bt create` doesn't generate it becaus
 
     <!-- Paths to BroMakerLib and RocketLib -->
     <!-- These default to looking in the game's Mods folder (Thunderstore structure) -->
-    <BroMakerLibPath>$(BroforcePath)\Mods\BroMaker-BroMaker\BroMaker\BroMakerLib.dll</BroMakerLibPath>
+    <BroMakerLibPath>$(BroforcePath)\Mods\BroMaker-BroMaker\BroMakerLib\BroMakerLib.dll</BroMakerLibPath>
     <RocketLibPath>$(BroforcePath)\Mods\RocketLib-RocketLib\RocketLib\RocketLib.dll</RocketLibPath>
     <!-- If building from source repos instead: -->
     <!-- <BroMakerLibPath>path/to/Bro-Maker/BroMakerLib/_ModContent/BroMakerLib.dll</BroMakerLibPath> -->

@@ -38,7 +38,7 @@ Click Browse..., navigate to the `.dll`s you downloaded, and select the followin
 
 The rest of the files in `libs/` (the extra `UnityEngine.*` modules, `Rewired_Core.dll`, `BitCode.dll`, `mcs.dll`) are for mods that need them. Most bros don't, so you can ignore them unless you find you need one.
 
-Finally, you'll need to add `BroMakerLib.dll`, which is in the [[`Mods\BroMaker-BroMaker\BroMaker\` folder of your r2modman profile|Finding-the-Mods-Folder]].
+Finally, you'll need to add `BroMakerLib.dll`, which is in the [[Mods\BroMaker-BroMaker\BroMakerLib\ folder of your r2modman profile|Finding-the-Mods-Folder]].
 
 ## Setting up your Bro's Class
 

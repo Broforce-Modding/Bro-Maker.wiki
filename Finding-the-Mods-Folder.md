@@ -13,8 +13,8 @@ You can also get there from r2modman itself: open its settings, click the **Brow
 
 # What's Inside
 
-Inside the `UMM/` folder you'll find:
+Inside the `UMM\` folder you'll find:
 
-* `Mods\`: contains one folder per installed mod. Thunderstore namespaces the folder names, so BroMaker's folder is `Mods\BroMaker-BroMaker\BroMaker\`. For example, `BroMakerLib.dll` is at `Mods\BroMaker-BroMaker\BroMaker\BroMakerLib.dll`, and `RocketLib.dll` is at `Mods\RocketLib-RocketLib\RocketLib\RocketLib.dll`.
-* `BroMaker_Storage\`: contains custom bros. Each bro has its own folder with its `.dll`, `.mod.json`, `.json`, and sprite files.
+* `Mods\`: contains one folder per installed mod. Thunderstore namespaces the outer folder (`Author-PackageName\`), and each package adds its own inner folder. For example, `BroMakerLib.dll` is at `Mods\BroMaker-BroMaker\BroMakerLib\BroMakerLib.dll`, and `RocketLib.dll` is at `Mods\RocketLib-RocketLib\RocketLib\RocketLib.dll`.
+* `BroMaker_Storage\`: contains custom bros. Thunderstore-installed bros are under `BroMaker_Storage\Author-BroName\BroName\`, each containing the bro's `.dll`, `.mod.json`, `.json`, and sprite files.
 * `Core\Log.txt`: the UMM log file. See the [[Debugging]] page for how to use it.
