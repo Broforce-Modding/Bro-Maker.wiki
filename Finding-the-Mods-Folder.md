@@ -1,4 +1,4 @@
-Broforce mods and bros are loaded by [Unity Mod Manager (UMM)](https://thunderstore.io/c/broforce/p/UMM/UMM/), installed through [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/) and [Thunderstore](https://thunderstore.io/c/broforce/). Installed mods, custom bros, and UMM's log file are all inside your r2modman profile's `UMM` folder.
+Broforce mods and bros are loaded by [Unity Mod Manager (UMM)](https://thunderstore.io/c/broforce/p/UMM/UMM/), which is installed through [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/) and [Thunderstore](https://thunderstore.io/c/broforce/). Installed mods, custom bros, and UMM's log file are all inside your r2modman profile's `UMM` folder.
 
 # Profile Folder Path
 
