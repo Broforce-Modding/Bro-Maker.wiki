@@ -13,6 +13,23 @@ These are the variables that can be set in the "parameters" section of a bro's j
 | Halo            | bool   | If true add the halo from Broffy.                           |
 | JetPackSprite   | bool   | If true add the missing jetpack sprite if a bro uses it.   |
 
+## Example
+
+```json
+{
+  "name": "MyBro",
+  "characterPreset": "MyBro",
+  "parameters": {
+    "Sprite": "mybro.png",
+    "GunSprite": "mybroGun.png",
+    "SpecialIcons": "special.png",
+    "Avatar": "avatar.png",
+    "GunSpriteOffset": { "x": 0, "y": 2 },
+    "BetterAnimation": true
+  }
+}
+```
+
 ## Parameter Variants
 
 Many parameters support **variants**, allowing a single bro to have multiple different appearances that are randomly selected when spawning. To use variants, instead of providing a single value for certain parameters, you can provide an array of values.

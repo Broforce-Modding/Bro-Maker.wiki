@@ -8,6 +8,7 @@ Inside your [[BroMaker_Storage|Finding-the-Mods-Folder]] folder, create a subfol
   "parameters": {},
   "cutscene": {},
   "abilities": {},
+  "unlockConfig": {},
   "beforeAwake": {},
   "afterAwake": {},
   "beforeStart": {},
@@ -15,11 +16,13 @@ Inside your [[BroMaker_Storage|Finding-the-Mods-Folder]] folder, create a subfol
 }
 ```
 
+Any `.png` files referenced by this JSON (sprite, gun sprite, avatar, cutscene sprite, etc.) must be in the same folder as the JSON file.
+
 # Explanation of the Keys
 
 Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"name"` is the name of the bro as it appears in BroMaker's menus
-* `"characterPreset"` is the "base" of the character. It can be the name of a [[vanilla bro|Vanilla Bro Presets]] or a custom preset that you've created via programming.
+* `"characterPreset"` is the "base" of the character. It can be the name of a [[vanilla bro|Vanilla Bro Presets]] or a custom preset you've created via programming. For a custom preset, this value must match the first argument of your bro class's `[HeroPreset(...)]` attribute.
 * `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [[Parameters]]
 * `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [[Cutscenes]]
 * `"abilities"`: contains abilities to call at a certain moment.
@@ -98,3 +101,7 @@ So if you want to change the avatar sprite
   }
 }
 ```
+
+# Loading the Bro
+
+A bro JSON file isn't loaded on its own. BroMaker finds bros through a `.mod.json` file that lists them. See [[Creating a Mod File]] for how to set that up.

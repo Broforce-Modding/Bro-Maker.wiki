@@ -6,7 +6,7 @@ Example from Bronobi:
 {
     "Name": "Bronobi",
     "Version": "1.0.0",
-    "BroMakerVersion": "0.0.0",
+    "BroMakerVersion": "2.6.0",
     "Author": "Gorzontrok",
     "CustomBros":[
         "Bronobi.json"
@@ -34,11 +34,13 @@ Example from Bronobi:
 
 `Abilities` is optional. Custom abilities can also be added entirely through programming instead of a JSON file.
 
-Bronobi's File Hierachy is:
+Bronobi's File Hierarchy is:
 ```
 Bronobi/
-- gz.bronobi.mod.json
+- Bronobi.mod.json
 - Bronobi.dll
 - Bronobi.json
 - ...
 ```
+
+Each entry in `CustomBros` points to a [[bro JSON file|Creating-a-Bro-Via-a-JSON-File]]. Paths are relative to the mod file's folder, so a bro file in a subfolder is referenced as `subfolder/MyBro.json`.

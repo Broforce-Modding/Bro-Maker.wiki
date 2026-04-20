@@ -56,7 +56,7 @@ namespace Bro_Template
 }
 ```
 
-The namespace, and class name can be set to whatever you'd like. `HeroPreset` can be set to anything as well, but you'll want to make sure it matches the `characterPreset` variable in your bro's JSON file, which is explained below. The `HeroType.Rambro` variable will control which bro BroMaker loads all the default values for your character from, but these values can all be changed, so it doesn't really matter what you pick. I use Rambro for almost all my bros.
+The namespace and class name can be set to whatever you'd like. The first argument to `HeroPreset` registers this class as a custom preset, and the `characterPreset` field in your bro's JSON file (shown below) must match this string exactly — that's what links the two. The `HeroType.Rambro` argument controls which bro BroMaker copies default values from, but these values can all be changed, so it doesn't really matter what you pick. I use Rambro for almost all my bros.
 
 You should add that code to your class and build the solution.
 
@@ -64,7 +64,7 @@ You should add that code to your class and build the solution.
 
 Next you'll want to create a folder in [[BroMaker_Storage|Finding-the-Mods-Folder]] for your bro, which can be named whatever you want, but it should probably match your bro's name.
 
-Then you should [create a JSON file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) such as this:
+Then you should create a [[bro JSON file|Creating-a-Bro-Via-a-JSON-File]] such as this. See that page for a breakdown of each key.
 ```json
 {
   "name": "Bro Template",
@@ -106,7 +106,7 @@ This JSON file can also be named anything, but it needs to have the .json extens
 
 Note that you'll need all the .png files that are specified above. If you haven't drawn these yet, then you could use [these placeholders](https://github.com/alexneargarder/Broforce-Templates/tree/master/Scripts/Bro%20Template), or you can just delete the lines that are setting them.
 
-You also need a [mod file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) to load your assembly, which should look like this:
+You also need a [[mod file|Creating-a-Mod-File]] to load your assembly, which should look like this:
 ```json
 {
   "Version": "1.0.0",
