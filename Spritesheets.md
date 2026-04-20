@@ -14,7 +14,7 @@ I would recommend using [GIMP](https://www.gimp.org/) for creating your own shee
 
 Custom Bro's have several sprites that are set in different parts of the JSON file:
 
-* The main character sprite, gun sprite, special icons, and avatar go in [[`parameters`|Parameters]]. The cutscene sprite goes in [[`cutscene`|Cutscenes]].
+* The main character sprite, gun sprite, special icons, and avatar go in the [[parameters section|Parameters]]. The cutscene sprite goes in the [[cutscene section|Cutscenes]].
 * Additional sprite fields on the underlying bro class (like `disarmedGunMaterial`) go in one of the `beforeAwake` / `afterAwake` / `beforeStart` / `afterStart` sections.
 * Preset-specific sprite fields (such as `metalBrominator` for Brominator or `teleportInAnimation` for Seth Brondle) work the same way. Set them in one of the awake/start sections. See [[Variables#bro-specific-variables]] for the full list.
 
