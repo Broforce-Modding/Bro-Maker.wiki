@@ -26,11 +26,9 @@ Inside the JSON there are multiple keys and values. Each has its purpose.
 Example:
 ```json
 {
-  [...]
   "abilities": {
     "GrenadeThrow": ["UseSpecial"]
-  },
-  [...]
+  }
 }
 ```
 The grenade throw ability is going to be called when the player presses the special key/button.
@@ -42,11 +40,9 @@ Inside them, you put the variable name and the value you want to assign to it.
 e.g.
 ```json
 {
-  [...]
   "beforeAwake": {
     "speed": 200
-  },
-  [...]
+  }
 }
 ```
 
@@ -68,7 +64,6 @@ To find more you can use [dnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 ## Example
 ```json
 {
-  [...]
   "parameters": {
     "Sprite": "Bronobi_anim.png", // Main character sprite
     "GunSprite": "Bronobi_gun.png" // Gun sprite
@@ -90,17 +85,14 @@ To navigate through variables, you need to place a `.` between the variable
 e.g.
 ```json
 {
-  [...]
   "afterAwake": {
     "projectile.damage": 50
-  },
-  [...]
+  }
 }
 ```
 So if you want to change the avatar sprite
 ```json
 {
-  [...]
   "afterStart": {
     "player.hud.avatar": "MyCoolAvatar.png"
   }

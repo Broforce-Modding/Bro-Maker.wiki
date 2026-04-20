@@ -20,19 +20,19 @@ Example from Bronobi:
 }
 ```
 
-`"Name"`: The name of the mod.  
+| Field | Type | Purpose |
+|---|---|---|
+| `Name` | String | Name of the mod. |
+| `Version` | String | Version of the mod. |
+| `BroMakerVersion` | String | Minimum version of BroMaker required to load the mod. |
+| `Author` | String | Author of the mod. |
+| `Assemblies` | String[] | Paths to custom `.dll` files the mod needs. Paths start from the mod file's folder. |
+| `CustomBros` | String[] | Paths to the [[Custom Bro JSON files\|Creating-a-Bro-Via-a-JSON-File]] to load. Paths start from the mod file's folder. |
+| `Abilities` | String[] | Paths to ability JSON files to load. Paths start from the mod file's folder. |
 
-`"Version"`: Version of the mod.  
+`BroMakerVersion` is required. BroMaker rejects bros whose `BroMakerVersion` is older than the installed BroMaker, so set this to the version you're developing against.
 
-`"BroMakerVersion"`: Minimum version of BroMaker required to load the mod. **Setting this is required to have your bro load, because BroMaker will reject bros whose BroMakerVersion is too old. I would recommend setting this to the current version of BroMaker you're using to develop your mod.**
-
-`"Author"`: The author of the mod.  
-
-`"Assemblies"`: Custom Assemblies (.dll files), needed for the mod to work. Must be a file path that starts at the folder of the mod file. 
- 
-`"CustomBros"`: [[Custom Bro JSON files|Creating-a-Bro-Via-a-JSON-File]] which are going to be loaded. Must be a file path that starts at the folder of the mod file.  
-
-`"Abilities"`: Ability JSON files to load. Must be a file path that starts at the folder of the mod file. **Note, these are not required to add custom abilities to a bro, it can be done entirely through programming instead.**
+`Abilities` is optional. Custom abilities can also be added entirely through programming instead of a JSON file.
 
 Bronobi's File Hierachy is:
 ```
