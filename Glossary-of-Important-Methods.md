@@ -287,7 +287,7 @@ If you'd like to have the options in this menu saved between game sessions, you 
 
 **Example:**
 ```csharp
-// From Brostbuster — only allow variants the user has enabled
+// From Brostbuster, only allow variants the user has enabled
 public override int GetVariant()
 {
     List<int> allowed = new List<int>();
@@ -1021,7 +1021,7 @@ protected override void ChangeFrame()
 **Example:**
 
 ```csharp
-// From Furibrosa — release grabbed unit when flexing
+// From Furibrosa, release grabbed unit when flexing
 public override void SetGestureAnimation( GestureElement.Gestures gesture )
 {
     if ( gesture == GestureElement.Gestures.Flex )
@@ -1100,7 +1100,7 @@ protected override void Update()
     base.Update();
     if ( acceptedDeath ) return;
 
-    // Your bro's Update logic goes here — this won't run while dead
+    // Your bro's Update logic goes here. This won't run while dead.
     if ( this.drunk )
     {
         this.drunkCounter -= this.t;
@@ -1114,7 +1114,7 @@ When `trackInvulnerabilityTint` is enabled, CustomHero automatically resets `_Ti
 
 #### `protected void RegisterTintMaterial(Material mat)`
 
-Registers an additional material for automatic tint reset. Call this for any extra materials your bro uses (alternate sprites, weapon sprites, etc.) that should have their tint reset when invulnerability ends. The main renderer and gun sprite materials are handled automatically — you only need to register additional materials beyond those. Typically called in `Start()` after materials are created.
+Registers an additional material for automatic tint reset. Call this for any extra materials your bro uses (alternate sprites, weapon sprites, etc.) that should have their tint reset when invulnerability ends. The main renderer and gun sprite materials are handled automatically, so you only need to register additional materials beyond those. Typically called in `Start()` after materials are created.
 
 **Example:**
 ```csharp
@@ -1140,7 +1140,7 @@ Resets `_TintColor` to `Color.gray` on the main renderer, gun sprite, and all re
 
 **Example:**
 ```csharp
-// From Furibrosa — clearing invulnerability when entering the War Rig
+// From Furibrosa, clearing invulnerability when entering the War Rig
 public void ClearInvulnerability()
 {
     invulnerableTime = 0;

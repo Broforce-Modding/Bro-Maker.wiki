@@ -16,11 +16,12 @@ programs.broforce-tools.enable = true;
 
 ## Configuration
 
-The first time you run broforce-tools, it'll prompt you for configuration. You can also create a config file manually:
+Run `bt config init` for an interactive setup that walks you through the main settings. The config file is written to:
 
-**Windows:** Place `broforce-tools.json` next to the script in `Scripts/`
+* **Windows:** `%APPDATA%\broforce-tools\config.json`
+* **Linux:** `~/.config/broforce-tools/config.json`
 
-**Linux:** `~/.config/broforce-tools/config.json`
+You can also edit the file by hand. A minimal config looks like this:
 
 ```json
 {
@@ -28,9 +29,7 @@ The first time you run broforce-tools, it'll prompt you for configuration. You c
   "defaults": {
     "namespace": "YourName",
     "website_url": "https://github.com/yourname/repo"
-  },
-  "repos_parent": "/path/to/repos",
-  "templates_dir": "/path/to/Broforce-Templates"
+  }
 }
 ```
 
@@ -56,17 +55,18 @@ This will:
 
 ## Build System
 
-The `bt create` command sets up your project with the `BroforceModBuild.targets` build system, which handles compiling your project, copying the .dll to your mod's content folder, and installing it to the game. You'll need to set up a `LocalBroforcePath.props` file in your repo root. There's an example file in `Broforce-Templates/Scripts/LocalBroforcePath.example.props` that you can copy and edit:
+When `bt create` sets up your project it includes `BroforceModBuild.targets`, which compiles your bro, copies the `.dll` into your bro's content folder, and installs the result into your Broforce `BroMaker_Storage` folder every time you build. You don't need to copy files over by hand.
+
+### LocalBroforcePath.props
+
+This is the one file you set up yourself. `bt create` doesn't generate it because the Broforce install path is machine-specific. Copy the example from [`Broforce-Templates/Scripts/LocalBroforcePath.example.props`](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props) into your repo root as `LocalBroforcePath.props` and edit `BroforcePath` to match your install:
 
 ```xml
 <Project>
   <PropertyGroup>
 
-    <!-- REQUIRED: Path to your Broforce installation -->
-    <!-- For Thunderstore/r2modman installs: -->
+    <!-- REQUIRED: Path to your r2modman Broforce profile UMM folder -->
     <BroforcePath>C:\Users\YourName\AppData\Roaming\r2modmanPlus-local\Broforce\profiles\Default\UMM</BroforcePath>
-    <!-- For direct UMM installs: -->
-    <!-- <BroforcePath>C:\Program Files (x86)\Steam\steamapps\common\Broforce</BroforcePath> -->
 
     <!-- Path to reference DLLs (default points to BroforceMods/libs) -->
     <!-- <LibPath>path/to/libs</LibPath> -->
@@ -89,11 +89,15 @@ The `bt create` command sets up your project with the `BroforceModBuild.targets`
 </Project>
 ```
 
-Only `BroforcePath` is required. The build options are all optional and their defaults are shown above.
+See [[Finding the Mods Folder]] for where this folder is located.
 
 If you have multiple repos, you can also set up a `BroforceGlobal.props` file in the parent directory of all your repos to share settings across them. Each repo's `LocalBroforcePath.props` will automatically import it if it exists, and can override any settings from it.
 
-Once that's set up, building the solution will automatically install your bro to `BroMaker_Storage` in the game directory.
+### Optional: Makefile Wrapper
+
+If you're using Visual Studio, you don't need this. Building the solution invokes the MSBuild targets directly, so `Build > Build Solution` already compiles and installs your bro.
+
+If you're working from VS Code or another editor without a `.sln`-based build UI, the [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) repo includes a shared `Makefile.common` that wraps the MSBuild targets with `make build`, `make clean`, and `make rebuild` commands. You'll need a small `Makefile` in your repo root that imports it; the [Bro-Maker Makefile](https://github.com/Gorzontrok/Bro-Maker/blob/main/Makefile) is a working example.
 
 ## Loading your Bro In-Game
 
@@ -121,7 +125,7 @@ This syncs the version from your `Changelog.md` into the `manifest.json`, valida
 
 ### Version Management
 
-Versions are managed through your `Changelog.md`. Add entries under the `(unreleased)` section as you work, and `bt package` will use that version when creating the package:
+Versions are managed through your `Changelog.md`. Add entries under the `(unreleased)` section as you work, and `bt package` will use that version when creating the package. You can edit the file directly, or use the `bt changelog add` command as a shortcut:
 ```bash
 bt changelog add "Your Bro's Name" "Fixed fire rate being too fast"
 ```

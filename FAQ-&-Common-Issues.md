@@ -7,8 +7,10 @@
   - [How do I check if my bro is attached to a helicopter?](#how-do-i-check-if-my-bro-is-attached-to-a-helicopter)
   - [How do I get a prefab by its resource name?](#how-do-i-get-a-prefab-by-its-resource-name)
   - [How do I call a private method?](#how-do-i-call-a-private-method)
+  - [How do I add a custom keybinding?](#how-do-i-add-a-custom-keybinding)
 - [Sprites](#sprites)
   - [How do I set my bro's avatar or special icons?](#how-do-i-set-my-bros-avatar-or-special-icons)
+  - [How do I set my bro's disarmed sprite or other bro-specific sprites?](#how-do-i-set-my-bros-disarmed-sprite-or-other-bro-specific-sprites)
   - [How do I have multiple variants of my bro?](#how-do-i-have-multiple-variants-of-my-bro)
   - [How do I create a sprite with transparent pixels?](#how-do-i-create-a-sprite-with-transparent-pixels)
 - [Audio](#audio)
@@ -49,7 +51,7 @@ public static bool doubleTapSwitch = true;
 ### How do I get Visual Studio IntelliSense to show the description of members?
 Visual Studio has the ability to show descriptions of methods when you're hovering over them or typing them out and looking at them in autocomplete:
 
-![image](https://github.com/user-attachments/assets/52be1ba2-3ed1-47b3-8184-99e6eb18e0db)
+![image](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-intellisense-tooltip.png)
 
 In order for these to show up, you'll need to make sure that you have the .xml files for whichever assembly contains the given member. So for methods provided by BroMaker, you'll need the BroMakerLib.xml file, which you can find [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml).
 
@@ -108,6 +110,41 @@ typeof(TestVanDammeAnim).GetField( "fieldName", BindingFlags.NonPublic | Binding
 
 If you're doing this frequently, it's a good idea to cache the `MethodInfo` or `FieldInfo` in a static variable so you're not doing the reflection lookup every time.
 
+<br>
+
+### How do I add a custom keybinding?
+
+[RocketLib](https://github.com/Gorzontrok/RocketLib)'s `AllModKeyBindings` and `KeyBindingForPlayers` let you register a per-player keybinding that users can rebind from your bro's UIOptions panel. Add a reference to `RocketLib.dll` in your project if you don't have one already; see [[Using the broforce-tools Script|Using-the-broforce‐tools-Script]] for how the build system handles the path.
+
+Declare the binding as a static field, using your bro's name and a label for the key:
+
+```csharp
+// From Furibrosa
+public static KeyBindingForPlayers switchWeaponKey = AllModKeyBindings.LoadKeyBinding( "Furibrosa", "Switch Weapon" );
+```
+
+Check it per-player in `Update()` or wherever you need to respond to input:
+
+```csharp
+if ( switchWeaponKey.IsDown( playerNum ) )
+{
+    StartSwitchingWeapon();
+}
+```
+
+Use `PressedDown( playerNum )` for single-trigger actions and `IsDown( playerNum )` for held actions. Both return `false` for invalid player numbers, so you don't need to bounds-check `playerNum` first.
+
+Expose the binding in your [[UIOptions()|Glossary-of-Important-Methods#public-override-void-uioptions]] override so users can remap it:
+
+```csharp
+public override void UIOptions()
+{
+    switchWeaponKey.OnGUI( out _, ( GUI.tooltip == string.Empty ) );
+}
+```
+
+<br>
+
 ## Sprites
 
 ### How do I set my bro's avatar or special icons?
@@ -122,6 +159,23 @@ Use the `parameters` section in your JSON file to set these sprites:
 }
 ```
 See [[Parameters]] for all available sprite parameters.
+
+<br>
+
+### How do I set my bro's disarmed sprite or other bro-specific sprites?
+
+These aren't `parameters` fields. They're plain fields on the underlying bro class, so they're set through one of the awake/start hooks (`beforeAwake`, `afterAwake`, `beforeStart`, or `afterStart`). For example, Brominator's metal gun sprite and a disarmed gun material:
+
+```json
+{
+  "afterAwake": {
+    "disarmedGunMaterial": "disarmedGun.png",
+    "metalBrominator": "metalGun.png"
+  }
+}
+```
+
+See [[Spritesheets#where-to-set-each-sprite]] for the full list of sprite types and where each is configured.
 
 <br>
 
@@ -142,7 +196,7 @@ See [[this page|Parameters#parameter-variants]] for detailed information on vari
 
 ### How do I create a sprite with transparent pixels?
 
-The default shader BroMaker uses (`Unlit/Depth Cutout With ColouredImage`) doesn't render partially-transparent pixels correctly — soft edges show up as black. There are two workarounds:
+The default shader BroMaker uses (`Unlit/Depth Cutout With ColouredImage`) doesn't render partially-transparent pixels correctly. Soft edges show up as black. There are two workarounds:
 
 **Option 1: Use a different shader.** `Unlit/Depth Cutout With Image` handles partial alpha correctly, but doesn't support tinting (so effects like invulnerability flash won't show on materials that use it):
 
@@ -153,7 +207,7 @@ var mat = ResourcesController.CreateMaterial(
 );
 ```
 
-**Option 2: Change the GameObject's layer.** Layers 5, 19, and 28 support transparency. Layer 19 is usually the most useful — layers 5 and 28 draw the sprite in front of things like grass and bridge railings that it would normally appear behind. This keeps tinting working but changes the sort order against the rest of the world.
+**Option 2: Change the GameObject's layer.** Layers 5, 19, and 28 support transparency. Layer 19 is usually the most useful, since layers 5 and 28 draw the sprite in front of things like grass and bridge railings that it would normally appear behind. This keeps tinting working but changes the sort order against the rest of the world.
 
 ## Audio
 

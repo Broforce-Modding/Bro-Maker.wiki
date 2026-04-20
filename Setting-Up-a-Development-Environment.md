@@ -28,7 +28,7 @@ You'll want to install most if not all of the following tools.
 # Installation
 When installing Visual Studio 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.
 
-![setup_kwjb463KSE](https://github.com/user-attachments/assets/665bf94a-6eab-42a4-914b-b7057b4169a3)
+![setup_kwjb463KSE](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-dotnet-desktop-workload.png)
 
 The other tools should be self-explanatory to install. If you have trouble installing Unity Mod Manager, BroMaker, RocketLib, or RuntimeUnityEditor, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
 

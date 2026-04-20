@@ -91,7 +91,7 @@ Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `Sp
   "disarmedGunMaterial": "filename.png"
 }
 ```
-Note: `sprite`, `gunSprite`, `SpecialIcons`, and `Avatar` textures should be set in the `parameters` section. See [[Parameters]] for details.
+Note: `sprite`, `gunSprite`, `SpecialIcons`, and `Avatar` textures should be set in the `parameters` section. See [[Parameters]] for details. For an overview of every sprite a bro can use and where each is configured, see [[Spritesheets#where-to-set-each-sprite]].
 
 # Grenade Names
 

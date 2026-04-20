@@ -1,13 +1,15 @@
+This page walks through setting up a bro project by hand. If you'd rather skip the manual setup, [[Using the broforce-tools Script|Using-the-broforce‐tools-Script]] creates a working project and sets up the build system for you.
+
 ## Create a Visual Studio Project
 
 In Visual Studio 2022, click Create a new project.
-![tutorial1](https://github.com/user-attachments/assets/4e050e51-735a-40f5-9570-95105db4c69e)
+![tutorial1](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-create-new-project.png)
 
 Choose the Class Library (.NET Framework) template. **Make sure you don't choose the Visual Basic class library which has the same name**
-![tutorial2](https://github.com/user-attachments/assets/74f5b21d-072a-4bd0-ba17-1c9d9d24671f)
+![tutorial2](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-class-library-template.png)
 
 Name your bro whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks)
-![image](https://github.com/user-attachments/assets/d6723a3b-36d1-403f-8bc4-de1d71ab2bcf)
+![image](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-framework-version-bro.png)
 
 # Adding Required References
 Now you should have your project open in Visual Studio.
@@ -18,13 +20,25 @@ Download the dlls in [this folder on my repo](https://github.com/alexneargarder/
 
 Next you'll need to right-click on References, Click Add Reference...
 
-![image](https://github.com/user-attachments/assets/110ea9f1-c730-40c9-9383-1a6e0784cf85)
+![image](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-add-reference.png)
 
-Click Browse..., navigate to the .dlls you downloaded, and select all the libs in the `Core Libs` folder.
- 
-![image](https://github.com/user-attachments/assets/cadc6746-dcf2-44ff-b1c5-cb1cc0e9abe0)
+Click Browse..., navigate to the `.dll`s you downloaded, and select the following files:
 
-Then you'll also want to add `Newtonsoft.Json.dll` which is in `Extra Libs`. Finally, you'll need to add `BroMakerLib.dll`, which you can find in your Broforce mods folder, which will likely be here: `C:\Program Files (x86)\Steam\steamapps\common\Broforce\Mods\BroMaker\BroMakerLib.dll`
+* `0Harmony.dll`
+* `Assembly-CSharp.dll`
+* `UnityEngine.dll`
+* `UnityEngine.CoreModule.dll`
+* `UnityEngine.IMGUIModule.dll`
+* `UnityEngine.TextRenderingModule.dll`
+* `UnityEngine.UI.dll`
+* `UnityModManager.dll`
+* `Newtonsoft.Json.dll`, which is required because your bro depends on BroMakerLib.
+
+![image](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-select-lib-dlls.png)
+
+The rest of the files in `libs/` (the extra `UnityEngine.*` modules, `Rewired_Core.dll`, `BitCode.dll`, `mcs.dll`) are for mods that need them. Most bros don't, so you can ignore them unless you find you need one.
+
+Finally, you'll need to add `BroMakerLib.dll`, which is in the [[`Mods\BroMaker-BroMaker\BroMaker\` folder of your r2modman profile|Finding-the-Mods-Folder]].
 
 ## Setting up your Bro's Class
 
@@ -48,7 +62,7 @@ You should add that code to your class and build the solution.
 
 ## Setting up your JSON Files
 
-Next you'll want to create a folder in BroMaker_Storage for your bro, which can be named whatever you want, but it should probably match your bro's name.
+Next you'll want to create a folder in [[`BroMaker_Storage`|Finding-the-Mods-Folder]] for your bro, which can be named whatever you want, but it should probably match your bro's name.
 
 Then you should [create a JSON file](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) such as this:
 ```json
@@ -111,7 +125,9 @@ Make sure this file has the .mod.json file extension.
 
 <br>
 
-After you've created these files, you can copy your bro's compiled .dll, which should be here: `Your Repo\Your Bro's Name\Your Bro's Name\bin\Debug\Your Bro's Name.dll` to the folder you created in BroMaker_Storage.
+After you've created these files, you can copy your bro's compiled `.dll`, which should be at `Your Repo\Your Bro's Name\Your Bro's Name\bin\Debug\Your Bro's Name.dll`, to the folder you created in `BroMaker_Storage`.
+
+If you'd rather not copy the `.dll` by hand on every build, [[Using the broforce-tools Script|Using-the-broforce‐tools-Script]] covers the build system that automates this step.
 
 Then you should be able to start up the game and see your bro in the BroMaker menu. If you start a level, you can then switch to your bro by clicking on them and pressing "Switch to Bro". 
 

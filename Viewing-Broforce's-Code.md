@@ -1,6 +1,6 @@
 Viewing Broforce's code requires a decompilation program such as [dnSpy.](https://github.com/dnSpy/dnSpy)
 
-In order to use dnSpy to view Broforce's code, you have to open dnSpy, click File, click Open..., and select Broforce's Assembly-CSharp.dll, which will likely be located here:
+In order to use dnSpy to view Broforce's code, open dnSpy, click File, click Open..., and select Broforce's `Assembly-CSharp.dll`, which will likely be at:
 ```text
 C:\Program Files (x86)\Steam\steamapps\common\Broforce\Broforce_beta_Data\Managed\Assembly-CSharp.dll
 ```
@@ -8,4 +8,4 @@ Then expand the Assembly-CSharp section, Assembly-CSharp.dll section, and the se
 
 If you want to look at the code for a particular game object, but you're not sure what it's called in the game's code, then you can use the [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor) tool in-game to see what the class is called. I go over how to use this tool in the [[debugging|Debugging]] page of this wiki.
 
-![](https://i.imgur.com/uDA06HT.png)
+![](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/dnspy-broforce-code.png)

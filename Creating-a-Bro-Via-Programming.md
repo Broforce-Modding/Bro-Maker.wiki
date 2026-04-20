@@ -7,8 +7,9 @@ If you don't have any experience with programming, I would probably advise again
 ## Table of Contents
 - [[Setting up a Development Environment]]
 - [[Creating a New Custom Bro]]
-  - [Using the broforce-tools script](Using-the-broforce‐tools-Script)
+  - [[Using the broforce-tools script|Using-the-broforce‐tools-Script]]
   - [[Manual Setup]]
+- [[Finding the Mods Folder]]
 - [[Viewing Broforce's Code]]
 - [[Overriding Methods to Add New Functionality]]
 - [[Glossary of Important Methods]]

@@ -1,6 +1,6 @@
 # Create the File
 
-Create a file inside `Broforce\BroMaker_Storage\nameofyourbro` then change the extension to `.json`. Insert The following text inside
+Inside your [[`BroMaker_Storage`|Finding-the-Mods-Folder]] folder, create a subfolder for your bro named after it, then create a file inside that subfolder with a `.json` extension. Insert the following text inside:
 ```json
 {
   "name": "ExampleName",

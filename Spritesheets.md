@@ -10,9 +10,49 @@ Most of these are self explanatory. You can find all of these sheets for Rambro 
 
 I would recommend using [GIMP](https://www.gimp.org/) for creating your own sheets. It's free and has a lot of useful tools.
 
+# Where to Set Each Sprite
+
+Custom Bro's have several sprites that are set in different parts of the JSON file:
+
+* The main character sprite, gun sprite, special icons, and avatar go in [[`parameters`|Parameters]]. The cutscene sprite goes in [[`cutscene`|Cutscenes]].
+* Additional sprite fields on the underlying bro class (like `disarmedGunMaterial`) go in one of the `beforeAwake` / `afterAwake` / `beforeStart` / `afterStart` sections.
+* Preset-specific sprite fields (such as `metalBrominator` for Brominator or `teleportInAnimation` for Seth Brondle) work the same way. Set them in one of the awake/start sections. See [[Variables#bro-specific-variables]] for the full list.
+
+| Sprite | Where to set it | Example |
+|---|---|---|
+| Main character sprite | `parameters.Sprite` | `"Sprite": "mybro.png"` |
+| Gun sprite | `parameters.GunSprite` | `"GunSprite": "gun.png"` |
+| Special icons | `parameters.SpecialIcons` | `"SpecialIcons": "special.png"` |
+| Avatar | `parameters.Avatar` | `"Avatar": "avatar.png"` |
+| Cutscene sprite | `cutscene.spritePath` | See [[Cutscenes]] |
+| Disarmed gun material | `beforeAwake` / `afterAwake` | `"disarmedGunMaterial": "disarmedGun.png"` |
+| Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables#bro-specific-variables]] |
+
+`disarmedGunMaterial` is only used in deathmatch mode. The base game checks if the material is set before using it, so leaving it unset on a bro skips that rendering without visible issues.
+
+Combining these in a single bro JSON:
+
+```json
+{
+  "name": "Brominator",
+  "characterPreset": "Brominator",
+  "parameters": {
+    "BetterAnimation": true,
+    "Sprite": "brominator.png",
+    "GunSprite": "brominatorGun.png",
+    "SpecialIcons": "special.png",
+    "Avatar": "avatar.png"
+  },
+  "afterAwake": {
+    "disarmedGunMaterial": "disarmedGun.png",
+    "metalBrominator": "metalBrominator.png"
+  }
+}
+```
+
 # Explanation of Main Spritesheet
 
-The main sheet is the only one which may be a bit confusing, so I included a labeled version of it in the [example spritesheets](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.png), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
+The main sheet is the only one which may be a bit confusing, so I included a labeled version of it in the [example spritesheets](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
 
 If you open that file you'll see it is split into two layers with the Outlines layer including all the numbers and outlines. This can be toggled on / off so you can keep it on your main spritesheet file to use as a reference, and simply turn it off when you want to export the actual spritesheet for the game to load. You can also copy and paste the layer onto other character's spritesheets. Some of the numbers may not match up with certain character's spritesheets, but for the most part they should.
 
@@ -50,4 +90,4 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 
 The animations above and below the flexing animation are all unused gesture animations which aren't present on characters other than Rambro. If you use RocketLib you can bind keys and actually use these animations, but otherwise they are unused.
 
-![Rambro Labeled Spritesheet](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.png)
+![Rambro Labeled Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png)

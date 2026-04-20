@@ -12,6 +12,7 @@
   * ### [[Creating a New Custom Bro]]
     * ### [[Using the broforce-tools script|Using-the-broforce‐tools-Script]]
     * ### [[Manual Setup]]
+  * ### [[Finding the Mods Folder]]
   * ### [[Overriding Methods to Add New Functionality]]
   * ### [[Glossary of Important Methods]]
   * ### [[Viewing Broforce's Code]]

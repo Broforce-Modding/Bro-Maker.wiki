@@ -1,4 +1,5 @@
-These are the variables that can be set in the "parameters" section of a bro's json file:
+These are the variables that can be set in the "parameters" section of a bro's json file. Not all of a bro's sprites are set here; the [[Spritesheets page|Spritesheets#where-to-set-each-sprite]] lists each sprite field and which JSON section configures it.
+
 | Variable Name   | Type   | Purpose                                                    |
 |-----------------|--------|------------------------------------------------------------|
 | Sprite          | String | Give a path to the main character sprite.  |
