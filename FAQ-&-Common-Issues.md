@@ -175,7 +175,7 @@ These aren't `parameters` fields. They're plain fields on the underlying bro cla
 }
 ```
 
-See [[Spritesheets#where-to-set-each-sprite]] for the full list of sprite types and where each is configured.
+See [[Spritesheets|Spritesheets#where-to-set-each-sprite]] for the full list of sprite types and where each is configured.
 
 <br>
 

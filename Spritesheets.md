@@ -16,7 +16,7 @@ Custom Bro's have several sprites that are set in different parts of the JSON fi
 
 * The main character sprite, gun sprite, special icons, and avatar go in the [[parameters section|Parameters]]. The cutscene sprite goes in the [[cutscene section|Cutscenes]].
 * Additional sprite fields on the underlying bro class (like `disarmedGunMaterial`) go in one of the `beforeAwake` / `afterAwake` / `beforeStart` / `afterStart` sections.
-* Preset-specific sprite fields (such as `metalBrominator` for Brominator or `teleportInAnimation` for Seth Brondle) work the same way. Set them in one of the awake/start sections. See [[Variables#bro-specific-variables]] for the full list.
+* Preset-specific sprite fields (such as `metalBrominator` for Brominator or `teleportInAnimation` for Seth Brondle) work the same way. Set them in one of the awake/start sections. See [[Variables|Variables#bro-specific-variables]] for the full list.
 
 | Sprite | Where to set it | Example |
 |---|---|---|
@@ -26,7 +26,7 @@ Custom Bro's have several sprites that are set in different parts of the JSON fi
 | Avatar | `parameters.Avatar` | `"Avatar": "avatar.png"` |
 | Cutscene sprite | `cutscene.spritePath` | See [[Cutscenes]] |
 | Disarmed gun material | `beforeAwake` / `afterAwake` | `"disarmedGunMaterial": "disarmedGun.png"` |
-| Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables#bro-specific-variables]] |
+| Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables|Variables#bro-specific-variables]] |
 
 `disarmedGunMaterial` is only used in deathmatch mode. The base game checks if the material is set before using it, so leaving it unset on a bro skips that rendering without visible issues.
 
