@@ -102,7 +102,7 @@ The animations above and below the flexing animation are all unused gesture anim
 
 ![Rambro Labeled Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png)
 
-As you can see from the explanations above, several animations are unused in the game by default, so I've created a trimmed version here with only the stuff that is used by default on most vanilla bros (you can download the xcf of this file [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.xcf)):
+As you can see from the explanations above, several animations are unused in the game by default, so I've created a [trimmed version here](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.png) with only the stuff that is used by default on most vanilla bros (you can download the xcf of this file [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.xcf)):
 
 
 ![Rambro Labeled Trimmed Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.png)
@@ -117,6 +117,9 @@ Here is a [labeled version of Rambro's gun sprite](https://raw.githubusercontent
 | # | Animation | Description |
 |---|-----------|-------------|
 | 0 | Idle / Firing | First frame is displayed while idle. Frames 2-4 are used while firing. The 4th frame is displayed first when the fire button is pressed, then it animates backwards towards the first frame, until it reaches the idle state again |
-| 1 | | |
+| 1 | Idle / Firing While Hanging | First frame is displayed while idle when hanging (like on a zipline for example). The rest follow the same firing pattern as animation #0 |
+| 2 | Walking / Running | Played while running or walking |
+| 3 | Walking / Running While Ducking | Played while running or walking when ducking |
+| 4 | Unused | These frames aren't used at all and don't seem to be present on most bros other than Rambro |
 
 ![Rambro Labeled Gun Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroGunLabeled.png)
