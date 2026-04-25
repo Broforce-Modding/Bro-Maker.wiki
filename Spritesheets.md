@@ -62,23 +62,23 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 
 * 0 - First frame used for standing still, others are used for ladder climbing
 * 1 - Death animation
-* 2 - Crouch animation
+* 2 - Crouch animation. When `useNewDuckingFrames` is set to true (it is by default), this animation is mostly replaced with the animation at animation #8. The only parts of it that are still used when that variable is set to true are the first frame, which is used when ducking while standing still, and the last 2 frames, which are used briefly when ducking while rising / falling respectively.
 * 3 - Body parts used when blown up / crushed
-* 4 - Old knife climbing frames (unused)
+* 4 - Old knife climbing frames **(unused by default)**. If `useNewKnifeClimbingFrames` is set to false (it defaults to true), this animation will be used.
 * 5 - Highfive, first 3 are the set up for the high five, then it pauses on the 3rd one while waiting for a partner to high five back. Once a high five is received or the button is released, the rest of the animation plays 
 * 6 - Melee while standing on the ground
 * 7 - Normal walking
-* 8 - Walking while in one tile gap
+* 8 - Running / Walking while in one tile gap. This is used if `useNewDuckingFrames` is set to true (it is by default), otherwise animation #2 plays instead.
 * 9 - Rolling frames
 * 10 - Jump with sideways momentum
 * 11 - Jump standing still
 * 12 - Knife climbing on walls
 * 13 - Sprinting on ground
 * 14 - Ziplinig / Hanging from the ceiling
-* 15 - Pushing animation (unused by default, can be enabled with modding)
-* 16 - Sidewards dash and downwards dash (unused)
+* 15 - Pushing animation **(unused by default)**. If `useNewPushingFrames` is set to true (it defaults to false), this animation will be used.
+* 16 - Sidewards dash and downwards dash **(unused by default)**
 * 17 - Special grenade throw / Special for a lot of characters but not all.
-* 18 - New ladder climbing frames (unused by default, can be enabled with modding)
+* 18 - New ladder climbing frames **(unused by default)**. If `useNewLadderClimbingFrames` is set to true (it defaults to false). this animation will be used.
 * 19 - Melee midair
 * 20 - Chimney flip (the move where you go up and over a corner)
 * 21 - Flexing (called gesture in game's code)
