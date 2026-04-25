@@ -34,7 +34,7 @@ Custom Bros have several sprites that are set in different parts of the JSON fil
 | Avatar | `parameters.Avatar` | `"Avatar": "avatar.png"` |
 | Cutscene sprite | `cutscene.spritePath` | See [[Cutscenes]] |
 | Disarmed gun material | `beforeAwake` / `afterAwake` | `"disarmedGunMaterial": "disarmedGun.png"` |
-| Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables|Variables#bro-specific-variables]] |
+| Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables\|Variables#bro-specific-variables]] |
 
 `disarmedGunMaterial` is only used in deathmatch mode. The base game checks if the material is set before using it, so leaving it unset on a bro skips that rendering without visible issues.
 
