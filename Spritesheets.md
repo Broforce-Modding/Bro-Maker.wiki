@@ -1,14 +1,22 @@
 # Spritesheets Which Can be Replaced for a Custom Bro
 
 * The main set of character animations.
-* The weapon spritesheet which gets put on top of the main spritesheet.
+* The gun spritesheet which gets put on top of the main spritesheet.
 * The special icon
 * The avatar, which is shown in the bottom left of the screen
 * The intro cutscene avatar
 
-Most of these are self explanatory. You can find [all of these sheets for Rambro here](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/Example%20Spritesheets).
+You can find [all of these sheets for Rambro here](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/Example%20Spritesheets).
 
 I would recommend using [GIMP](https://www.gimp.org/) for creating your own sheets. It's free and has a lot of useful tools.
+
+# Explanation of Broforce's bro sprites
+
+Broforce animates its bros by combining together the main sprite sheet and gun sprite sheet. The gun sprite sheet is overlaid on top of the main sprite sheet, and each has its own frame rate and frame counter, which determines which frame is displayed and how fast the animations play for each. This allows you to use your weapon and have the animation for it play independently of the animation for your running / ducking / jumping. Because of this, many of the frames on the main sprite sheet leave the gun and arms of the bro out of the animation, because they are intended to be displayed by the gun sprite sheet. There are several exceptions to this however. Some animations, such as the melee animation, special animation, high five animation, and climbing animation to name a few, include the arms and sometimes a knife. When these animations are played in game, the gun sprite is hidden.
+
+For custom bros, generally the rule is that if you want an animation to play, and have the bro be able to freely move around at the same time, you'd need to have that animation be split between the gun sprite and the main sprite. Otherwise if you have it only on main sprite sheet, you wouldn't be able to play your animation and the bro's normal walk / run cycle animations at the same time, because both of those animations are on the same sprite sheet. 
+
+Generally for the special and melee, you would put those on the main sprite sheet and have the bro's movement be restricted so that they aren't able to walk freely while these animations are playing.
 
 # Where to Set Each Sprite
 
@@ -52,17 +60,17 @@ Combining these in a single bro JSON:
 
 # Explanation of Main Spritesheet
 
-The main sheet is the only one which may be a bit confusing, so I included a [labeled version of it](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png) in the [example spritesheets](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/Example%20Spritesheets), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
+The main sheet is the main one which may be a bit confusing, so I included a [labeled version of it](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png) in the [example spritesheets](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/Example%20Spritesheets), as well as a [.xcf](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeled.xcf) file which can be opened using GIMP. 
 
-If you open that file you'll see it is split into two layers with the Outlines layer including all the numbers and outlines. This can be toggled on / off so you can keep it on your main spritesheet file to use as a reference, and simply turn it off when you want to export the actual spritesheet for the game to load. You can also copy and paste the layer onto other character's spritesheets. Some of the numbers may not match up with certain character's spritesheets, but for the most part they should.
+If you open that file you'll see it is split into several layers with the Outlines layer including all the black outline boxes, and the Numbers layer including all the number labels. This can be toggled on / off so you can keep it on your main spritesheet file to use as a reference, and simply turn it off when you want to export the actual spritesheet for the game to load. You can also copy and paste the layer onto other character's spritesheets. Some of the numbers may not match up with certain character's spritesheets, but for the most part they should.
 
 The black lines that separate each frame mark the last pixel that shows up for the frame to the left of them. So the lines on the right and bottom of the first frame will show up on that frame.
 
 Here's what all the numbers indicate, I would recommend viewing the labeled image in GIMP to see everything easier, it's much better suited for closely inspecting pixel art than normal image viewers:
 
-* 0 - First frame used for standing still, others are used for ladder climbing
+* 0 - Idle / Ladder - First frame used for standing still, others are used for ladder climbing
 * 1 - Death animation
-* 2 - Crouch animation. When `useNewDuckingFrames` is set to true (it is by default), this animation is mostly replaced with the animation at animation #8. The only parts of it that are still used when that variable is set to true are the first frame, which is used when ducking while standing still, and the last 2 frames, which are used briefly when ducking while rising / falling respectively.
+* 2 - Crouch animation - When `useNewDuckingFrames` is set to true (it is by default), this animation is mostly replaced with the animation at animation #8. The only parts of it that are still used when that variable is set to true are the first frame, which is used when ducking while standing still, and the last 2 frames, which are used briefly when ducking while rising / falling respectively.
 * 3 - Body parts used when blown up / crushed
 * 4 - Old knife climbing frames **(unused by default)**. If `useNewKnifeClimbingFrames` is set to false (it defaults to true), this animation will be used.
 * 5 - Highfive, first 3 are the set up for the high five, then it pauses on the 3rd one while waiting for a partner to high five back. Once a high five is received or the button is released, the rest of the animation plays 
@@ -91,3 +99,20 @@ Here's what all the numbers indicate, I would recommend viewing the labeled imag
 The animations above and below the flexing animation are all unused gesture animations which aren't present on characters other than Rambro. If you use RocketLib you can bind keys and actually use these animations, but otherwise they are unused.
 
 ![Rambro Labeled Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeled.png)
+
+As you can see from the explanations above, several animations are unused in the game by default, so I've created a trimmed version here with only the stuff that is used by default on most vanilla bros (you can download the xcf of this file [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.xcf)):
+
+
+![Rambro Labeled Trimmed Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroAnimLabeledTrimmed.png)
+
+
+
+# Explanation of Gun Spritesheet
+
+Here is a [labeled version of Rambro's gun sprite](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroGunLabeled.png) and [the xcf version of it](https://github.com/Gorzontrok/Bro-Maker/blob/main/images/Example%20Spritesheets/rambroGunLabeled.xcf).
+
+
+* 0 - Idle / Firing - First frame is displayed while idle. Frames 2-4 are used while firing. The 4th frame is displayed first when the fire button is pressed, then it animates backwards towards the first frame, until it reaches the idle state again
+* 1 - 
+
+![Rambro Labeled Gun Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroGunLabeled.png)
