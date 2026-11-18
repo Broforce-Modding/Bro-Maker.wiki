@@ -359,7 +359,7 @@ CustomHero handles this automatically via the `blockGesturesDuringMelee` flag, w
 
 ### How do I allow jumping during melee?
 
-By default, the game doesn't allow jumping during melee attacks. If you jump while doing a melee attack it'll just be cancelled. If you want to let your bro jump during a melee, you can override `Jump()` and set `jumpingMelee = true` when the jump happens during a melee. This tells the game that the melee should continue in the air rather than being cancelled.
+By default, the game doesn't allow jumping during melee attacks. If you jump while doing a melee attack it'll just be canceled. If you want to let your bro jump during a melee, you can override `Jump()` and set `jumpingMelee = true` when the jump happens during a melee. This tells the game that the melee should continue in the air rather than being canceled.
 
 ```csharp
 protected override void Jump( bool wallJump )

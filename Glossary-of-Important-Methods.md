@@ -663,7 +663,7 @@ The melee system follows this call hierarchy:
 3. While `doingMelee` is true → `AnimateCustomMelee()` is called every frame change, and `RunCustomMeleeMovement()` is called every update
 4. `AnimateCustomMelee()` calls → `AnimateKnifeMelee()` by default, but you'll end up completely overriding this though for your custom melee.
 5. `AnimateKnifeMelee()` calls → `PerformKnifeMeleeAttack()` when it reaches the damage frame (3 by default).
-6. `AnimateKnifeMelee()` calls → `CancelMelee()` when melee reaches final frame, or if cancelled early.
+6. `AnimateKnifeMelee()` calls → `CancelMelee()` when melee reaches final frame, or if canceled early.
 7. `CancelMelee()` resets melee variables and sets `doingMelee` to false.
 
 **Setting up custom melee:** Set `useCustomMelee = true` in your `Awake()` or before `base.Start()`. CustomHero will automatically set `meleeType` and `currentMeleeType` to `MeleeType.Custom` in `Start()`, which causes the base game to call `StartCustomMelee()` instead of the default melee.
@@ -823,7 +823,7 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 // From Brostbuster
 protected override void CancelMelee()
 {
-    // Stop portal sound if melee was cancelled before slimer spawned
+    // Stop portal sound if melee was canceled before slimer spawned
     if ( this.slimerPortalSource != null && !this.alreadySpawnedSlimer && this.usingSlimerMelee )
     {
         this.slimerPortalSource.Stop();
@@ -1013,7 +1013,7 @@ protected override void ChangeFrame()
 
 **Built-in melee blocking:** CustomHero automatically blocks gestures during melee when `blockGesturesDuringMelee` is true (the default).
 
-**You can override this** if you need additional gesture handling beyond melee blocking, such as cancelling other states when a gesture starts.
+**You can override this** if you need additional gesture handling beyond melee blocking, such as canceling other states when a gesture starts.
 
 **Parameters:**
 - `gestureElement` - The gesture being performed
