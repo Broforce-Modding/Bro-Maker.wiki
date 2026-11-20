@@ -28,7 +28,7 @@ This page provides an overview of commonly overridden methods when creating cust
 
 **You can override this** to initialize any variables / custom projectiles your bro uses, but generally I prefer to keep most of my initialization in the Start() method.
 
-**Note that your bro's sprite / gunsprite / avatar materials won't be loaded by BroMaker yet when `Awake()` is called. If you want to store those, in case you wanted to swap to different materials, then you'll want to place that in `Start()` instead.**
+**Note that BroMaker sets your bro's sprite / gunsprite materials inside `base.Awake()`. If you want to store those, in case you wanted to swap to different materials, then you'll want to place that after your `base.Awake()` call, or in `Start()`.**
 
 <br>
 
