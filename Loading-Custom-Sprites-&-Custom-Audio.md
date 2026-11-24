@@ -1,6 +1,6 @@
 # Loading Custom Sprites & Custom Audio
 
-To replace the sprites for your bro's Main Sprite, Gun Sprite, Special Icon Sprite, Avatar Sprite, or Cutscene Sprite, use the parameters section in your JSON file (see [[Parameters]]). These parameters handle sprite loading automatically:
+To replace the sprites for your bro's Main Sprite, Gun Sprite, Special Icon Sprite, or Avatar Sprite, use the parameters section in your JSON file (see [[Parameters]]). These parameters handle sprite loading automatically:
 - `Sprite` - Main character sprite
 - `GunSprite` - Gun sprite  
 - `SpecialIcons` - Special icon sprite sheet
@@ -42,7 +42,7 @@ Alternatively, you can switch to a shader that handles transparency correctly. `
 ```csharp
 var mat = ResourcesController.CreateMaterial(
     Path.Combine(yourBroFolder, "YourSprite.png"),
-    ResourcesController.Unlit_DepthCutoutImage
+    Shader.Find("Unlit/Depth Cutout With Image")
 );
 ```
 

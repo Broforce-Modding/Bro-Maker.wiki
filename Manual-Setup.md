@@ -104,7 +104,7 @@ Then you should create a [[bro JSON file|Creating-a-Bro-Via-a-JSON-File]] such a
 ```
 This JSON file can also be named anything, but it needs to have the .json extension, and you need to update the `CustomBros` variable in your mod file to point to it, which is explained below.
 
-Note that you'll need all the .png files that are specified above. If you haven't drawn these yet, then you could use [these placeholders](https://github.com/alexneargarder/Broforce-Templates/tree/master/Scripts/Bro%20Template), or you can just delete the lines that are setting them.
+Note that you'll need all the .png files that are specified above. If you haven't drawn these yet, then you could use [these placeholders](https://github.com/alexneargarder/Broforce-Templates/tree/master/Bro%20Template/Bro%20Template/_ModContent), or you can just delete the lines that are setting them.
 
 You also need a [[mod file|Creating-a-Mod-File]] to load your assembly, which should look like this:
 ```json

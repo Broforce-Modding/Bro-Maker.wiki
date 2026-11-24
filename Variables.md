@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's JSON file. They are shown with their default values.  
 Some variables don't have an impact, because they are for enemies.
 
@@ -32,7 +34,7 @@ Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `Sp
   "useDuckingFrames": true,
   "useNewDuckingFrames": false,
   // Boost
-  "highFiveBoostTime": 3.7,
+  "highFiveBoostTime": 0.0, // Time left on a high five boost, which sets it to 3.7.
   "highFiveBoostM": 1.4,
   // Cheat
   "immuneToOutOfBounds": false,
@@ -55,11 +57,11 @@ Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `Sp
   "quicksandChokeCounter": 2.0,
   // Sound
   "bypassNewVoicesOnThisBro": false,
-  "pitchShiftAmount": 1.0,
+  "pitchShiftAmount": 0.0,
   // Specials
   "specialGrenade": "GRENADENAME_SEEBELOW",
   "originalSpecialAmmo": 3,
-  "turnAroundWhileUsingSpecials": true,
+  "turnAroundWhhileUsingSpecials": true,
   "specialAttackYIBoost": 0.0,
   "specialAttackXIBoost": 0.0,
   // Weapon
@@ -74,7 +76,7 @@ Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `Sp
   "canLedgeGrapple": false,
   "canUnFreeze": false,
   "canBeStrungUp": false,
-  "maxHealth": 1,
+  "maxHealth": 1, // Forced to 1 while "Max health always at 1" is on in the BroMaker menu's Settings tab, which it is by default.
   "canCeilingHang": true,
   "hangGraceTime": 0.3,
   "cancelMeleeOnChangeDirection": false,

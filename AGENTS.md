@@ -33,6 +33,7 @@ The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served 
 - Recommend an approach where one suits the reader better, with its trade-offs. Keep "I" for the author's own recommendations, experience and work. FAQ questions are in the reader's voice ("How do I...?").
 - Write a caveat as a plain sentence, not a bold imperative.
 - Describe current behavior only: no previous versions, old behavior or migration notes ("previously", "no longer", "as of version X", "this replaces").
+- A page that documents a version of a mod or library that isn't released yet opens with one notice line, followed by a blank line: `> This page describes <name> <version>, which isn't released yet.`, or `> Parts of this page describe <name> <version>, which isn't released yet.` on a page mostly about the game or tools. With two versions it's `> This page describes <name> <version> and <version>, which aren't released yet.` Remove the line in the change that goes out with that release.
 - Cite only public sources, never private notes, benchmarks or tracking. State a number as a fact or leave it out.
 - No superlatives ("easiest", "best", "fastest") without a comparison behind them, and no completeness words ("complete", "every", "all", "full list") unless the page is the exhaustive source.
 - Files, folders, tools and builds don't act: not "lives", "sits", "hooks into", "wires up", "bakes in", "spins up", "hands off". Use "is located at", "is installed in", "configures", "creates", "includes", "copies", "runs".

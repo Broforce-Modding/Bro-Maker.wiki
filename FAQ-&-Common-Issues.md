@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Table of Contents
 
 ## Sections
@@ -203,7 +205,7 @@ The default shader BroMaker uses (`Unlit/Depth Cutout With ColouredImage`) doesn
 ```csharp
 var mat = ResourcesController.CreateMaterial(
     Path.Combine(yourBroFolder, "YourSprite.png"),
-    ResourcesController.Unlit_DepthCutoutImage
+    Shader.Find("Unlit/Depth Cutout With Image")
 );
 ```
 
@@ -476,7 +478,7 @@ protected override void Start()
     useCustomMelee = true;
     base.Start();
 
-    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+    this.drunkSprite = ResourcesController.GetMaterial( DirectoryPath, "drunkSprite.png" );
     RegisterTintMaterial( this.drunkSprite );
 }
 ```

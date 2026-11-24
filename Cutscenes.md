@@ -5,14 +5,15 @@
 | heading                   | String  | Usually contains the character's name                                                                 | ???               |
 | subtitle1                 | String  | Contains the text below the character's name                                                          | Joins the Battle! |
 | headingScale              | float   | Determines how large the heading will be.                                                             | 0.15              |
-| subtitleScale             | float   | If true add the missing jetpack sprite if a bro uses it.                                              | 0.10              |
+| subtitleScale             | float   | Determines how large the subtitle will be.                                                            | 0.10              |
 | playCutsceneOnFirstSpawn  | bool    | Determines whether the cutscene will automatically play the first time you spawn as this character.   | false             |
 | spritePath                | String  | Path to the image file that is displayed in the cutscene.                                             | Empty             |
 | spriteSize                | Vector2 | Controls the scaling of the sprite.                                                                   | 0                 |
 | spriteRect                | Rect    | Defines the region of the sprite image to display. See [Positioning Sprites](#positioning-sprites) below. | 0                 |
 | spriteOffset              | Vector2 | Offsets the sprite position in the cutscene. See [Positioning Sprites](#positioning-sprites) below.   | 0                 |
 | spriteMenuOffset          | Vector2 | Offsets the sprite position when displayed in the custom bro detail menu.                             | 0                 |
-| spriteAnimRateFramesWidth | Vector3 |                                                                                                       | 0                 |
+| isAnimated                | bool    | Plays the sprite as an animation, using `spriteAnimRateFramesWidth`.                                  | false             |
+| spriteAnimRateFramesWidth | Vector3 | Seconds per frame, frame count and frame width of the animated sprite, set as `FrameRate`, `TotalFrames` and `FrameWidth`. | 0                 |
 | barkPath                  | String  | Path to the sound clip that is played to announce the character. Needs to be in .wav format.          | Empty             |
 | fanfarePath               | String  | Path to the music that is played when announcing the character. Needs to be in .wav format.           | Empty             |
 | anim                      | String  | Controls how the sprite and text move during the cutscene. The default should be fine for most cases. | Empty             |

@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Spritesheets Which Can be Replaced for a Custom Bro
 
 * The main set of character animations.

@@ -35,8 +35,8 @@ By default the CustomProjectile class will assume the sprite for your projectile
 ```csharp
     protected override void Awake()
 	{
-		this.spriteFolder = "folderwithmysprites"
-		this.spriteFileName = "mysprite.png";
+		this.SpriteFolder = "folderwithmysprites";
+		this.SpriteFileName = "mysprite.png";
 
 		base.Awake();
 	}
@@ -48,22 +48,22 @@ CustomProjectile will also automatically set the width, height, and pixel dimens
     protected override void Awake()
 	{
 		// Assuming your sprite has multiple 16 pixel by 16 pixel frames
-		this.spriteHeight = 16;
-		this.spriteWidth = 16;
-		this.spriteLowerLeftPixel = new Vector2( 0, 16 );
-		this.spritePixelDimensions = new Vector2( 16, 16 );
+		this.SpriteHeight = 16;
+		this.SpriteWidth = 16;
+		this.SpriteLowerLeftPixel = new Vector2( 0, 16 );
+		this.SpritePixelDimensions = new Vector2( 16, 16 );
 
 		base.Awake();
 	}
 ```
 
-`spriteHeight` and `spriteWidth` can also be set to any value to change the size of your projectile as it appears in-game. They don't have to match the actual width and height of your projectile's sprite file.
+`SpriteHeight` and `SpriteWidth` can also be set to any value to change the size of your projectile as it appears in-game. They don't have to match the actual width and height of your projectile's sprite file.
 
 ```csharp
     protected override void Awake()
 	{
-		this.spriteHeight = 20;
-		this.spriteWidth = 40;
+		this.SpriteHeight = 20;
+		this.SpriteWidth = 40;
 
 		base.Awake();
 	}

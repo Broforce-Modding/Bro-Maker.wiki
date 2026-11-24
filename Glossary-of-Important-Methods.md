@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Glossary of Important Methods
 
 This page provides an overview of commonly overridden methods when creating custom bros, organized by functionality.
@@ -55,13 +57,13 @@ protected override void Start()
 
     // Load sprites
     this.normalSprite = base.GetComponent<Renderer>().material;
-    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+    this.drunkSprite = ResourcesController.GetMaterial( DirectoryPath, "drunkSprite.png" );
 
     // Setup melee gunsprite
     gunSpriteMelee = new GameObject( "GunSpriteMelee", new Type[] { typeof( MeshFilter ), typeof( MeshRenderer ), typeof( SpriteSM ) } ).GetComponent<MeshRenderer>();
     gunSpriteMelee.transform.parent = this.transform;
     gunSpriteMelee.gameObject.SetActive( false );
-    gunSpriteMelee.material = ResourcesController.GetMaterial( directoryPath, "gunSpriteMelee.png" );
+    gunSpriteMelee.material = ResourcesController.GetMaterial( DirectoryPath, "gunSpriteMelee.png" );
     gunSpriteMeleeSprite = gunSpriteMelee.gameObject.GetComponent<SpriteSM>();
     gunSpriteMeleeSprite.RecalcTexture();
     gunSpriteMeleeSprite.SetTextureDefaults();
@@ -79,7 +81,7 @@ protected override void Start()
     this.originalGunSprite = this.gunSprite;
 
     // Load melee sprite for grabbing and throwing animations
-    this.meleeSpriteGrabThrowing = ResourcesController.GetMaterial( directoryPath, "meleeSpriteGrabThrowing.png" );
+    this.meleeSpriteGrabThrowing = ResourcesController.GetMaterial( DirectoryPath, "meleeSpriteGrabThrowing.png" );
 
     // Setup throwables
     tireProjectile = CustomGrenade.CreatePrefab<TireProjectile>();
@@ -211,7 +213,7 @@ If you have `this.SoundHolderVoiceType` set, it will be used for your `soundHold
 public override void AfterPrefabSetup()
 {
     // Load Audio
-    string soundPath = Path.Combine( directoryPath, "sounds" );
+    string soundPath = Path.Combine( DirectoryPath, "sounds" );
     this.crossbowSounds = new AudioClip[4];
     this.crossbowSounds[0] = ResourcesController.GetAudioClip( soundPath, "crossbowShot1.wav" );
     this.crossbowSounds[1] = ResourcesController.GetAudioClip( soundPath, "crossbowShot2.wav" );
@@ -222,7 +224,7 @@ public override void AfterPrefabSetup()
 
 **Important Notes:**
 
-The `PrefabSetup()` method stores the path to your bro's directory in the `this.directoryPath` variable, so you can use it for loading assets.
+The `PrefabSetup()` method stores the path to your bro's directory in the `this.DirectoryPath` variable, so you can use it for loading assets.
 
 Any assets that you load here need to be assigned to public variables, otherwise Unity will ignore them when instantiating GameObjects using the prefab, which means they'll be null when your bro actually spawns. Another option to get around this is to use the [`SerializeField`](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/SerializeField.html) attribute.
 
@@ -281,7 +283,7 @@ If you'd like to have the options in this menu saved between game sessions, you 
 
 `GetVariant()` is called to determine which variant of your bro will spawn, if you have more than one variant.
 
-**Built-in deduplication:** If you want to prevent multiplayer instances from getting the same variant, set `deduplicateVariants = true` in your `Awake()`. CustomHero will automatically track active instances and select a variant not already in use.
+**Built-in deduplication:** If you want to prevent multiplayer instances from getting the same variant, set `deduplicateVariants = true` in your `Awake()` before `base.Awake()`. CustomHero will automatically track active instances and select a variant not already in use.
 
 **You can override this** if you need more control over which variants are available. Call `GetUniqueVariant(allowedVariants)` with a filtered list to combine deduplication with custom filtering:
 
@@ -330,7 +332,7 @@ Additionally:
 
 #### [`protected virtual void RunFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-runfiring)
 
-`RunFiring()` is called every update while the fire button is held. It increments `fireCounter` by `this.t`, which is the amount of time that has passed between the last update and the current one, and calls `UseFire()` when `fireCounter >= fireRate`.
+`RunFiring()` is called every update, whether or not the fire button is held. While it's held, it increments `fireCounter` by `this.t`, which is the amount of time that has passed between the last update and the current one, and calls `UseFire()` when `fireCounter >= fireRate`.
 
 **You can override this** to have your own custom logic for the firing timing, or if you wanted to have a continuous fire effect.
 
@@ -639,7 +641,7 @@ because `SetGunSprite()` has the additional handling for checking if you're on a
 
 <br>
 
-#### [`public override void ActivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-activategun) / [`DeactivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-deactivategun)
+#### [`protected override void ActivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-activategun) / [`DeactivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-deactivategun)
 
 `ActivateGun()` and `DeactivateGun()` control whether the gun sprite is currently visible. Usually you won't need to override these, you can just call them as needed to show / hide the gun sprite, but you may want to override them if you want to ensure the gun sprite isn't activated / deactived during any new animations you've created.
 
@@ -1036,7 +1038,7 @@ public override void SetGestureAnimation( GestureElement.Gestures gesture )
 
 ## Lifecycle and State
 
-CustomHero provides several flags that manage common bro patterns automatically. Set these in your `Awake()` or before `base.Start()`.
+CustomHero provides several flags that manage common bro patterns automatically. Set these in your `Awake()` or before `base.Start()`. Set `deduplicateVariants` before `base.Awake()`.
 
 | Flag | Type | Default | Purpose |
 |------|------|---------|---------|
@@ -1125,7 +1127,7 @@ protected override void Start()
     base.Start();
 
     this.normalSprite = base.GetComponent<Renderer>().material;
-    this.drunkSprite = ResourcesController.GetMaterial( directoryPath, "drunkSprite.png" );
+    this.drunkSprite = ResourcesController.GetMaterial( DirectoryPath, "drunkSprite.png" );
 
     RegisterTintMaterial( this.normalSprite );
     RegisterTintMaterial( this.drunkSprite );

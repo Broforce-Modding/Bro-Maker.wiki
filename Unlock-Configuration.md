@@ -30,7 +30,7 @@ If you have multiple custom bros installed with rescue-based unlocks, the BroMak
 
 ## UnlockLevel
 
-The bro unlocks when the player completes a specific custom campaign. The campaign file needs to be a `.bfc` file placed in your bro's mod directory.
+The bro unlocks when the player completes a specific custom campaign. The campaign file needs to be a `.bfc` file placed in your bro's mod directory. The campaign needs a "BroMaker - Play Custom Bro Cutscene" trigger that has your bro checked in its list of bros.
 
 ```json
 "unlockConfig": {
