@@ -51,15 +51,7 @@ public static bool doubleTapSwitch = true;
 <br>
 
 ### How do I get Visual Studio IntelliSense to show the description of members?
-Visual Studio has the ability to show descriptions of methods when you're hovering over them or typing them out and looking at them in autocomplete:
-
-![image](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-intellisense-tooltip.png)
-
-In order for these to show up, you'll need to make sure that you have the .xml files for whichever assembly contains the given member. So for methods provided by BroMaker, you'll need the BroMakerLib.xml file, which you can find [here](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml).
-
-You'll want to download that file and place it next to your BroMakerLib.dll. You need to make sure that it's the same .dll that you [[added to your solution's references|Manual Setup#adding-required-references]] though, as you may have some of these .dlls in multiple locations.
-
-I'd recommend making sure you have all of the following .xml files [from here](https://github.com/alexneargarder/BroforceMods/tree/master/libs), as well as [BroMakerLib.xml](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib.UnityMod/_Mod/BroMakerLib.xml), and [RocketLib.xml](https://github.com/Gorzontrok/Mods-Broforce/blob/main/RocketLib/src/RocketLibUMM/_Mod/RocketLib.xml)
+You'll need the [.xml files](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#intellisense-descriptions) for whichever assembly contains the member.
 
 <br>
 
@@ -82,68 +74,19 @@ if ( this.isOnHelicopter )
 
 ### How do I get a prefab by its resource name?
 
-You can use `InstantiationController.GetPrefabFromResourceName()` to get a reference to any prefab in the game by its resource name. This is useful for getting references to effects, theme holders, or other game objects.
-
-```csharp
-// Get a theme holder
-ThemeHolder theme = InstantiationController.GetPrefabFromResourceName( "themeholders:Themeholder Jungle" ).GetComponent<ThemeHolder>();
-```
-
-For theme holders specifically, you can also access them directly through `Map.Instance`:
-```csharp
-ThemeHolder jungleTheme = Map.Instance.jungleThemeReference;
-```
+You can use [`InstantiationController.GetPrefabFromResourceName()`](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure#getting-a-prefab-by-its-resource-name) to get a reference to any prefab in the game by its resource name.
 
 <br>
 
 ### How do I call a private method?
 
-If you need to call a private method on a base game class, you can use reflection:
-```csharp
-typeof(TestVanDammeAnim).GetMethod( "Gib", BindingFlags.NonPublic | BindingFlags.Instance ).Invoke( targetObject, new object[] { DamageType.InstaGib, 0f, 0f } );
-```
-
-You'll need to add `using System.Reflection;` at the top of your file.
-
-The same approach works for accessing private fields:
-```csharp
-typeof(TestVanDammeAnim).GetField( "fieldName", BindingFlags.NonPublic | BindingFlags.Instance ).GetValue( targetObject );
-```
-
-If you're doing this frequently, it's a good idea to cache the `MethodInfo` or `FieldInfo` in a static variable so you're not doing the reflection lookup every time.
+Harmony [lets you call private methods](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#accessing-private-fields-and-methods).
 
 <br>
 
 ### How do I add a custom keybinding?
 
-[RocketLib](https://github.com/Gorzontrok/RocketLib)'s `AllModKeyBindings` and `KeyBindingForPlayers` let you register a per-player keybinding that users can rebind from your bro's UIOptions panel. Add a reference to `RocketLib.dll` in your project if you don't have one already; see [[Using the broforce-tools Script|Using-the-broforce‐tools-Script]] for how the build system handles the path.
-
-Declare the binding as a static field, using your bro's name and a label for the key:
-
-```csharp
-// From Furibrosa
-public static KeyBindingForPlayers switchWeaponKey = AllModKeyBindings.LoadKeyBinding( "Furibrosa", "Switch Weapon" );
-```
-
-Check it per-player in `Update()` or wherever you need to respond to input:
-
-```csharp
-if ( switchWeaponKey.IsDown( playerNum ) )
-{
-    StartSwitchingWeapon();
-}
-```
-
-Use `PressedDown( playerNum )` for single-trigger actions and `IsDown( playerNum )` for held actions. Both return `false` for invalid player numbers, so you don't need to bounds-check `playerNum` first.
-
-Expose the binding in your [[UIOptions()|Glossary-of-Important-Methods#public-override-void-uioptions]] override so users can remap it:
-
-```csharp
-public override void UIOptions()
-{
-    switchWeaponKey.OnGUI( out _, ( GUI.tooltip == string.Empty ) );
-}
-```
+Use a [RocketLib keybinding](https://github.com/alexneargarder/BroforceMods/wiki/RocketLib-Keybindings#keybindings-for-a-custom-bro), which players can rebind from your bro's UIOptions panel.
 
 <br>
 

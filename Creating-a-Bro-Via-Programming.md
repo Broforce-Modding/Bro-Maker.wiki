@@ -5,12 +5,12 @@ Creating a bro via programming is a much more powerful method than only using js
 If you don't have any experience with programming, I would probably advise against creating a custom bro via programming though, as it'd be a fairly difficult project for a beginner to take on. A better idea would be to [[use json|creating-a-bro-via-a-json-file]]. Or if you would like to learn programming, then you could try and create a more basic mod, in which case you might want to read [this wiki](https://github.com/alexneargarder/BroforceMods/wiki) instead, or you could just work through an introductory C# tutorial.
 
 ## Table of Contents
-- [[Setting up a Development Environment]]
+- [Setting up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
 - [[Creating a New Custom Bro]]
-  - [[Using the broforce-tools script|Using-the-broforce‐tools-Script]]
+  - [Using the broforce-tools script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#custom-bro-projects)
   - [[Manual Setup]]
-- [[Finding the Mods Folder]]
-- [[Viewing Broforce's Code]]
+- [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
+- [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
 - [[Overriding Methods to Add New Functionality]]
 - [[Glossary of Important Methods]]
 - [[Loading Custom Sprites & Custom Audio]]

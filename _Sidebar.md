@@ -8,15 +8,19 @@
   * ### [[Vanilla Bro Presets]]
   * ### [[Unlock Configuration]]
 * ### [[Creating a Bro Via Programming]]
-  * ### [[Setting up a Development Environment]]
   * ### [[Creating a New Custom Bro]]
-    * ### [[Using the broforce-tools script|Using-the-broforce‐tools-Script]]
     * ### [[Manual Setup]]
-  * ### [[Finding the Mods Folder]]
   * ### [[Overriding Methods to Add New Functionality]]
   * ### [[Glossary of Important Methods]]
-  * ### [[Viewing Broforce's Code]]
   * ### [[Loading Custom Sprites & Custom Audio]]
   * ### [[Creating Custom Projectiles]]
-  * ### [[Debugging]]
-  * ### [[FAQ & Common Issues]]
+* ### [[Debugging]]
+* ### [[FAQ & Common Issues]]
+* ### General modding (BroforceMods wiki)
+  * ### [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
+  * ### [The `bt` command](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
+  * ### [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System)
+  * ### [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
+  * ### [Decompiling and Searching the Game's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
+  * ### [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs)
+  * ### [Releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore)

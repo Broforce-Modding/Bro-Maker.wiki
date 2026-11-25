@@ -18,3 +18,13 @@ If you choose to [[create a bro via only JSON|Creating a Bro Via a JSON File]], 
 If you choose to [[create a bro via programming|Creating a Bro Via Programming]], anything is possible. **This is the method I would recommend as long as you have some programming experience.**
 
 Both methods still require a [[mod file|Creating a Mod File]] to function.
+
+# Making Your Bro
+
+1. Set up your tools. A JSON bro needs the requirements above. For a C# bro, [set up a development environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment).
+2. For a C# bro, create its project as [[Creating a New Custom Bro]] describes.
+3. Make the bro [[via a JSON file|Creating a Bro Via a JSON File]] or [[via programming|Creating a Bro Via Programming]].
+4. Test and debug it with [[BroMaker's logger and in-game options|Debugging]], the [game's logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) and [Runtime Unity Editor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor).
+5. [Release it on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore).
+
+Answers to common questions are on [[FAQ & Common Issues]].
