@@ -16,7 +16,7 @@
   * ### [[Creating Custom Projectiles]]
 * ### [[Debugging]]
 * ### [[FAQ & Common Issues]]
-* ### General modding (BroforceMods wiki)
+* ### [General modding (BroforceMods wiki)](https://github.com/alexneargarder/BroforceMods/wiki)
   * ### [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
   * ### [The `bt` command](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
   * ### [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System)
