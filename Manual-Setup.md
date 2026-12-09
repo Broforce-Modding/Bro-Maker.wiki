@@ -9,7 +9,7 @@ Choose the Class Library (.NET Framework) template. **Make sure you don't choose
 # Adding Required References
 Next you'll need to [add the required references](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce#adding-required-references) needed to compile the bro.
 
-Finally, you'll need to add `BroMakerLib.dll`, which is in the [Mods\BroMaker-BroMaker\BroMakerLib\ folder of your r2modman profile](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder#whats-inside).
+Finally, you'll need to add `BroMakerLib.dll`, which is in the [UMM\Mods\BroMaker-BroMaker\BroMakerLib\ folder of your r2modman profile](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder#whats-inside).
 
 ## Setting up your Bro's Class
 
@@ -33,7 +33,7 @@ You should add that code to your class and build the solution.
 
 ## Setting up your JSON Files
 
-Next you'll want to create a folder in [BroMaker_Storage](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder#whats-inside) for your bro, which can be named whatever you want, but it should probably match your bro's name.
+Next you'll want to create a folder in the [UMM\BroMaker_Storage\ folder of your r2modman profile](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder#whats-inside) for your bro, which can be named whatever you want, but it should probably match your bro's name.
 
 Then you should create a [[bro JSON file|Creating-a-Bro-Via-a-JSON-File]] such as this. See that page for a breakdown of each key.
 ```json
@@ -96,9 +96,9 @@ Make sure this file has the .mod.json file extension.
 
 <br>
 
-After you've created these files, you can copy your bro's compiled `.dll`, which should be at `Your Repo\Your Bro's Name\Your Bro's Name\bin\Debug\Your Bro's Name.dll`, to the folder you created in `BroMaker_Storage`.
+After you've created these files, you can copy your bro's compiled `.dll`, which should be at `Your Repo\Your Bro's Name\Your Bro's Name\bin\Debug\Your Bro's Name.dll`, to the folder you created in the `UMM\BroMaker_Storage\` folder of your r2modman profile.
 
-If you'd rather not copy the `.dll` by hand on every build, [Using the broforce-tools Script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#custom-bro-projects) covers the build system that automates this step.
+If you'd rather not copy the `.dll` by hand on every build, a project that [`bt create`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#custom-bro-projects) makes uses the [build system](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System), which installs the bro into `BroMaker_Storage` every time you build it.
 
 Then you should be able to start up the game and see your bro in the BroMaker menu. If you start a level, you can then switch to your bro by clicking on them and pressing "Switch to Bro". 
 
