@@ -1,6 +1,6 @@
 # Bro-Maker wiki
 
-The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served at `https://github.com/Gorzontrok/Bro-Maker/wiki/<Page-Name>`.
+The GitHub wiki of [Bro-Maker](https://github.com/Broforce-Modding/Bro-Maker), served at `https://github.com/Broforce-Modding/Bro-Maker/wiki/<Page-Name>`.
 
 ## Scope
 
@@ -19,7 +19,7 @@ The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served 
 - `[[ ]]` reaches only this wiki. Link anything else, BroforceMods wiki pages included, with a markdown link to its full URL.
 - Put a link on its natural anchor in the sentence, not in a trailing `See [[X]]` sentence, unless that anchor would mislead (a file name that reads as a link to the file) or several links would make the sentence unreadable.
 - Link a repo or library at its first prose mention in each top-level section (the page's highest heading level), or once on a page without headings (a path is no mention): its Thunderstore package where the reader installs it, its GitHub repo where the text is about its code.
-- Put a new image in Bro-Maker's [`images/wiki/`](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/wiki) on `main` first: the page shows a broken image until it's there. Name it in lowercase with `-` between words, starting with the program it shows. Embed it by raw URL with alt text saying what it shows: `![alt text](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/<file>)`.
+- Put a new image in Bro-Maker's [`images/wiki/`](https://github.com/Broforce-Modding/Bro-Maker/tree/main/images/wiki) on `main` first: the page shows a broken image until it's there. Name it in lowercase with `-` between words, starting with the program it shows. Embed it by raw URL with alt text saying what it shows: `![alt text](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/<file>)`.
 
 ## Navigation
 
@@ -53,9 +53,9 @@ The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served 
 ## Checking claims
 
 Check each claim before it goes on a page, against the source that settles its kind:
-- What BroMaker does (JSON keys, fields and defaults, mod files, loading, `CustomHero` members): BroMakerLib's source on [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) `main`. An ability page's fields belong to the class whose `[SpecialPreset]`, `[MeleePreset]` or `[PassivePreset]` name is the page's preset.
+- What BroMaker does (JSON keys, fields and defaults, mod files, loading, `CustomHero` members): BroMakerLib's source on [Bro-Maker](https://github.com/Broforce-Modding/Bro-Maker) `main`. An ability page's fields belong to the class whose `[SpecialPreset]`, `[MeleePreset]` or `[PassivePreset]` name is the page's preset.
 - What a reader installs, and its version: the [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/) package on Thunderstore.
-- Vanilla bros' fields, their defaults and what the game's methods do: the game's code, decompiled from `Assembly-CSharp.dll`. The [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki) is generated and can be wrong: use it to find a class or member, then confirm in the decompiled code.
+- Vanilla bros' fields, their defaults and what the game's methods do: the game's code, decompiled from `Assembly-CSharp.dll`. The [Broforce-Docs wiki](https://github.com/Broforce-Modding/Broforce-Docs/wiki) is generated and can be wrong: use it to find a class or member, then confirm in the decompiled code.
 - How a bro behaves in play (animation, timing, hit ranges, sounds): a run in the game.
 - A C# snippet: compile it, wrapped in the smallest class or method that holds it, in a .NET Framework 3.5 project referencing BroforceMods' `libs/`, BroMakerLib and RocketLib.
 - Open every link, and match every `#anchor` to a heading on its target page.

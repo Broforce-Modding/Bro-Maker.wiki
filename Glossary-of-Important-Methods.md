@@ -24,7 +24,7 @@ This page provides an overview of commonly overridden methods when creating cust
 
 ### Unity Methods
 
-#### [`protected override void Awake()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-awake)
+#### [`protected override void Awake()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-awake)
 
 `Awake()` is called once when the Bro is created, before `Start()`.
 
@@ -34,7 +34,7 @@ This page provides an overview of commonly overridden methods when creating cust
 
 <br>
 
-#### [`protected override void Start()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-start)
+#### [`protected override void Start()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#unity-lifecycle--setup-methods-start)
 
 `Start()` is called once when the Bro is created, after `Awake()`.
 
@@ -99,7 +99,7 @@ protected override void Start()
 
 <br>
 
-#### [`protected override void Update()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-update)
+#### [`protected override void Update()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-update)
 
 `Update()` runs every frame during gameplay.
 
@@ -136,7 +136,7 @@ if ( this.drunk )
 
 <br>
 
-#### [`protected override void OnDestroy()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-ondestroy)
+#### [`protected override void OnDestroy()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#unity-lifecycle--setup-methods-ondestroy)
 
 `OnDestroy()` is called when your bro's GameObject is being destroyed.
 
@@ -322,7 +322,7 @@ Additionally:
 
 <br>
 
-#### [`protected override void StartFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
+#### [`protected override void StartFiring()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-startfiring)
 
 `StartFiring()` is called once when the fire button is first pressed. It sets `fireCounter` to `fireRate` if `fireRate` < 0.3f, otherwise sets it to 0. This basically means that if the fireRate is fairly quick, you'll instantly fire as soon as you press fire, but if it's longer then it'll have to charge up before you get your first shot.
 
@@ -330,7 +330,7 @@ Additionally:
 
 <br>
 
-#### [`protected virtual void RunFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-runfiring)
+#### [`protected virtual void RunFiring()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-runfiring)
 
 `RunFiring()` is called every update, whether or not the fire button is held. While it's held, it increments `fireCounter` by `this.t`, which is the amount of time that has passed between the last update and the current one, and calls `UseFire()` when `fireCounter >= fireRate`.
 
@@ -338,7 +338,7 @@ Additionally:
 
 <br>
 
-#### [`protected virtual void StopFiring()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-stopfiring)
+#### [`protected virtual void StopFiring()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-stopfiring)
 
 `StopFiring()` is called when the fire button is released.
 
@@ -346,13 +346,13 @@ Additionally:
 
 <br>
 
-#### [`protected virtual void ReleaseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-releasefire)
+#### [`protected virtual void ReleaseFire()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-releasefire)
 
 `ReleaseFire()` is called when the fire button is released. The only difference between this and `StopFiring()` is that `StopFiring()` is not called if your bro is dead, frozen, or impaled, whereas `ReleaseFire()` doesn't have these checks.
 
 <br>
 
-#### [`protected virtual void UseFire()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-usefire)
+#### [`protected virtual void UseFire()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-usefire)
 
 `UseFire()` is called to perform an attack. It cancels any active melee, calls `FireWeapon()` to actually spawn the projectile or deal damage, and calls `PlayAttackSound()`. 
 
@@ -457,7 +457,7 @@ Some of the things that you could change in this method could also be done in `F
 
 <br>
 
-#### [`protected virtual void FireWeapon(float x, float y, float xSpeed, float ySpeed)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-fireweapon)
+#### [`protected virtual void FireWeapon(float x, float y, float xSpeed, float ySpeed)`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-fireweapon)
 
 `FireWeapon()` is called to create the projectile for your bro's primary attack. It sets `gunFrame` to the correct frame on your spritesheet for your gun's firing animation, creates a muzzle flash effect, and spawns the projectile.
 
@@ -538,7 +538,7 @@ protected override void FireWeapon( float x, float y, float xSpeed, float ySpeed
 
 ### Gun Animation and Positioning
 
-#### [`protected virtual void RunGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-rungun)
+#### [`protected virtual void RunGun()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-rungun)
 
 `RunGun()` is called every update to handle gun sprite animations. It decrements `gunFrame` over time when > 0, calling `SetGunSprite()` to update the sprite.
 
@@ -625,7 +625,7 @@ protected override void RunGun()
 
 <br>
 
-#### [`protected virtual void SetGunSprite(int spriteFrame, int spriteRow)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-setgunsprite)
+#### [`protected virtual void SetGunSprite(int spriteFrame, int spriteRow)`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-setgunsprite)
 
 `SetGunSprite()` updates the current frame of the gun sprite. While the bro hangs, it offsets the frame by `gunSpriteHangingFrame` to reach the one-handed animations on your gun sprite instead. The [[gun spritesheet explanation|Spritesheets#explanation-of-gun-spritesheet]] covers when the offset applies and where `gunSpriteHangingFrame` starts.
 
@@ -641,13 +641,13 @@ because `SetGunSprite()` also applies the hanging offset.
 
 <br>
 
-#### [`protected override void ActivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-activategun) / [`DeactivateGun()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-deactivategun)
+#### [`protected override void ActivateGun()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-activategun) / [`DeactivateGun()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-deactivategun)
 
 `ActivateGun()` and `DeactivateGun()` control whether the gun sprite is currently visible. Usually you won't need to override these, you can just call them as needed to show / hide the gun sprite, but you may want to override them if you want to ensure the gun sprite isn't activated / deactived during any new animations you've created.
 
 <br>
 
-#### [`protected override void SetGunPosition(float xOffset, float yOffset)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-setgunposition)
+#### [`protected override void SetGunPosition(float xOffset, float yOffset)`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#helper--utility-methods-setgunposition)
 
 `SetGunPosition()` positions the gun sprite relative to your bro. You shouldn't need to override this or call it generally. If you want to adjust the values for the offset, you can use the [[GunSpriteOffset parameter|Parameters]] rather than overriding this method.
 
@@ -674,7 +674,7 @@ The melee system follows this call hierarchy:
 
 <br>
 
-#### [`protected virtual void StartMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startmelee)
+#### [`protected virtual void StartMelee()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#combat--damage-methods-startmelee)
 
 `StartMelee()` is called when the melee button is pressed. It sets `currentMeleeType` to `meleeType`, which determines what type of melee you perform. There are only 3 types of melees really, `BroBase.MeleeType.Knife`, `BroBase.MeleeType.Punch` / `BroBase.MeleeType.JetpackPunch`, and then all others. If you want to have a custom melee, you can set `meleeType` to anything other than those three melee types that I listed, in which case `StartMelee()` will call `StartCustomMelee`. If you do that you shouldn't need to override this method, you can just override `StartCustomMelee()` instead.
 
@@ -684,7 +684,7 @@ This method also checks if you are standing on a pig, in which case it ignores `
 
 <br>
 
-#### [`protected virtual void StartCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
+#### [`protected virtual void StartCustomMelee()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#combat--damage-methods-startcustommelee)
 
 `StartCustomMelee()` is called by `StartMelee()` if your bro's `meleeType` is something other than Knife, Punch, or JetpackPunch. It checks that a melee can be performed, and if so performs melee initialization and sets `doingMelee` to `true`.
 
@@ -694,7 +694,7 @@ This method also checks if you are standing on a pig, in which case it ignores `
 
 <br>
 
-#### [`protected virtual void AnimateCustomMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-animatecustommelee)
+#### [`protected virtual void AnimateCustomMelee()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#combat--damage-methods-animatecustommelee)
 
 `AnimateCustomMelee()` is called every frame change during custom melee attacks. It defaults to calling `AnimateKnifeMelee()`.
 
@@ -805,7 +805,7 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 
 <br>
 
-#### [`protected virtual void RunCustomMeleeMovement()`](https://github.com/alexneargarder/Broforce-Docs/wiki/BroBase#combat--damage-methods-runcustommeleemovement)
+#### [`protected virtual void RunCustomMeleeMovement()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/BroBase#combat--damage-methods-runcustommeleemovement)
 
 `RunCustomMeleeMovement()` is called every update during custom melees to control movement. It defaults to calling `RunKnifeMeleeMovement()`.
 
@@ -814,7 +814,7 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 
 <br>
 
-#### [`protected virtual void CancelMelee()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
+#### [`protected virtual void CancelMelee()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
 
 `CancelMelee()` is called when the melee animation finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state.
 
@@ -848,7 +848,7 @@ The special ability system follows this pattern:
 
 <br>
 
-#### [`protected virtual void PressSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-pressspecial)
+#### [`protected virtual void PressSpecial()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#input--control-methods-pressspecial)
 
 `PressSpecial()` is called when the special button is first pressed, unless you have pocketted special ammo to use first. It checks that you're not covered in acid or doing a melee, and if so, sets `usingSpecial` to true and resets `frame` to 0. 
 
@@ -858,7 +858,7 @@ This method is also useful to override in case you just want to add additional v
 
 <br>
 
-#### [`protected virtual void AnimateSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-animatespecial)
+#### [`protected virtual void AnimateSpecial()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-animatespecial)
 
 `AnimateSpecial()` handles the animation for special abilities. It's called each frame change, and it calls `UseSpecial()` at the appropriate frame to spawn the special grenade. It sets `usingSpecial` to false when the animation has finished.
 
@@ -909,7 +909,7 @@ protected override void AnimateSpecial()
 
 <br>
 
-#### [`protected virtual void UseSpecial()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-usespecial)
+#### [`protected virtual void UseSpecial()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#special-abilities-methods-usespecial)
 
 `UseSpecial()` checks that you have enough `SpecialAmmo`, and if so, it executes the special ability. By default, it spawns whatever grenade you have set in `specialGrenade`. If you don't have enough `SpecialAmmo`, it flashes the special icons red.
 
@@ -947,7 +947,7 @@ protected override void UseSpecial()
 
 ## Animation Methods
 
-#### [`protected virtual void ChangeFrame()`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-changeframe)
+#### [`protected virtual void ChangeFrame()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-changeframe)
 
 `ChangeFrame()` is called when the animation needs to update, which can either happen due to a frame change, or when you've started / stopped performing an action. It determines which animation method to call (`AnimateIdle()`, `AnimateRunning()`, `AnimateMelee()`, `AnimateSpecial()`, etc). 
 
@@ -1009,7 +1009,7 @@ protected override void ChangeFrame()
 
 <br>
 
-#### [`public override void SetGestureAnimation(GestureElement.Gestures gesture)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-setgestureanimation)
+#### [`public override void SetGestureAnimation(GestureElement.Gestures gesture)`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#acid-coverage-system-methods-setgestureanimation)
 
 `SetGestureAnimation()` is called when you start and stop flexing. The `GestureElement` can be set to a variety of different values: `None, Salute, Wave, Point, Flex, Thrust, KneeDrop, Shhh, HighFive` but nothing other than `Flex` was actually implemented.
 
