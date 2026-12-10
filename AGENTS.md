@@ -30,6 +30,7 @@ The GitHub wiki of [Bro-Maker](https://github.com/Broforce-Modding/Bro-Maker), s
 ## Writing
 
 - Address the reader as "you", someone building a bro. State prerequisites and limitations before the steps they gate.
+- A page holds only what a reader needs to set up, make, debug and release their own bro. Leave out how the game or BroMakerLib works inside where the reader needs only what it does, precedence orders and edge cases a reader following the page doesn't meet, workflows for contributing to BroMaker or for AI agents, and exhaustive lists of conditions where one sentence of the behavior serves the reader.
 - Recommend an approach where one suits the reader better, with its trade-offs. Keep "I" for the author's own recommendations, experience and work. FAQ questions are in the reader's voice ("How do I...?").
 - Write a caveat as a plain sentence, not a bold imperative.
 - Describe current behavior only: no previous versions, old behavior or migration notes ("previously", "no longer", "as of version X", "this replaces").

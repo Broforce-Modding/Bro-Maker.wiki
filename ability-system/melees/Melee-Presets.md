@@ -49,9 +49,9 @@ The rest of the `melee` block follows the [[JSON configuration format|Specials-&
 | [[TheBrofessional\|TheBrofessional-Melee]] | The Brofessional |
 | [[TheBrolander\|TheBrolander-Melee]] | The Brolander |
 | [[Xebro\|Xebro-Melee]] | Xebro |
-| [[KnifeMelee\|KnifeMelee-Melee]] | Rambro (shared base, used by many bros, extended by BroLee and LeeBroxmas) |
-| [[KnifeThrowMelee\|KnifeThrowMelee-Melee]] | Brade (shared base, extended by TheBrode) |
-| [[PistolWhipMelee\|PistolWhipMelee-Melee]] | Bro Hard (shared base, extended by BoondockBros) |
-| [[PunchMelee\|PunchMelee-Melee]] | Bro Max (shared base, also used by MacBrover, Double Bro Seven and Xebro, extended by BurtBrommer, TheBrolander, BroHeart and DirtyBrory) |
+| [[KnifeMelee\|KnifeMelee-Melee]] | Rambro (shared base, used by many bros) |
+| [[KnifeThrowMelee\|KnifeThrowMelee-Melee]] | Brade (shared base) |
+| [[PistolWhipMelee\|PistolWhipMelee-Melee]] | Bro Hard (shared base) |
+| [[PunchMelee\|PunchMelee-Melee]] | Bro Max (shared base, also used by MacBrover, Double Bro Seven and Xebro) |
 | [[RoundhouseKickMelee\|RoundhouseKickMelee-Melee]] | Brodell Walker (shared base, also used by Colonel James Broddock) |
-| [[SplitKickMelee\|SplitKickMelee-Melee]] | Time Bro (shared base, extended by BroniversalSoldier) |
+| [[SplitKickMelee\|SplitKickMelee-Melee]] | Time Bro (shared base) |

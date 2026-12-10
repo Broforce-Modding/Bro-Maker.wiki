@@ -5,7 +5,7 @@ Some variables don't have an impact, because they are for enemies.
 
 Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `SpecialIcons` should be set in the `parameters` section instead. See [[Parameters]] for details.
 
-Note: The top-level `special`, `melee`, and `passives` fields attach [[vanilla ability presets|Specials-&-Melees]], and some of the variables below still matter with an ability attached. `originalSpecialAmmo` [[sets the starting special ammo|Specials-&-Melees#starting-ammo]], because the game copies it into `SpecialAmmo` at start and an attached special spends `SpecialAmmo`. `specialGrenade` is only used when no special preset is attached. With a grenade throw preset like `Rambro`, the grenade comes from that preset's [[grenade config|Grenade-Config]] and `specialGrenade` is ignored.
+Note: The top-level `special`, `melee`, and `passives` fields attach [[vanilla ability presets|Specials-&-Melees]], and some of the variables below still matter with an ability attached. `originalSpecialAmmo` [[sets the starting special ammo|Specials-&-Melees#starting-ammo]]. `specialGrenade` is only used when no special preset is attached. With a grenade throw preset like `Rambro`, the grenade comes from that preset's [[grenade config|Grenade-Config]] and `specialGrenade` is ignored.
 
 # Variables
 ## Global

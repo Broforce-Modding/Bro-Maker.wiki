@@ -31,7 +31,7 @@ With overrides:
 
 ## Fields
 
-[[All common ability options|Common-Ability-Options]] are supported except `throwSounds`, `attackSounds` and `specialAttackSounds`, which this preset never plays. Only your bro's own client fires the rocket, and on that client, firing it ends the animation on `triggerFrame`. Other players see the whole animation of a press that fires. A press without special ammo ends it on `triggerFrame` for everyone. So `animationFrameCount` only matters up to `triggerFrame`, except for what other players see of a press that fires. This preset has one field of its own:
+[[All common ability options|Common-Ability-Options]] are supported except `throwSounds`, `attackSounds` and `specialAttackSounds`, which this preset never plays. On your screen the animation always ends on `triggerFrame`. Other players see the frames after it, but only on a press that fires. This preset has one field of its own:
 
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|

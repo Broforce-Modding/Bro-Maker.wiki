@@ -79,4 +79,4 @@ You can write the fields nested or as flat dot paths, and both give the same res
 }
 ```
 
-You can also mix the two, and if both set the same field, the nested value is used. A bare prefab name (`"projectile": "Rocket"`) doesn't work, the name has to go in `projectile.name`. Grenade-throwing abilities use a `grenade` object with [[its own set of fields|Grenade-Config]] instead.
+You can also mix the two. A bare prefab name (`"projectile": "Rocket"`) doesn't work, the name has to go in `projectile.name`. Grenade-throwing abilities use a `grenade` object with [[its own set of fields|Grenade-Config]] instead.

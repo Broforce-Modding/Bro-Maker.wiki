@@ -30,7 +30,7 @@ With overrides:
 
 ## Fields
 
-[[All common ability options|Common-Ability-Options]] are supported except `instantUse` and `deactivateGun`, which have no effect because the special always plays its animation with the gun hidden. The preset never plays `throwSounds` or `attackSounds` either. The strike draws one column fewer than `animationFrameCount`. `blockMovement` doesn't stop the strike's lunge, because `blockMovement` zeroes the bro's speed first and the special then sets it from `dashSpeed`. Fields unique to this preset:
+[[All common ability options|Common-Ability-Options]] are supported except `instantUse` and `deactivateGun`, which have no effect because the special always plays its animation with the gun hidden. The preset never plays `throwSounds` or `attackSounds` either. The strike draws one column fewer than `animationFrameCount`. `blockMovement` doesn't stop the strike's lunge. Fields unique to this preset:
 
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|

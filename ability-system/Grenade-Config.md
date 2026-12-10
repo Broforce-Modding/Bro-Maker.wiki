@@ -83,6 +83,6 @@ You can write the fields nested or as flat dot paths, and both give the same res
 }
 ```
 
-You can also mix the two, and if both set the same field, the nested value is used. A bare prefab name (`"grenade": "FlashBang"`) doesn't work, the name has to go in `grenade.name`.
+You can also mix the two. A bare prefab name (`"grenade": "FlashBang"`) doesn't work, the name has to go in `grenade.name`.
 
 An ability that throws more than one kind of grenade has a separate object for each, under a different key. [[Double Bro Seven|DoubleBroSeven-Special]] uses `martiniGrenade` and `tearGasGrenade`, and each takes the same fields as above. Abilities that fire a projectile use a `projectile` object with [[its own set of fields|Projectile-Config]] instead.

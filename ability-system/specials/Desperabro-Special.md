@@ -49,7 +49,7 @@ This preset supports [[all common ability options|Common-Ability-Options]] excep
 | `guitarFrameRate` | float | 0.0334 | Seconds between guitar strum animation frames. |
 | `special4Sounds` | string[] | sourced from bro | Guitar serenade audio clips played during the special. |
 
-While the serenade plays, the two mariachi bros the special summons also make enemies dance, whatever your bro's `characterPreset` is. Each one makes the enemies within 200 horizontally and 64 vertically of it dance for 0.2 seconds, every 0.0334 seconds, and no field changes those values. That means a `danceRange` below 200, a `danceYRange` below 64, a `danceDuration` below 0.2 or a `danceInterval` above 0.0334 changes nothing near the band.
+While the serenade plays, the two mariachi bros the special summons also make enemies dance, whatever your bro's `characterPreset` is. Each one makes the enemies within 200 horizontally and 64 vertically of it dance for 0.2 seconds, every 0.0334 seconds, and no field changes those values. So a dance field set weaker than its default changes nothing near the band.
 
 If your bro's `characterPreset` is `"Desperabro"`, the game animates the guitar itself, so `guitarSpritePixelWidth`, `guitarSpritePixelHeight`, `guitarSpriteRow`, `guitarAnimationFrameCount` and `guitarFrameRate` have no effect. The game also makes the enemies around that bro dance with the band's values, so the `danceRange`, `danceYRange`, `danceDuration` and `danceInterval` values that change nothing near the band change nothing around that bro either.
 

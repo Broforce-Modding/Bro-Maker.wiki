@@ -41,7 +41,7 @@ All [[common ability options|Common-Ability-Options]] apply except `animationFra
 | `specialCooldownDelay` | float | 0.13 | Minimum time between successive special uses. |
 | `projectile` | [[ProjectileConfig\|Projectile-Config]] | see below | Guided sniper round fired at the locked targets. |
 | `recoilForce` | float | 110 | Horizontal impulse applied backward on the bro when the shot fires. |
-| `extraFireDelay` | float | 0.3 | Delay applied to the bro's next shot when you fire the round with the fire button, or when the bro dies while targeting. A round fired by a second special press or by the targeting timer running out adds no delay. |
+| `extraFireDelay` | float | 0.3 | Delay applied to the bro's next shot when you fire the round with the fire button. A round fired by a second special press or by the targeting timer running out adds no delay. |
 | `targetingGunFrame` | int | 12 | Gun sprite frame shown while the targeting system is active. After the shot the gun lowers from it one frame at a time. |
 | `targetingGunRow` | int | 0 | Gun sprite row shown while the targeting system is active. After the shot the gun lowers on the first gun row whatever this is set to. |
 | `special2Sounds` | string[] | sourced from bro | Sound played when the targeting system activates. |

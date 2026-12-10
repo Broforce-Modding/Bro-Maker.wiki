@@ -28,7 +28,7 @@ With an override:
 
 ## Fields
 
-[[All common ability options|Common-Ability-Options]] work here except `instantUse`, `animationRow`, `animationColumn`, `deactivateGun`, `throwSounds`, `attackSounds` and `specialAttackSounds`, which have no effect on this preset. Only your bro's own client spawns the car, and on that client the throw ends as soon as the car spawns on `triggerFrame`. Other players see the whole animation. So on your bro's own client, `animationFrameCount`, `frameRate` and `blockMovement` only apply to the frames before the car spawns. The fields unique to this preset are below.
+[[All common ability options|Common-Ability-Options]] work here except `instantUse`, `animationRow`, `animationColumn`, `deactivateGun`, `throwSounds`, `attackSounds` and `specialAttackSounds`, which have no effect on this preset. On your screen the throw ends when the car spawns on `triggerFrame`, so `animationFrameCount`, `frameRate` and `blockMovement` only apply to the frames before it. Only other players see the rest. The fields unique to this preset are below.
 
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|

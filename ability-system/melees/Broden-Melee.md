@@ -29,7 +29,7 @@ With overrides:
 
 ## Fields
 
-[[All common ability options|Common-Ability-Options]] are supported except `jumpingAnimationRow`, `jumpingAnimationColumn`, `attackOnFollowUpFrames`, `meleeHitSounds`, `missSounds` and `meleeHitTerrainSounds`, which this preset never reads. `terrainDamage` has no effect either, because its terrain check only runs after the same check with `uppercutTerrainDamage` has missed. The `hitFrameCounterDelay` pause happens on `hitEndFrame`, and `knockbackX` and `knockbackY` are added to the bro's own speed. Fields unique to this preset:
+[[All common ability options|Common-Ability-Options]] are supported except `jumpingAnimationRow`, `jumpingAnimationColumn`, `attackOnFollowUpFrames`, `meleeHitSounds`, `missSounds` and `meleeHitTerrainSounds`, which this preset never reads. `terrainDamage` has no effect either. The `hitFrameCounterDelay` pause happens on `hitEndFrame`, and `knockbackX` and `knockbackY` are added to the bro's own speed. Fields unique to this preset:
 
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|

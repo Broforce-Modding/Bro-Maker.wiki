@@ -49,7 +49,7 @@ And these are this preset's other fields:
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|
 | `horizontalDashDamage` | int | 1 | Damage dealt per tick during a sideways airdash. |
-| `verticalDashDamage` | int | 3 | Damage dealt per tick during a downward airdash. An upward airdash only deals it while there are ticks left over from an earlier sideways or downward dash, and that only happens when that dash's frames ran longer than 1/30 of a second. |
+| `verticalDashDamage` | int | 3 | Damage dealt per tick during a downward airdash. An upward airdash normally deals no damage. |
 | `dashDamageRange` | float | 9 | Hit radius of the per-tick dash damage, in world units. |
 | `airdashFadeRate` | float | 0.05 | Minimum time between the fader trails spawned during a dash, in seconds. |
 | `downSlamInvulnerabilityTime` | float | 0.36 | How long the bro is invulnerable after a downward dash slams into the ground, in seconds. |

@@ -76,4 +76,4 @@ The throw angles come from the spray angle fields above, so `projectile.spread` 
 | `frameRate` | 0.0334 |
 | `triggerFrame` | 1 |
 
-A spray's frames always start at `upDiagonalColumn` and the spray ends on `endFrame`. So `animationColumn` only matters for a press without special ammo that comes before any press with ammo, and `animationFrameCount` just caps the frame shown.
+A spray's frames always start at `upDiagonalColumn` and the spray ends on `endFrame`. So a spray doesn't use `animationColumn`, and `animationFrameCount` just caps the frame shown.

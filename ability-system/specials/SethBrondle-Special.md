@@ -30,7 +30,7 @@ With a few fields overridden:
 
 ## Fields
 
-This preset supports [[all common ability options|Common-Ability-Options]] except `throwSounds`, `attackSounds` and `specialAttackSounds`, which it never plays. Only your bro's own client runs the telefrag. There, a press with special ammo outside the cooldown ends the animation on `triggerFrame`, while other players still see the whole animation. So `animationFrameCount` only matters for other presses and for what other players see. These fields are unique to it:
+This preset supports [[all common ability options|Common-Ability-Options]] except `throwSounds`, `attackSounds` and `specialAttackSounds`, which it never plays. On your screen a press with special ammo outside the cooldown ends the animation on `triggerFrame`, so `animationFrameCount` only matters for other presses and for what other players see. These fields are unique to it:
 
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|

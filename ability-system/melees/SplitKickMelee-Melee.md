@@ -34,7 +34,7 @@ With overrides:
 | Field | Type | Default | Purpose |
 |-------|------|---------|---------|
 | `splitKickRow` | int | 10 | Sprite sheet row used during the split kick. That's the kick done while nearly standing still (horizontal speed under 30), and it also hits behind the bro. |
-| `jumpingFallingRow` | int | 11 | Sprite sheet row used during a jumping kick that isn't a split kick, once the bro starts falling (`yI` of 0 or less). |
+| `jumpingFallingRow` | int | 11 | Sprite sheet row used during a jumping kick that isn't a split kick, once the bro starts falling. |
 | `splitKickHitOffsetX` | float | 11 | X offset from the owner for the backward hit of the split kick. |
 | `alternateMeleeMissSounds` | string[] | sourced from bro | Sounds played once per swing when the kick hits nothing. |
 
