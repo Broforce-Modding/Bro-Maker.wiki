@@ -31,7 +31,7 @@ A bro JSON file isn't loaded on its own. BroMaker finds bros through a `.mod.jso
 Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"name"` is the name of the bro as it appears in BroMaker's menus
 * `"characterPreset"` is the "base" of the character. It can be the name of a [[vanilla bro|Vanilla Bro Presets]] or a custom preset you've created via programming. For a custom preset, this value must match the first argument of your bro class's `[HeroPreset(...)]` attribute.
-* `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [[Parameters]]
+* `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. To give your bro its own avatar, set `Avatar` in [[parameters|Parameters]].
 * `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [[Cutscenes]]
 * `"special"`, `"melee"`, and `"passives"` give your bro a vanilla ability preset. Each one takes a `"preset"` name and any fields you want to override. The JSON format is on [[Specials & Melees]], and the presets you can pick from are on [[Special Presets]], [[Melee Presets]], and [[Passive Presets]]. These [[only work on a vanilla character preset|Specials-&-Melees#character-preset]].
 * `"unlockConfig"` controls how the bro is unlocked. By default bros are always available, but you can require rescuing bros or completing a custom level. See [[Unlock Configuration]]
@@ -89,14 +89,6 @@ e.g.
 {
   "afterAwake": {
     "projectile.damage": 50
-  }
-}
-```
-So if you want to change the avatar sprite
-```json
-{
-  "afterStart": {
-    "player.hud.avatar": "MyCoolAvatar.png"
   }
 }
 ```

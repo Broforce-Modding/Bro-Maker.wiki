@@ -110,7 +110,7 @@ The `projectile` variable takes the names listed on [[Projectile Names]].
 
 These fields belong to the vanilla bro class behind your `characterPreset`, so they only change that bro's built-in behavior. An ability preset you attach, even one from the same source bro, replaces that behavior and reads its own fields, so a `coveredInBloodMaterial` you set on a Seth Brondle bro isn't used once you attach the [[Seth Brondle special|SethBrondle-Special]]. For the [[Ash Brolliams|AshBrolliams-Special]], [[Brominator|Brominator-Special]], [[Brodator|Brodator-Special]], [[Double Bro Seven|DoubleBroSeven-Special]], [[Seth Brondle|SethBrondle-Special]], [[Snake Broskin|SnakeBroskin-Special]] and [[Boondock Bros|BoondockBros-Special]] specials, you set their sheets in the special config. Some of those specials also use sheets from the vanilla bro that can't be set, and their pages name them. Projectile and grenade settings for an attached ability go in its [[projectile config|Projectile-Config]] or [[grenade config|Grenade-Config]].
 
-If you leave a texture field below unset, it shows the vanilla bro's sheet, except for the few whose comments name your `Sprite`, `GunSprite` or `Avatar`, which use that one instead if you've set it.
+If you leave a texture field below unset, it shows the vanilla bro's sheet, except for the few whose comments name your `Sprite`, `GunSprite` or `Avatar`, which use that one instead if you've set it. An effect sheet (`disembowelmentViscera`, `teleportInAnimation`, `teleportOutAnimation`) has to be the same size as the game's, with its frames in the same places.
 
 ## Ash Brolliams
 ```json
@@ -132,7 +132,9 @@ If you leave a texture field below unset, it shows the vanilla bro's sheet, exce
   "knifeSpeed": 270.0,
   "knifeSpraySpeed": 320.0,
   "knifeSprayCount": 12,
-  "test6Frames": false
+  "test6Frames": false,
+  // Textures
+  "disembowelmentViscera": "filename.png" // Sheet for the gore effect when the melee disembowels an enemy.
 }
 ```
 ## Broden
@@ -161,7 +163,7 @@ If you leave a texture field below unset, it shows the vanilla bro's sheet, exce
   "remoteProjectileSpeed": 90.0
 }
 ```
-## Bro Gummer
+## Burt Brommer
 ```json
 {
   "remoteProjectileSpeed": 800.0,
@@ -262,8 +264,8 @@ If the [[IndianaBrones melee|IndianaBrones-Melee]] preset is attached to another
 {
   "checkCeilingForHangRadius": 6,
   // Textures
-  "teleportInAnimation": "filename.png",
-  "teleportOutAnimation": "filename.png",
+  "teleportInAnimation": "filename.png", // Sheet for the teleport-in effect.
+  "teleportOutAnimation": "filename.png", // Sheet for the teleport-out effect.
   "coveredInBloodMaterial": "filename.png", // Body sheet after a telefrag.
   "openMouthMaterial": "filename.png", // Body sheets for a fraction of a second on each shot.
   "openMouthBloodyMaterial": "filename.png"

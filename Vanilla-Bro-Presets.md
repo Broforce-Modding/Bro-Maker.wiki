@@ -16,19 +16,18 @@ Set `characterPreset` to the vanilla bro your custom bro is based on:
 # Character presets
 * AshBrolliams
 * BaBroracus
-* BoondockBro
+* BoondockBros
 * Brade
 * Brobocop
 * BroCeasar
 * Brochete
 * Brocketeer
-* BrocSnipes
+* BroctorDeath
 * Brodator
 * BrodellWalker
 * Broden
 * BroDredd
 * Broffy
-* BroGummer
 * BroHard
 * BroHeart
 * BroInBlack
@@ -41,10 +40,11 @@ Set `characterPreset` to the vanilla bro your custom bro is based on:
 * BroniversalSoldier
 * BronnarJensen
 * BroshipTrooper
+* BurtBrommer
 * CaseyBroback
 * CherryBroling
 * ChevBrolios
-* ColJamesBrodock
+* ColonelJamesBroddock
 * DemolitionBro
 * Desperabro
 * DirtyBrory
@@ -52,7 +52,7 @@ Set `characterPreset` to the vanilla bro your custom bro is based on:
 * EllenRipbro
 * IndianaBrones
 * LeeBroxmas
-* McBrover
+* MacBrover
 * MrAnderbro
 * Rambro
 * ScorpionBro
