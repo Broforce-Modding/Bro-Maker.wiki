@@ -83,7 +83,6 @@ You also need a [[mod file|Creating-a-Mod-File]] to load your assembly, which sh
 ```json
 {
   "Version": "1.0.0",
-  "BroMakerVersion": "2.6.0",
   "Name": "Bro Template",
   "Author": "yourname",
   "CustomBros":[
