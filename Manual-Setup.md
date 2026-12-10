@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 This page walks through setting up a bro project by hand. If you'd rather skip the manual setup, [Using the broforce-tools Script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#custom-bro-projects) creates a working project and sets up the build system for you.
 
 ## Create a Visual Studio Project
@@ -27,7 +29,7 @@ namespace Bro_Template
 }
 ```
 
-The namespace and class name can be set to whatever you'd like. The first argument to `HeroPreset` registers this class as a custom preset, and the `characterPreset` field in your bro's JSON file (shown below) must match this string exactly — that's what links the two. The `HeroType.Rambro` argument controls which bro BroMaker copies default values from, but these values can all be changed, so it doesn't really matter what you pick. I use Rambro for almost all my bros.
+The namespace and class name can be set to whatever you'd like. The first argument to `HeroPreset` registers this class as a custom preset, and the `characterPreset` field in your bro's JSON file (shown below) must match this string exactly, which is what links the two. The `HeroType.Rambro` argument picks the vanilla bro your bro [[starts from|Variables]]. I use Rambro for almost all my bros.
 
 You should add that code to your class and build the solution.
 

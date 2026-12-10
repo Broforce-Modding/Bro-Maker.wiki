@@ -627,13 +627,13 @@ protected override void RunGun()
 
 #### [`protected virtual void SetGunSprite(int spriteFrame, int spriteRow)`](https://github.com/alexneargarder/Broforce-Docs/wiki/TestVanDammeAnim#animation--sprite-systems-methods-setgunsprite)
 
-`SetGunSprite()` updates the current frame of the gun sprite. It checks if you're hanging from a zipline, and if so uses the `gunSpriteHangingFrame` to offset the current frame to the one-handed animations on your gun sprite instead. You may need to change `gunSpriteHangingFrame` to a different value depending on where you have these animations on your sprite sheet. It defaults to 6.
+`SetGunSprite()` updates the current frame of the gun sprite. While the bro hangs, it offsets the frame by `gunSpriteHangingFrame` to reach the one-handed animations on your gun sprite instead. The [[gun spritesheet explanation|Spritesheets#explanation-of-gun-spritesheet]] covers when the offset applies and where `gunSpriteHangingFrame` starts.
 
 In most cases you won't need to override this method, and it's generally a good idea to use it rather than calling `SetLowerLeftPixel()` on gunSprite manually like so:
 ```csharp
 this.gunSprite.SetLowerLeftPixel((float)(this.gunSpritePixelWidth * spriteFrame), (float)(this.gunSpritePixelHeight * (1 + spriteRow)));
 ```
-because `SetGunSprite()` has the additional handling for checking if you're on a zipline built-in.
+because `SetGunSprite()` also applies the hanging offset.
 
 **Parameters:**
 - `spriteFrame` - Horizontal frame index on the gun sprite sheet (starts from 0)

@@ -124,4 +124,6 @@ Here is a [labeled version of Rambro's gun sprite](https://raw.githubusercontent
 | 3 | Walking / Running While Ducking | Played while running or walking when ducking |
 | 4 | Unused | These frames aren't used at all and don't seem to be present on most bros other than Rambro |
 
+While the bro hangs from a ceiling or rides a zipline, and while it holds still on a ladder with `useNewLadderClimbingFrames` on, the game draws the gun frame from the same row, offset by `gunSpriteHangingFrame` columns. That field starts at [[the base bro's value|Variables]]: 6 for Rambro, where animation #1 starts at column 6, and 20 for Blade, the value the `SwordHero` preset and any other bro based on Blade start at. A bro based on Blade whose sheet follows Rambro's layout shows the wrong cells in those states unless the bro sets `gunSpriteHangingFrame` to the column its hanging frames start at.
+
 ![Rambro Labeled Gun Spritesheet](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/Example%20Spritesheets/rambroGunLabeled.png)

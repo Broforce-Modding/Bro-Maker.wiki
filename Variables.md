@@ -1,6 +1,6 @@
 > Parts of this page describe BroMaker 2.7.0, which isn't released yet.
 
-These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's JSON file. They are shown with their default values.  
+These are variables that can be set in the `beforeStart`, `afterStart`, `beforeAwake`, and `afterAwake` sections of a bro's JSON file. Any variable your JSON and your bro's code leave unset keeps the value from the vanilla bro your `characterPreset` is based on (Rambro for `CustomHero`, Blade for `SwordHero`, though `SwordHero` keeps `meleeType` as `Knife` and `groundSwordDamage` at 3), so the values below are just examples.  
 Some variables don't have an impact, because they are for enemies.
 
 Note: Sprite and texture variables like `sprite`, `gunSprite`, `Avatar`, and `SpecialIcons` should be set in the `parameters` section instead. See [[Parameters]] for details.
