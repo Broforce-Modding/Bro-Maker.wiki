@@ -1,4 +1,4 @@
-> This page describes BroMaker 2.7.0, which isn't released yet.
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
 
 # Grenade Names
 

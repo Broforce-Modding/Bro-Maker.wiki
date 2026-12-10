@@ -59,8 +59,8 @@ To find more you can use [dnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 * `float` : a floating number (e.g. 12.345)
 * `Enum Type` : a string or an int (e.g. from BloodColor | Red or 0)
 * `SpriteSM` or `Material` or `Texture` or `Texture2D` : value is string which is the name of the file with the extension. The image should be located in the same folder as the JSON file.
-* `Grenade` or subclass of `Grenade` : value is string ; it's the [[name of the grenade.|Variables#grenade-names]]
-* `Projectile` or subclass of `Projectile` : value is string ; it's the [[name of the projectile.|Variables#projectile-names]]
+* `Grenade` or subclass of `Grenade` : value is string ; it's the [[name of the grenade.|Grenade-Names]]
+* `Projectile` or subclass of `Projectile` : value is string ; it's the [[name of the projectile.|Projectile-Names]]
 * `Vector2`, `Vector3` or `Color` : value is an array of numbers or an object naming components. `Vector2` takes `[x, y]`, `Vector3` takes `[x, y, z]` and `Color` takes `[r, g, b]` or `[r, g, b, a]`, with alpha 1 when it's left out. An object uses lowercase `x`/`y`/`z` for vectors or `r`/`g`/`b`/`a` for colors, and can name only some of them. The components you leave out keep the field's current value, so `{ "y": -200 }` changes only `y`. A wrong number of values, a value that isn't a number or an unknown name logs a warning and leaves the field unchanged.
 
 ## Example

@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Mod Files
 
 BroMaker finds your custom bros through your mod file. It's a JSON file listing where they are, and its name must end with `.mod.json`.
