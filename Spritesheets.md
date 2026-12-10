@@ -38,7 +38,7 @@ Custom Bros have several sprites that are set in different parts of the JSON fil
 | Disarmed gun material | `beforeAwake` / `afterAwake` | `"disarmedGunMaterial": "disarmedGun.png"` |
 | Bro-specific textures | `beforeAwake` / `afterAwake` | See [[Variables\|Variables#bro-specific-variables]] |
 
-`disarmedGunMaterial` is only used in deathmatch mode. The base game checks if the material is set before using it, so leaving it unset on a bro skips that rendering without visible issues.
+`disarmedGunMaterial` is one of [[Bro Heart's variables|Variables#brove-heart]].
 
 Combining these in a single bro JSON:
 

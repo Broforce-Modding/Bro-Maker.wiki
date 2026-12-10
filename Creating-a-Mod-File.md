@@ -1,6 +1,6 @@
 # Mod Files
 
-A mod file is a JSON file that shows BroMaker where all of your custom bros and abilities are. The file must end with `.mod.json`.
+BroMaker finds your custom bros through your mod file. It's a JSON file listing where they are, and its name must end with `.mod.json`.
 Example from Bronobi: 
 ```json
 {
@@ -13,9 +13,6 @@ Example from Bronobi:
     ],
     "Assemblies": [
         "Bronobi.dll"
-    ],
-    "Abilities":[
-        "BronobiForceWave.json"
     ]
 }
 ```
@@ -28,11 +25,8 @@ Example from Bronobi:
 | `Author` | String | Yes | Author of the mod. |
 | `Assemblies` | String[] | No | Paths to custom `.dll` files the mod needs. Paths start from the mod file's folder. |
 | `CustomBros` | String[] | Yes | Paths to the [[Custom Bro JSON files\|Creating-a-Bro-Via-a-JSON-File]] to load. Paths start from the mod file's folder. |
-| `Abilities` | String[] | No | Paths to ability JSON files to load. Paths start from the mod file's folder. |
 
 `BroMakerVersion` is required. BroMaker rejects bros whose `BroMakerVersion` is older than the installed BroMaker, so set this to the version you're developing against.
-
-`Abilities` is optional. Custom abilities can also be added entirely through programming instead of a JSON file.
 
 Bronobi's File Hierarchy is:
 ```

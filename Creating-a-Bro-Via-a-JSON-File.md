@@ -1,12 +1,17 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Create the File
 
 Inside your [BroMaker_Storage](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder#whats-inside) folder, create a subfolder for your bro named after it, then create a file inside that subfolder with a `.json` extension. Insert the following text inside:
 ```json
 {
   "name": "ExampleName",
-  "characterPreset": "CustomHero",
+  "characterPreset": "Rambro",
   "parameters": {},
   "cutscene": {},
+  "special": {},
+  "melee": {},
+  "passives": [],
   "unlockConfig": {},
   "beforeAwake": {},
   "afterAwake": {},
@@ -28,6 +33,7 @@ Inside the JSON there are multiple keys and values. Each has its purpose.
 * `"characterPreset"` is the "base" of the character. It can be the name of a [[vanilla bro|Vanilla Bro Presets]] or a custom preset you've created via programming. For a custom preset, this value must match the first argument of your bro class's `[HeroPreset(...)]` attribute.
 * `"parameters"` have variables that can be set to control various aspects about the character's avatar, special icons, etc. See [[Parameters]]
 * `"cutscene"` contains variables that control the cutscene that is played when you unlock the character. See [[Cutscenes]]
+* `"special"`, `"melee"`, and `"passives"` give your bro a vanilla ability preset. Each one takes a `"preset"` name and any fields you want to override. The JSON format is on [[Specials & Melees]], and the presets you can pick from are on [[Special Presets]], [[Melee Presets]], and [[Passive Presets]]. These [[only work on a vanilla character preset|Specials-&-Melees#character-preset]].
 * `"unlockConfig"` controls how the bro is unlocked. By default bros are always available, but you can require rescuing bros or completing a custom level. See [[Unlock Configuration]]
 * `"beforeAwake" "afterAwake" "beforeStart" "afterStart"` are called before or after the methods [Start](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Start.html) or [Awake](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/MonoBehaviour.Awake.html).  
 Inside them, you put the variable name and the value you want to assign to it.
@@ -55,6 +61,7 @@ To find more you can use [dnSpy](https://github.com/dnSpy/dnSpy) or [RuntimeUnit
 * `SpriteSM` or `Material` or `Texture` or `Texture2D` : value is string which is the name of the file with the extension. The image should be located in the same folder as the JSON file.
 * `Grenade` or subclass of `Grenade` : value is string ; it's the [[name of the grenade.|Variables#grenade-names]]
 * `Projectile` or subclass of `Projectile` : value is string ; it's the [[name of the projectile.|Variables#projectile-names]]
+* `Vector2`, `Vector3` or `Color` : value is an array of numbers or an object naming components. `Vector2` takes `[x, y]`, `Vector3` takes `[x, y, z]` and `Color` takes `[r, g, b]` or `[r, g, b, a]`, with alpha 1 when it's left out. An object uses lowercase `x`/`y`/`z` for vectors or `r`/`g`/`b`/`a` for colors, and can name only some of them. The components you leave out keep the field's current value, so `{ "y": -200 }` changes only `y`. A wrong number of values, a value that isn't a number or an unknown name logs a warning and leaves the field unchanged.
 
 ## Example
 ```json

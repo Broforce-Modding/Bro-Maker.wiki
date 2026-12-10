@@ -109,13 +109,14 @@ See [[Parameters]] for all available sprite parameters.
 
 ### How do I set my bro's disarmed sprite or other bro-specific sprites?
 
-These aren't `parameters` fields. They're plain fields on the underlying bro class, so they're set through one of the awake/start hooks (`beforeAwake`, `afterAwake`, `beforeStart`, or `afterStart`). For example, Brominator's metal gun sprite and a disarmed gun material:
+These aren't `parameters` fields. They're plain fields on the underlying bro class, so they're set through one of the awake/start hooks (`beforeAwake`, `afterAwake`, `beforeStart`, or `afterStart`). For example, Brominator's metal body and gun sheets and a disarmed gun material:
 
 ```json
 {
   "afterAwake": {
     "disarmedGunMaterial": "disarmedGun.png",
-    "metalBrominator": "metalGun.png"
+    "metalBrominator": "metalBody.png",
+    "metalGunBrominator": "metalGun.png"
   }
 }
 ```

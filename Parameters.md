@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 These are the variables that can be set in the "parameters" section of a bro's json file. Not all of a bro's sprites are set here; the [[Spritesheets page|Spritesheets#where-to-set-each-sprite]] lists each sprite field and which JSON section configures it.
 
 | Variable Name   | Type   | Purpose                                                    |
@@ -12,6 +14,8 @@ These are the variables that can be set in the "parameters" section of a bro's j
 | BetterAnimation | bool   | If true BroMaker will enable a lot of animation variables. |
 | Halo            | bool   | If true add the halo from Broffy.                           |
 | JetPackSprite   | bool   | If true add the missing jetpack sprite if a bro uses it.   |
+
+If your `characterPreset` is `"BroHeart"`, `"BroLee"`, `"BurtBrommer"` or `"TheBrofessional"`, the bro shows extra HUD faces from its `Avatar`, so you'll need to lay that image out like the vanilla bro's. The [[Bro Heart|BroHeart-Special]], [[Bro Lee|BroLee-Special]], [[Burt Brommer|BurtBrommer-Special]] and [[The Brofessional|TheBrofessional-Special]] special pages describe each layout.
 
 ## Example
 

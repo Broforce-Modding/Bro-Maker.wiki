@@ -23,7 +23,7 @@ The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served 
 
 ## Navigation
 
-- Link every page from `_Sidebar.md` or from a page linked that way. A new page adds such a link.
+- Link every page from `_Sidebar.md` or from a page linked that way. A new page adds such a link, and a new ability page also adds its row to its slot's presets table.
 - Renaming or deleting a page breaks every link to its old name: update the links to it here and on the BroforceMods wiki, which links pages here by full URL.
 - `AGENTS.md` and the squash-merge message template (live at `/wiki/SQUASH_TEMPLATE`) are no reader pages: never link them from Home or `_Sidebar`. The every-page-linked rule exempts them.
 
@@ -47,12 +47,13 @@ The GitHub wiki of [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker), served 
 
 ## Page structure
 
+- An ability preset page: `- **Source bro:**` and `- **Preset for JSON:**` lines (a passive's page puts a short description above them), `## JSON` (the minimum configuration, then one overriding fields), `## Fields` (a line linking Common-Ability-Options, then a `Field | Type | Default | Purpose` table of the preset's own fields or a sentence that it adds none, then any `###` sections for its projectile, grenade or other defaults), `## Animation defaults`, then any `## Conflicts`. A defaults section gives a `Field | Default` table of the values the preset sets itself, a link to the shared or base defaults it uses unchanged, or both, or else a sentence that the preset has none. A defaults table covering several configs gives each config its own column, headed by its field name, in place of `Default`. A page covering several presets states a description or `## Conflicts` they share once and repeats the rest under an `##` per preset.
 - A page opening with a table of contents gets a line in it for each section or entry added.
 
 ## Checking claims
 
 Check each claim before it goes on a page, against the source that settles its kind:
-- What BroMaker does (JSON keys, fields and defaults, mod files, loading, `CustomHero` members): BroMakerLib's source on [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) `main`.
+- What BroMaker does (JSON keys, fields and defaults, mod files, loading, `CustomHero` members): BroMakerLib's source on [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) `main`. An ability page's fields belong to the class whose `[SpecialPreset]`, `[MeleePreset]` or `[PassivePreset]` name is the page's preset.
 - What a reader installs, and its version: the [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/) package on Thunderstore.
 - Vanilla bros' fields, their defaults and what the game's methods do: the game's code, decompiled from `Assembly-CSharp.dll`. The [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki) is generated and can be wrong: use it to find a class or member, then confirm in the decompiled code.
 - How a bro behaves in play (animation, timing, hit ranges, sounds): a run in the game.
