@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Variables
 
 | Variable Name             | Type    | Purpose                                                                                               | Default Value     |
@@ -13,7 +15,7 @@
 | spriteOffset              | Vector2 | Offsets the sprite position in the cutscene. See [Positioning Sprites](#positioning-sprites) below.   | 0                 |
 | spriteMenuOffset          | Vector2 | Offsets the sprite position when displayed in the custom bro detail menu.                             | 0                 |
 | isAnimated                | bool    | Plays the sprite as an animation, using `spriteAnimRateFramesWidth`.                                  | false             |
-| spriteAnimRateFramesWidth | Vector3 | Seconds per frame, frame count and frame width of the animated sprite, set as `FrameRate`, `TotalFrames` and `FrameWidth`. | 0                 |
+| spriteAnimRateFramesWidth | Vector3 | Seconds per frame, frame count and frame step of the animated sprite, set as `FrameRate`, `TotalFrames` and `FrameWidth`. With `FrameWidth` set, the first frame is the `spriteRect` region, and each frame after it starts `FrameWidth` pixels to the right of the one before, on the same row. Without `FrameWidth`, the frames step by `spriteRect`'s width. | 0                 |
 | barkPath                  | String  | Path to the sound clip that is played to announce the character. Needs to be in .wav format.          | Empty             |
 | fanfarePath               | String  | Path to the music that is played when announcing the character. Needs to be in .wav format.           | Empty             |
 | anim                      | String  | Controls how the sprite and text move during the cutscene. The default should be fine for most cases. | Empty             |
@@ -49,7 +51,7 @@ The recommended way to position your cutscene sprite is with `spriteOffset`. Pos
 
 If your sprite also appears in a weird position in the custom bro detail menu, which shows when you go to the Custom Bros menu from the Main Menu and click on your bro there, you can use `spriteMenuOffset` to adjust it separately.
 
-`spriteRect`'s width and height values define the dimensions of the sprite region to display from the source image.
+`spriteRect`'s width and height values define the dimensions of the sprite region to display from the source image. Its x is the region's left edge and its y is the region's bottom edge, both in pixels from the image's top left, so a 256-pixel-high region on the image's top row has a y of 256.
 
 ## Cutscene Variants
 
