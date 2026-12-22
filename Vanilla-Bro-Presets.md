@@ -1,6 +1,6 @@
 > Parts of this page describe BroMaker 2.7.0, which isn't released yet.
 
-The names below are the ones you can use for the `characterPreset` field in a bro's JSON. The field picks the base bro type your custom bro uses. The individual abilities you can attach through the `special`, `melee`, and `passives` JSON fields are on [[Special Presets]], [[Melee Presets]], and [[Passive Presets]].
+The names below are the ones you can use for the `characterPreset` field in a bro's JSON. The field picks the base bro type your custom bro uses. The individual abilities you can attach through the `special`, `melee`, and `passives` JSON fields are on [[Special Presets]], [[Melee Presets]], and [[Passive Presets]]. Other mods can add [[abilities of their own|Specials-&-Melees#presets-from-mods]] too.
 
 ## Usage
 

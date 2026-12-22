@@ -1,6 +1,6 @@
 > This page describes BroMaker 2.7.0, which isn't released yet.
 
-You can give a custom bro a vanilla special, melee, or passive ability from the preset tables, and mix abilities from different bros. The passives include [[the Brocketeer's jetpack|Brocketeer-Passive]], [[Mr. Anderbro's airdash|Airdash-Passive]], [[Seth Brondle's hover|SethBrondle-Passive]], [[Snake Broskin's glider|SnakeBroskin-Passive]], and [[Broden's teleport|Broden-Passive]]. You pick the abilities and override any fields you want in the bro's JSON, and BroMaker applies them when the bro spawns. This works on any bro whose `characterPreset` is a vanilla bro or [[an ability host|Vanilla-Bro-Presets#ability-hosts]], and on a [[programmed bro|Abilities-on-Programmed-Bros]] whose class hosts abilities.
+You can give a custom bro a vanilla special, melee, or passive ability from the preset tables, or [[one from another mod|Specials-&-Melees#presets-from-mods]], and mix abilities from different bros. The passives include [[the Brocketeer's jetpack|Brocketeer-Passive]], [[Mr. Anderbro's airdash|Airdash-Passive]], [[Seth Brondle's hover|SethBrondle-Passive]], [[Snake Broskin's glider|SnakeBroskin-Passive]], and [[Broden's teleport|Broden-Passive]]. You pick the abilities and override any fields you want in the bro's JSON, and BroMaker applies them when the bro spawns. This works on any bro whose `characterPreset` is a vanilla bro or [[an ability host|Vanilla-Bro-Presets#ability-hosts]], and on a [[programmed bro|Abilities-on-Programmed-Bros]] whose class hosts abilities.
 
 ## Reference pages
 
@@ -44,6 +44,18 @@ The smallest valid JSON for a special is the preset on its own:
 ```
 
 That attaches Rambro's special with its default values.
+
+### Presets from mods
+
+Mods can add their own specials, melees and passives, and [[Creating Custom Abilities]] explains how. In `preset` you can name one as `<mod Name>:<preset>`, using the `Name` from that mod's [[mod file|Creating-a-Mod-File]], or by the preset name alone:
+
+```json
+"special": {
+  "preset": "Shockwave:Shockwave"
+}
+```
+
+A qualified name always means that mod's preset. For a bare name, BroMaker looks for a preset by that name in your bro's own mod first, then in BroMaker's presets, then in the other installed mods, and it uses that one if only one of them has it. If two or more other mods have it, nothing gets attached and a Warning lists the qualified names you can use instead. A preset from a mod that isn't installed is skipped with a Warning. A bare name that resolves to a mod's preset counts as the same preset as that preset's qualified name.
 
 ### Overriding ability fields
 

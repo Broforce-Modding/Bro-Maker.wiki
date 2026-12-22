@@ -1,6 +1,6 @@
 > This page describes BroMaker 2.7.0, which isn't released yet.
 
-You can give a custom bro any of the vanilla melee abilities in the table below.
+You can give a custom bro any of the vanilla melee abilities in the table below, or a melee [[from another mod|Specials-&-Melees#presets-from-mods]].
 
 The last few entries in the table are shared implementations. They're `KnifeMelee`, `PunchMelee`, `PistolWhipMelee`, `RoundhouseKickMelee`, `SplitKickMelee` and `KnifeThrowMelee`. Lots of vanilla bros use `KnifeMelee`.
 

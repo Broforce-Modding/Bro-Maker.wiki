@@ -81,7 +81,7 @@ A wrapper-based bro doesn't get `GetVariant`, `deduplicateVariants`, `SwitchVari
 
 ### From JSON
 
-The `special`, `melee` and `passives` blocks in your bro's JSON work exactly the same as they do on a JSON bro. They use the same [[JSON format|Specials-&-Melees#json-configuration]], with preset names from [[Special Presets]], [[Melee Presets]] and [[Passive Presets]], and their abilities are created when your bro spawns.
+The `special`, `melee` and `passives` blocks in your bro's JSON work exactly the same as they do on a JSON bro. They use the same [[JSON format|Specials-&-Melees#json-configuration]], with preset names from [[Special Presets]], [[Melee Presets]] and [[Passive Presets]] or from [[a mod|Specials-&-Melees#presets-from-mods]], and their abilities are created when your bro spawns.
 
 ### From code
 
@@ -97,7 +97,7 @@ Your bro's class has these public methods for attaching abilities:
 
 `AddPassive` adds the passive after the ones already attached. It skips a passive that's [[redundant|Passive-Presets#redundancy]] because your bro already has it natively, but unlike the JSON `passives` list, it doesn't check for duplicates or [[conflicts|Passive-Presets#conflicts]]. `RemovePassive<T>()` removes every attached passive of class `T`, and `ClearPassives()` removes all attached passives.
 
-To create an ability from a preset name, use `AbilityFactory.CreateSpecial(string preset, BroBase owner)`, `AbilityFactory.CreateMelee(...)` or `AbilityFactory.CreatePassive(...)`, which all take the same parameters. They're in the `BroMakerLib.Abilities` namespace. `preset` is a name from the preset tables and `owner` is your bro (`this`).
+To create an ability from a preset name, use `AbilityFactory.CreateSpecial(string preset, BroBase owner)`, `AbilityFactory.CreateMelee(...)` or `AbilityFactory.CreatePassive(...)`, which all take the same parameters. They're in the `BroMakerLib.Abilities` namespace. `preset` is a name from the preset tables or [[a mod's preset name|Creating-Custom-Abilities#using-your-abilities-from-code]], and `owner` is your bro (`this`).
 
 These return the ability constructed but not initialized. The attach method initializes it, so in between your code can set the ability's fields. Those are the same fields the JSON overrides, from [[Common Ability Options|Common-Ability-Options]] and the preset's own page. If the name doesn't match a preset, the method returns null and logs a [[Warning|Debugging]]. Passing null to `SetSpecialAbility` or `SetMeleeAbility` would remove the slot's ability, so check for null before attaching it:
 

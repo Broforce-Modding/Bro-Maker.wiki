@@ -1,6 +1,6 @@
 > This page describes BroMaker 2.7.0, which isn't released yet.
 
-You can give a custom bro any of the vanilla specials in the table below.
+You can give a custom bro any of the vanilla specials in the table below, or a special [[from another mod|Specials-&-Melees#presets-from-mods]].
 
 ## Usage
 

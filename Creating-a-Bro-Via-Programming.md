@@ -15,6 +15,7 @@ If you don't have any experience with programming, I would probably advise again
 - [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
 - [[Overriding Methods to Add New Functionality]]
 - [[Abilities on Programmed Bros]]
+- [[Creating Custom Abilities]]
 - [[Glossary of Important Methods]]
 - [[Loading Custom Sprites & Custom Audio]]
 - [[Creating Custom Projectiles]]

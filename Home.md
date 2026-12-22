@@ -15,7 +15,7 @@ This wiki aims to explain how to make a custom Bro through the mod BroMaker.
 
 Custom Bros can either be created entirely in JSON, or via a combination of JSON and programming. 
 
-If you choose to [[create a bro via only JSON|Creating a Bro Via a JSON File]], your bro can use any vanilla primary attack and the vanilla [[specials, melees and passives|Specials-&-Melees]] BroMaker has presets for. Fully custom abilities require [[programming|Creating a Bro Via Programming]].
+If you choose to [[create a bro via only JSON|Creating a Bro Via a JSON File]], your bro can use any vanilla primary attack and the vanilla [[specials, melees and passives|Specials-&-Melees]] BroMaker has presets for. Fully custom abilities require [[programming|Creating a Bro Via Programming]], but a JSON bro can use [[ones another mod adds|Specials-&-Melees#presets-from-mods]].
 
 If you choose to [[create a bro via programming|Creating a Bro Via Programming]], anything is possible. **This is the method I would recommend as long as you have some programming experience.**
 

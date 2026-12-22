@@ -25,7 +25,7 @@ Not every ability reads every field. A special that always throws exactly one gr
 |-------|------|---------|---------|
 | `name` | string | set by each ability | Grenade prefab to throw. [[Grenade Names]] lists the accepted values. |
 | `damage` | int | the prefab's own damage | Damage each grenade deals. |
-| `sprite` | string | the prefab's own sprite | Image file to swap onto the grenade, relative to your bro's folder. Use an image the same size as the prefab's own sprite, with its frames in the same places. |
+| `sprite` | string | the prefab's own sprite | Image file to swap onto the grenade, relative to your bro's folder. For an ability from a mod, BroMaker looks in that mod's folder for a file your bro's folder doesn't have. Use an image the same size as the prefab's own sprite, with its frames in the same places. |
 | `count` | int | 1 | How many grenades are thrown per use. |
 | `spread` | float | 0 | Total angle in degrees the grenades fan across when more than one is thrown. |
 | `offsetX` | float | 8 | Horizontal spawn offset from your bro, in the direction they are facing. |
@@ -41,7 +41,7 @@ The `duck` fields are absolute speeds and offsets of their own and don't scale w
 
 ## Where the defaults come from
 
-`damage` and `sprite` default to the grenade prefab's own values. If you leave them unset, you get the vanilla grenade. Each ability sets its own defaults for the other fields to match its vanilla behavior. The fields table above has the grenade-throw specials' values, and an ability that throws differently gives its own defaults on its page.
+`damage` and `sprite` default to the grenade prefab's own values. If you leave them unset, you get the vanilla grenade. An ability from a mod can set its own defaults for them. Each ability sets its own defaults for the other fields to match its vanilla behavior. The fields table above has the grenade-throw specials' values, and an ability that throws differently gives its own defaults on its page.
 
 ## Count and spread
 
@@ -51,7 +51,7 @@ A `count` below 1 is raised to 1 and a warning is logged, since a count of zero 
 
 ## Damage and sprite overrides
 
-Setting `damage` or `sprite` gives your bro its own copy of the grenade prefab with the override applied, and the vanilla prefab doesn't change, so other bros throwing the same grenade aren't affected, even ones using the same ability without an override. Bros whose `damage`, `sprite`, and mod folder all match share one copy. It's kept for the rest of the session.
+Setting `damage` or `sprite` gives your bro its own copy of the grenade prefab with the override applied, and the vanilla prefab doesn't change, so other bros throwing the same grenade aren't affected, even ones using the same ability without an override. Bros using the same prefab, the same `damage` and the same image file, or no `sprite`, share one copy. It's kept for the rest of the session.
 
 If the sprite file can't be loaded, the grenade keeps the prefab's own sprite and the failure is logged. A `damage` override still applies in that case.
 

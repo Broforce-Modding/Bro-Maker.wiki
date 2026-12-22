@@ -17,6 +17,7 @@
     * ### [[Manual Setup]]
   * ### [[Overriding Methods to Add New Functionality]]
   * ### [[Abilities on Programmed Bros]]
+  * ### [[Creating Custom Abilities]]
   * ### [[Glossary of Important Methods]]
   * ### [[Loading Custom Sprites & Custom Audio]]
   * ### [[Creating Custom Projectiles]]

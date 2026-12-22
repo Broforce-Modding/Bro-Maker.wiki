@@ -816,7 +816,7 @@ protected void MeleeAttack( bool shouldTryHitTerrain, bool playMissSound )
 
 #### [`protected virtual void CancelMelee()`](https://github.com/Broforce-Modding/Broforce-Docs/wiki/TestVanDammeAnim#combat--damage-methods-cancelmelee)
 
-`CancelMelee()` is called when the melee animation finishes, or if it's interrupted by something. It resets all melee variables and returns to the appropriate action state.
+`CancelMelee()` is called when the melee animation finishes, when the melee is canceled early and when the bro dies. It resets all melee variables and returns to the appropriate action state. A stun, freeze, blind, acid cover or grenade throw-back ends a melee without calling it.
 
 **You can override this** to clean up if you have additional variables or things you need to clean up after your custom melee.
 
