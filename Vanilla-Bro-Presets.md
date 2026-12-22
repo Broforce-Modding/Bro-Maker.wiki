@@ -67,3 +67,19 @@ Set `characterPreset` to the vanilla bro your custom bro is based on:
 * TrentBroser
 * VanDammeBro
 * Xebro
+
+# Ability hosts
+
+`CustomAbilityHero` and `SwordAbilityHero` are character presets that accept your bro's `special`, `melee` and `passives` blocks without a vanilla bro's class underneath. A [[programmed bro|Abilities-on-Programmed-Bros]] derives from one of these to host abilities, and a JSON bro can also use one directly:
+
+```json
+{
+  "name": "MyBro",
+  "characterPreset": "CustomAbilityHero",
+  "special": {
+    "preset": "BroMax"
+  }
+}
+```
+
+`CustomAbilityHero` starts from the same vanilla bro as `CustomHero`, and `SwordAbilityHero` from the same one as `SwordHero`. [[Manual Setup|Manual-Setup#setting-up-your-bros-class]] covers which bros those are.

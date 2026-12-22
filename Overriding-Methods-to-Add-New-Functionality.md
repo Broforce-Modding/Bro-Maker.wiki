@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 # Overriding Methods to Add New Functionality
 
 The `CustomHero` class is a subclass of [`BroBase`](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure#unit-testvandammeanim-and-brobase), so if you create a class which inherits from `CustomHero`, you'll basically be working with all the methods you can see in there.
@@ -11,6 +13,8 @@ protected override void Awake()
     base.Awake();
 }
 ``` 
+
+If your bro hosts abilities, an override that doesn't call `base` also skips [[the attached abilities' hooks|Abilities-on-Programmed-Bros#overrides-and-base-calls]] for that method.
 
 When you are looking to add a new Primary, Melee, or Special to a character, then I would first recommend trying to find a similar type of ability in the existing Broforce codebase, or in one of the existing custom bros.
 

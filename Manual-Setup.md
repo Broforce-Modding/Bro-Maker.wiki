@@ -31,6 +31,8 @@ namespace Bro_Template
 
 The namespace and class name can be set to whatever you'd like. The first argument to `HeroPreset` registers this class as a custom preset, and the `characterPreset` field in your bro's JSON file (shown below) must match this string exactly, which is what links the two. The `HeroType.Rambro` argument picks the vanilla bro your bro [[starts from|Variables]]. I use Rambro for almost all my bros.
 
+You can also leave out the `HeroType` and write `[HeroPreset( "Bro Template" )]`. In that case your bro starts from the vanilla bro of the nearest base class with a `[HeroPreset]`. That's Rambro if your class derives from `CustomHero` or `CustomAbilityHero`, and Blade if it derives from `SwordHero` or `SwordAbilityHero`. If it derives from a [[vanilla bro wrapper|Abilities-on-Programmed-Bros#vanilla-bro-wrappers]], it starts from the same bro as the wrapper, like Bro Lee for `BroLeeM`.
+
 You should add that code to your class and build the solution.
 
 ## Setting up your JSON Files

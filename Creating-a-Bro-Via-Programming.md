@@ -1,4 +1,6 @@
-Creating a bro via programming is a much more powerful method than only using json and will allow you much more freedom in designing your bro to be exactly the way you'd like. 
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
+Creating a bro via programming is a much more powerful method than only using json and will allow you much more freedom in designing your bro to be exactly the way you'd like. Your bro can also use [[the specials, melees and passives|Abilities-on-Programmed-Bros]] a JSON bro gets from BroMaker's presets.
 
 <br>
 
@@ -12,6 +14,7 @@ If you don't have any experience with programming, I would probably advise again
 - [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
 - [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
 - [[Overriding Methods to Add New Functionality]]
+- [[Abilities on Programmed Bros]]
 - [[Glossary of Important Methods]]
 - [[Loading Custom Sprites & Custom Audio]]
 - [[Creating Custom Projectiles]]

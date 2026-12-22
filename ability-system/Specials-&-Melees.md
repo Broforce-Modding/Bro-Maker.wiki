@@ -1,6 +1,6 @@
 > This page describes BroMaker 2.7.0, which isn't released yet.
 
-You can give a custom bro a vanilla special, melee, or passive ability from the preset tables, and mix abilities from different bros. The passives include [[the Brocketeer's jetpack|Brocketeer-Passive]], [[Mr. Anderbro's airdash|Airdash-Passive]], [[Seth Brondle's hover|SethBrondle-Passive]], [[Snake Broskin's glider|SnakeBroskin-Passive]], and [[Broden's teleport|Broden-Passive]]. You pick the abilities and override any fields you want in the bro's JSON, and BroMaker applies them when the bro spawns. This works on any bro whose `characterPreset` is a vanilla bro.
+You can give a custom bro a vanilla special, melee, or passive ability from the preset tables, and mix abilities from different bros. The passives include [[the Brocketeer's jetpack|Brocketeer-Passive]], [[Mr. Anderbro's airdash|Airdash-Passive]], [[Seth Brondle's hover|SethBrondle-Passive]], [[Snake Broskin's glider|SnakeBroskin-Passive]], and [[Broden's teleport|Broden-Passive]]. You pick the abilities and override any fields you want in the bro's JSON, and BroMaker applies them when the bro spawns. This works on any bro whose `characterPreset` is a vanilla bro or [[an ability host|Vanilla-Bro-Presets#ability-hosts]], and on a [[programmed bro|Abilities-on-Programmed-Bros]] whose class hosts abilities.
 
 ## Reference pages
 
@@ -104,7 +104,7 @@ That bro uses the Rambro base with Bro Lee's special, Broden's melee, and the Br
 
 ### Character preset
 
-Abilities only work when your `characterPreset`, the bro your custom bro is built on top of, is a [[vanilla preset|Vanilla Bro Presets]]. The `"CustomHero"` and `"SwordHero"` character presets, which [[programmed bros|Creating a Bro Via Programming]] use, don't accept abilities.
+Abilities only work when your `characterPreset`, the bro your custom bro is built on top of, hosts them. The [[vanilla presets|Vanilla Bro Presets]] host them, and so do [[the ability hosts|Vanilla-Bro-Presets#ability-hosts]], `"CustomAbilityHero"` and `"SwordAbilityHero"`. The `"CustomHero"` and `"SwordHero"` character presets don't accept abilities. A [[programmed bro|Abilities-on-Programmed-Bros]] gets them by deriving from a class that hosts abilities.
 
 If your `characterPreset` is `"MrAnderbro"`, the game's code for Mr. Anderbro puts the bro back on its own body sheet every frame, or on its armless sheet while it fires. With `"IndianaBrones"`, the game's code for Indiana Brones puts the bro back on its own body sheet after a whip, or after a swing of its own melee or the `IndianaBrones` melee. In both cases that covers up any body sheet an ability shows in place of your bro's own.
 
